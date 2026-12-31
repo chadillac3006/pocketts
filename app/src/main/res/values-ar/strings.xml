@@ -194,7 +194,8 @@
     <string name="share_fewer_viewers">مشاهدون أقل</string>
     <string name="share_quality_480">توفير البيانات: أقل استهلاك للبيانات، لشبكات الهاتف المحمول.</string>
     <string name="share_quality_720">HD: صورة واضحة، وخفيفة بما يكفي لمعظم الاتصالات.</string>
-    <string name="share_quality_1080">Full HD: الأوضح، ويتطلب اتصالًا جيدًا لدى الطرفين.</string>
+    <string name="share_quality_1080">دقة Full HD: صورة حادة حتى للنصوص الصغيرة. تحتاج إلى اتصال جيد لدى الطرفين.</string>
+    <string name="share_quality_1440">أكثر حدة، للشاشات الكبيرة. تحتاج إلى اتصال جيد جدًا لدى الطرفين.</string>
     <string name="share_sound">صوت البث</string>
     <string name="share_sound_on_desc">يسمع المشاهدون الميكروفون مع الصورة. يصمت أثناء كتم الميكروفون وأثناء تحدثك في القناة، حتى لا يُسمع صوتك مرتين.</string>
     <string name="share_sound_off_desc">لا صوت مع الصورة: تحدّث في القناة كالمعتاد.</string>

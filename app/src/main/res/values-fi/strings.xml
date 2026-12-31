@@ -177,7 +177,8 @@
     <string name="share_fewer_viewers">Vähemmän katsojia</string>
     <string name="share_quality_480">Datansäästö: vähiten dataa, mobiiliverkkoihin.</string>
     <string name="share_quality_720">HD: tarkka ja riittävän kevyt useimmille yhteyksille.</string>
-    <string name="share_quality_1080">Full HD: tarkin, vaatii hyvän yhteyden molemmissa päissä.</string>
+    <string name="share_quality_1080">Full HD: tarkka, pienikin teksti. Vaatii hyvän yhteyden molemmissa päissä.</string>
+    <string name="share_quality_1440">Vielä tarkempi, isoille näytöille. Vaatii erittäin hyvän yhteyden molemmissa päissä.</string>
     <string name="share_sound">Striimin ääni</string>
     <string name="share_sound_on_desc">Katsojat kuulevat mikrofonisi kuvan kanssa. Se hiljenee, kun mikrofonisi on mykistetty ja kun puhut kanavalla, jotta sinua ei kuulla kahdesti.</string>
     <string name="share_sound_off_desc">Kuva ilman ääntä: puhu kanavalla tavalliseen tapaan.</string>

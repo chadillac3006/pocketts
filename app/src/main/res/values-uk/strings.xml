@@ -193,7 +193,8 @@
     <string name="share_fewer_viewers">Менше глядачів</string>
     <string name="share_quality_480">Економія даних: найменше трафіку, для мобільних мереж.</string>
     <string name="share_quality_720">HD: чітко й досить легко для більшості зʼєднань.</string>
-    <string name="share_quality_1080">Full HD: найчіткіше, потрібне добре зʼєднання з обох боків.</string>
+    <string name="share_quality_1080">Full HD: чітко, навіть дрібний текст. Потрібне хороше зʼєднання з обох боків.</string>
+    <string name="share_quality_1440">Ще чіткіше, для великих екранів. Потрібне дуже хороше зʼєднання з обох боків.</string>
     <string name="share_sound">Звук трансляції</string>
     <string name="share_sound_on_desc">Глядачі чують ваш мікрофон разом із зображенням. Звук стихає, поки мікрофон вимкнено і поки ви говорите в каналі, щоб вас не було чути двічі.</string>
     <string name="share_sound_off_desc">Без звуку із зображенням: говоріть у каналі як завжди.</string>

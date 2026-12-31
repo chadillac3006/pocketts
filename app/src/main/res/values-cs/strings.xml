@@ -189,7 +189,8 @@
     <string name="share_fewer_viewers">Méně diváků</string>
     <string name="share_quality_480">Úspora dat: nejnižší spotřeba dat, vhodné pro mobilní sítě.</string>
     <string name="share_quality_720">HD: ostrý obraz s přiměřenými nároky pro většinu připojení.</string>
-    <string name="share_quality_1080">Full HD: nejostřejší obraz, vyžaduje dobré připojení na obou stranách.</string>
+    <string name="share_quality_1080">Full HD: ostré, i malý text. Vyžaduje dobré připojení na obou stranách.</string>
+    <string name="share_quality_1440">Ještě ostřejší, pro velké obrazovky. Vyžaduje velmi dobré připojení na obou stranách.</string>
     <string name="share_sound">Zvuk přenosu</string>
     <string name="share_sound_on_desc">Diváci s obrazem slyší i váš mikrofon. Při ztlumení mikrofonu a během mluvení v kanálu se zvuk přenosu ztiší, aby vás nebylo slyšet dvakrát.</string>
     <string name="share_sound_off_desc">Obraz bez zvuku: v kanálu můžete mluvit jako obvykle.</string>

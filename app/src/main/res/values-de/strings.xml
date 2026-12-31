@@ -177,7 +177,8 @@
     <string name="share_fewer_viewers">Weniger Zuschauer</string>
     <string name="share_quality_480">Datensparer: die wenigsten Daten, für Mobilfunknetze.</string>
     <string name="share_quality_720">HD: scharf und leicht genug für die meisten Verbindungen.</string>
-    <string name="share_quality_1080">Full HD: am schärfsten, braucht auf beiden Seiten eine gute Verbindung.</string>
+    <string name="share_quality_1080">Full HD: scharf, auch bei kleiner Schrift. Braucht auf beiden Seiten eine gute Verbindung.</string>
+    <string name="share_quality_1440">Noch schärfer, für große Bildschirme. Braucht auf beiden Seiten eine sehr gute Verbindung.</string>
     <string name="share_sound">Stream-Ton</string>
     <string name="share_sound_on_desc">Zuschauer hören dein Mikrofon zum Bild. Es wird still, solange dein Mikrofon stummgeschaltet ist und während du im Channel sprichst, damit du nicht doppelt zu hören bist.</string>
     <string name="share_sound_off_desc">Kein Ton zum Bild: Sprich wie gewohnt im Channel.</string>

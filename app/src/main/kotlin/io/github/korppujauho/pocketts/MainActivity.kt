@@ -385,7 +385,7 @@ private fun App() {
     // A newer version, told once each time the app opens
     val update by UpdateCheck.available.collectAsState()
     val told by UpdateCheck.told.collectAsState()
-    update?.takeIf { !told && !pip }?.let { io.github.korppujauho.pocketts.ui.UpdateDialog(it.version, it.url, UpdateCheck::tell) }
+    update?.takeIf { !told && !pip }?.let { io.github.korppujauho.pocketts.ui.UpdateDialog(it.version, it.url, onClose = UpdateCheck::tell) }
     pendingLink.value?.let { link ->
         val nickname = settings.nickname.ifBlank { link.nickname }.ifBlank { "Teamsheep user" }
         io.github.korppujauho.pocketts.ui.LinkDialog(

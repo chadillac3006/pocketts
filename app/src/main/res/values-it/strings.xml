@@ -181,7 +181,8 @@
     <string name="share_fewer_viewers">Meno spettatori</string>
     <string name="share_quality_480">Risparmio dati: meno dati possibile, per le reti mobili.</string>
     <string name="share_quality_720">HD: nitido e abbastanza leggero per la maggior parte delle connessioni.</string>
-    <string name="share_quality_1080">Full HD: il più nitido, serve una buona connessione da entrambe le parti.</string>
+    <string name="share_quality_1080">Full HD: nitido, anche per i testi piccoli. Serve una buona connessione da entrambe le parti.</string>
+    <string name="share_quality_1440">Ancora più nitido, per schermi grandi. Serve un\'ottima connessione da entrambe le parti.</string>
     <string name="share_sound">Audio dello stream</string>
     <string name="share_sound_on_desc">Chi guarda sente il tuo microfono insieme all\'immagine. Si zittisce mentre il microfono è disattivato e mentre parli nel canale, così non ti si sente due volte.</string>
     <string name="share_sound_off_desc">Nessun audio con l\'immagine: parla nel canale come al solito.</string>

@@ -774,7 +774,9 @@ private fun FolderChoice(folders: List<String>, folder: String, newFolder: Strin
  * page. Closed, it stays as a card on the connect screen.
  */
 @Composable
-fun UpdateDialog(version: String, url: String, onClose: () -> Unit) {
+fun UpdateDialog(
+    version: String, url: String, installed: String = io.github.korppujauho.pocketts.BuildConfig.VERSION_NAME, onClose: () -> Unit,
+) {
     val uri = androidx.compose.ui.platform.LocalUriHandler.current
     TsDialog(
         onDismiss = onClose, title = stringResource(R.string.update_title, version), icon = androidx.compose.material.icons.Icons.Rounded.NewReleases,
@@ -786,7 +788,7 @@ fun UpdateDialog(version: String, url: String, onClose: () -> Unit) {
             }
         },
     ) {
-        Text(stringResource(R.string.update_text, io.github.korppujauho.pocketts.BuildConfig.VERSION_NAME), color = Ts.text, fontSize = 14.sp)
+        Text(stringResource(R.string.update_text, installed), color = Ts.text, fontSize = 14.sp)
         Text(stringResource(R.string.update_keeps), color = Ts.muted, fontSize = 13.sp)
     }
 }

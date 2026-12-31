@@ -177,7 +177,8 @@
     <string name="share_fewer_viewers">Daha az izleyici</string>
     <string name="share_quality_480">Veri tasarrufu: en az veri, mobil ağlar için.</string>
     <string name="share_quality_720">HD: net ve çoğu bağlantı için yeterince hafif.</string>
-    <string name="share_quality_1080">Full HD: en net görüntü, iki tarafta da iyi bağlantı gerekir.</string>
+    <string name="share_quality_1080">Full HD: net, küçük yazılar da. İki tarafta da iyi bir bağlantı ister.</string>
+    <string name="share_quality_1440">Daha da net, büyük ekranlar için. İki tarafta da çok iyi bir bağlantı ister.</string>
     <string name="share_sound">Yayın sesi</string>
     <string name="share_sound_on_desc">İzleyiciler görüntüyle birlikte mikrofonunu duyar. Mikrofonun kapalıyken ve kanalda konuşurken yayın sesi kesilir, böylece iki kez duyulmazsın.</string>
     <string name="share_sound_off_desc">Görüntüyle birlikte ses yok: kanalda her zamanki gibi konuş.</string>

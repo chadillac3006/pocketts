@@ -643,7 +643,8 @@ private fun HowSent(o: io.github.korppujauho.pocketts.ShareOptions, screen: Bool
                 480 -> R.string.share_quality_480
                 720 -> R.string.share_quality_720
                 all.SOURCE -> if (screen) R.string.share_source_screen else R.string.share_source_camera
-                else -> R.string.share_quality_1080
+                1080 -> R.string.share_quality_1080
+                else -> R.string.share_quality_1440
             },
         ),
         color = Ts.muted, fontSize = 13.sp,

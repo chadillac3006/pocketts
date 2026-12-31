@@ -176,7 +176,8 @@
     <string name="share_fewer_viewers">减少观众</string>
     <string name="share_quality_480">省流量：数据最少，适合移动网络。</string>
     <string name="share_quality_720">高清：清晰，且对大多数网络足够轻量。</string>
-    <string name="share_quality_1080">全高清：最清晰，需要双方都有良好的网络。</string>
+    <string name="share_quality_1080">全高清：清晰，小字也清楚。双方都需要良好的网络连接。</string>
+    <string name="share_quality_1440">更加清晰，适合大屏幕。双方都需要非常好的网络连接。</string>
     <string name="share_sound">直播声音</string>
     <string name="share_sound_on_desc">观众会在画面中听到你的麦克风。当你的麦克风静音或你在频道中说话时，它会静音，这样别人不会听到你两次。</string>
     <string name="share_sound_off_desc">画面不带声音：照常在频道中说话。</string>

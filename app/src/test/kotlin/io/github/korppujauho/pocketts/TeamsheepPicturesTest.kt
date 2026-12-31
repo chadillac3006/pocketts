@@ -125,7 +125,7 @@ class TeamsheepPicturesTest {
     @Test
     fun update() = window("update") {
         Server()
-        UpdateDialog("0.2.0", "https://example.com") {}
+        UpdateDialog("0.2.0", "https://example.com", installed = "0.1.0") {}
     }
 
     @Test

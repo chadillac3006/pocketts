@@ -178,7 +178,8 @@
     <string name="share_fewer_viewers">Menos espectadores</string>
     <string name="share_quality_480">Ahorro de datos: los menos datos, para redes móviles.</string>
     <string name="share_quality_720">HD: nítida y lo bastante ligera para la mayoría de las conexiones.</string>
-    <string name="share_quality_1080">Full HD: la más nítida, necesita una buena conexión en ambos extremos.</string>
+    <string name="share_quality_1080">Full HD: nítido, también el texto pequeño. Necesita una buena conexión en ambos extremos.</string>
+    <string name="share_quality_1440">Aún más nítido, para pantallas grandes. Necesita una conexión muy buena en ambos extremos.</string>
     <string name="share_sound">Sonido de la transmisión</string>
     <string name="share_sound_on_desc">Los espectadores oyen tu micrófono con la imagen. Se queda en silencio mientras tu micrófono está silenciado y mientras hablas en el canal, para que no se te oiga dos veces.</string>
     <string name="share_sound_off_desc">Imagen sin sonido: habla en el canal como siempre.</string>

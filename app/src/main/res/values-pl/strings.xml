@@ -189,7 +189,8 @@
     <string name="share_fewer_viewers">Mniej widzów</string>
     <string name="share_quality_480">Oszczędzanie danych: najmniej danych, do sieci komórkowej.</string>
     <string name="share_quality_720">HD: ostry obraz, wystarczająco lekki dla większości połączeń.</string>
-    <string name="share_quality_1080">Full HD: najostrzejszy, wymaga dobrego połączenia po obu stronach.</string>
+    <string name="share_quality_1080">Full HD: ostry obraz, także mały tekst. Wymaga dobrego połączenia po obu stronach.</string>
+    <string name="share_quality_1440">Jeszcze ostrzejszy, na duże ekrany. Wymaga bardzo dobrego połączenia po obu stronach.</string>
     <string name="share_sound">Dźwięk transmisji</string>
     <string name="share_sound_on_desc">Widzowie słyszą twój mikrofon razem z obrazem. Dźwięk cichnie, gdy masz wyciszony mikrofon i gdy mówisz w kanale, aby nie było cię słychać podwójnie.</string>
     <string name="share_sound_off_desc">Bez dźwięku przy obrazie: mów w kanale jak zwykle.</string>

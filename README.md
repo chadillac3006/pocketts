@@ -1,74 +1,140 @@
-# PocketTS
+# Teamsheep for Android
 
-A free, unofficial TeamSpeak client for Android, made for TeamSpeak 6 servers. Type a nickname and a server address
-to join.
+An unofficial TeamSpeak 6 client for Android, with voice, chat and streams (watching and sharing).
 
-**[Get it on Google Play](https://play.google.com/store/apps/details?id=io.github.korppujauho.pocketts)**, or download
-the APK from [GitHub Releases](https://github.com/KorppuJauho/pocketts/releases). Android 10 or newer.
+Teamsheep is built from [PocketTS](https://github.com/KorppuJauho/pocketts) by KorppuJauho. It has everything PocketTS 1.11.1
+has, plus what [Teamsheep for iPhone](https://github.com/chadillac3006/Teamsheep) added. It has its own name and icon and
+installs beside PocketTS.
 
-<img src="docs/screenshots/overview.png" alt="PocketTS screens: the channels and the people in them, the channel chat, watching a stream above the channels, and the settings">
+**Status:** test builds. Every build passes some 480 automated tests, and the finished app is used from front to back on an
+emulated Pixel 11 Pro XL (Android 17) against a real TeamSpeak 6 server. An emulator has no real microphone, camera or phone
+calls, so expect bugs there first.
 
-## What it does
+[**Download**](https://github.com/chadillac3006/pocketts/releases) · [**Screenshots**](#screenshots) · [**Features**](#features) · [**Install it**](#install-it) · [**What's new**](CHANGELOG-TEAMSHEEP.md)
 
-- **Voice:** voice activation or push-to-talk, whispering, and echo and noise removal. Keeps working with the screen
-  off.
-- **Streams:** watch others' screen and camera streams, small over the channels or on the full screen, and share
-  your own camera or screen.
-- **Chat:** channel and private chats, with pictures and pokes.
-- **Channels and files:** who is where, and each channel's files.
-- **Connecting** by address, server nickname, TeamSpeak link or invite, with favourites in folders.
-- **Admin tools** (optional): move, kick and ban people, and edit channels.
-- **Fifteen languages** (see [TRANSLATIONS.md](TRANSLATIONS.md); corrections welcome).
+## Screenshots
 
-Your TeamSpeak identity and saved passwords are encrypted on the phone. No account, no ads, no tracking (see the
-[privacy policy](PRIVACY.md)). The GitHub version asks GitHub once a day whether there's a newer version (you can turn
-that off in Settings).
+In the size of a Pixel 11 Pro XL. The server, the people and the stream are made up. Tap a picture to see it larger.
 
-**Status:** young, and public on Google Play since November 2026. See the [changelog](CHANGELOG.md), and the
-[issues](https://github.com/KorppuJauho/pocketts/issues) for what's planned. Questions, ideas and tips are welcome in
-the [discussions](https://github.com/KorppuJauho/pocketts/discussions); bugs go to the issues, where a debug log
-(Settings › Advanced › Debug log, with names and addresses taken out) helps with bugs that are hard to repeat.
-Security problems: please report them privately, see [SECURITY.md](SECURITY.md).
+| Channels | Watching a stream | Chat | Sharing your screen |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/teamsheep/server.png" width="200" alt="A server's channels with the people in them, and the ping at the top"> | <img src="docs/screenshots/teamsheep/stream.jpg" width="200" alt="A stream playing above the channels"> | <img src="docs/screenshots/teamsheep/chat.png" width="200" alt="The channel's chat"> | <img src="docs/screenshots/teamsheep/golive.png" width="200" alt="Choices before going live: resolution, frame rate, bitrate, viewer limit, phone sound"> |
 
-## Install
+| Connecting | You are live | One person | Settings |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/teamsheep/connect.png" width="200" alt="Favourites in folders and the fields to connect"> | <img src="docs/screenshots/teamsheep/sharing.jpg" width="200" alt="The camera is being shared, two are watching"> | <img src="docs/screenshots/teamsheep/person.png" width="200" alt="A person's volume, poke, chat, whisper and connection"> | <img src="docs/screenshots/teamsheep/settings.png" width="200" alt="Microphone settings: noise removal, voice activation, push-to-talk"> |
 
-PocketTS needs Android 10 or newer.
+| Light theme | Version and what's new | A newer version is out | Stream in full screen |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/teamsheep/light.png" width="200" alt="The channels in the light theme"> | <img src="docs/screenshots/teamsheep/about.png" width="200" alt="About: Teamsheep's version, its build, and the PocketTS version it is based on"> | <img src="docs/screenshots/teamsheep/update.png" width="200" alt="A window telling that a newer version is out"> | <img src="docs/screenshots/teamsheep/fullscreen.jpg" width="400" alt="A stream over the whole screen, the phone held sideways"> |
 
-### Google Play
+## Features
 
-Install [PocketTS from Google Play](https://play.google.com/store/apps/details?id=io.github.korppujauho.pocketts).
-It gets its updates from there. If you have the GitHub version, the Play version installs over it and keeps your
-settings.
+**What Teamsheep adds to PocketTS**
+- Choose how your stream is sent: resolution (480p to 1440p, or the source's own), frame rate (5 to 60), bitrate (500 to
+  10,000 kbit/s) and how many may watch, for the camera and the screen each
+- A shared screen turns with the phone, and is seen at once while nothing moves on it
+- A stream that shows no picture starts over by itself; a share goes on when the phone's video encoder gives up
+- The connection goes on when the phone changes from Wi-Fi to mobile data. After a real break you come back to your channel, with
+  your name and your whisper list, and what you typed is still there
+- Your ping and packet loss in the channel list, and other people's connection in their window
+- Zoom into a stream on the full screen
+- Microphone and sound buttons for Android's Quick Settings
+- Tells you when a newer version is out, each time the app opens
+- More sounds, and many small things: see the [changelog](CHANGELOG-TEAMSHEEP.md)
 
-### GitHub
+**Voice**
+- Voice activation, push-to-talk (on screen, over other apps, a hardware button or your headset's) or an always open microphone
+- Echo and noise removal by the phone, and AI noise removal (RNNoise) on top if you want it
+- A volume for each person, one for everybody, and one for your microphone
+- Whisper to people or to a whole channel
+- Loudspeaker, earpiece, headphones or Bluetooth. Keeps running with the screen off
 
-Download the APK from [Releases](https://github.com/KorppuJauho/pocketts/releases) and open it on your phone.
-Android asks once to allow installing apps from your browser.
+**Streams**
+- Watch screens and cameras: above the channels, in full screen, as a small picture, or in a floating window over other apps
+- Share your screen with the phone's sound, or your camera: front, back or both at once, with zoom, focus, flashlight and ring
+  light
 
-## Known limitations
+**Chat and servers**
+- Channel chat and private chat, pokes, pictures, and the channels' files
+- Chat history kept encrypted on the phone
+- Favourites in folders, TeamSpeak links and invites, server nicknames and the community servers
+- Several identities, with import, export and security level
+- For those the server lets: create, edit and move channels, groups, move, kick and ban
 
-- **No myTeamSpeak features.** PocketTS doesn't use myTeamSpeak, TeamSpeak's account service, so what goes through
-  it isn't available: 1:1 voice calls, group chats, and pictures shared through myTeamSpeak by the TeamSpeak app.
-- **Pictures go to the server's own files.** PocketTS can't upload pictures to TeamSpeak's picture service. The
-  pictures you send are saved in the channel's files on the server (file transfer), so you need permission to upload
-  files in that channel. TeamSpeak app users see them as usual.
+**On the phone**
+- Dark and light theme, size, background picture, four places for the buttons, sound packs
+- 15 languages. No account, no ads, no tracking ([privacy](PRIVACY.md))
 
-## Building it yourself and contributing
+## Install it
 
-See [DEVELOPING.md](DEVELOPING.md) for building, and [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+For Android 10 or later. It isn't in the Play Store: you install the APK yourself. No computer is needed, and unlike on an
+iPhone it doesn't stop working after a week.
 
-## Credits
+### On the phone (a Google Pixel, for example)
 
-The people who have helped are in [CREDITS.md](CREDITS.md).
+1. On the phone, open the [**releases page**](https://github.com/chadillac3006/pocketts/releases) in Chrome.
+2. Under the newest *Teamsheep for Android*, open **Assets** and tap **Teamsheep-….apk**. If Chrome says the file might be
+   harmful, tap **Download anyway**: it says that about every app from outside the Play Store.
+3. Open the downloaded file, from the notification or from the *Files* app under *Downloads*.
+4. The first time, Android says your phone isn't allowed to install unknown apps from this source. Tap **Settings**, turn on
+   **Allow from this source** and go back.
+5. Tap **Install**. If Play Protect wants to scan the app first, let it, then install.
 
-## License
+### From a computer
 
-[GNU General Public License v3.0](LICENSE). You're welcome to fork PocketTS, change it and share your version, as
-long as you share its source code under the same license.
+1. On the computer, download the APK from the [releases page](https://github.com/chadillac3006/pocketts/releases).
+2. Connect the phone with a cable, choose *File transfer* on the phone, and copy the APK to its *Download* folder. Go on with
+   step 3 above.
 
-The PocketTS name and icon are mine. If you release your own version as an app (in an app store or as your own
-downloads), give it a different name and icon so nobody mistakes it for PocketTS.
+With [Android's platform tools](https://developer.android.com/tools/releases/platform-tools) and USB debugging on, it's one
+line instead: `adb install -r Teamsheep-….apk`
 
-PocketTS isn't affiliated with or endorsed by TeamSpeak Systems GmbH. TeamSpeak is their trademark.
+### The first start
 
-If you'd like to say thanks, you can [buy me a coffee](https://buymeacoffee.com/jauho).
+1. Type a nickname and the server's address, and tap **Connect**.
+2. **Allow the microphone**, or nobody hears you, and **notifications**, so the connection keeps going with the screen off.
+3. **To share the screen or the camera,** tap the button with the screen in the header, choose, and tap **Start**. For the
+   screen, Android asks once more whether to share one app or the entire screen.
+4. **Buttons in Quick Settings:** pull down from the top of the screen twice, tap the pencil, and drag Teamsheep's
+   *Microphone* and *Sound* up to the others.
+
+### Updates
+
+The app tells you when a newer version is out. Tap **Download**, and install the new APK over the old one. **Don't uninstall
+the old one first:** installed over it, your identity, servers and settings stay.
+
+### If something doesn't work
+
+| When | Do this |
+|---|---|
+| "App not installed" | Another build with another key is installed. Export your identity (*Settings* → *General* → *Identities*), uninstall it, and install again |
+| There is nothing to allow for *unknown apps* | *Settings* → *Apps* → *Special app access* → *Install unknown apps* → Chrome |
+| It disconnects with the screen off | *Settings* → *Apps* → *Teamsheep* → *App battery usage* → **Unrestricted** |
+| Others hear themselves | In Teamsheep: *Settings* → *Playback* → *Phone call*, or use headphones |
+| A stream stutters | Choose 720p, 30 fps or a lower bitrate in the Share window |
+| Something else | *Settings* → *Advanced* → *Keep a debug log*, do it again, and add the log to an [issue](https://github.com/chadillac3006/pocketts/issues). It leaves out server addresses, names and messages |
+
+## For developers
+
+The branch `teamsheep` is this app; `main` is a plain copy of PocketTS. The code keeps PocketTS's package names, so its
+updates still merge. A daily check opens an issue here when PocketTS has a new release.
+
+- [DEVELOPING.md](DEVELOPING.md): building (everything in Docker). `scripts/dev.sh test` and `scripts/dev.sh apk` work as in
+  PocketTS.
+- The workflow *Teamsheep* tests and builds every push. Run by hand with *publish*, it makes a pre-release with the version's
+  part of [CHANGELOG-TEAMSHEEP.md](CHANGELOG-TEAMSHEEP.md).
+- The workflow *Phone* tries the finished app out on emulators against a real server: every screen, streams between two
+  phones, and a long evening with the memory looked at.
+
+## Credits and license
+
+Teamsheep stands on **PocketTS** by [KorppuJauho](https://github.com/KorppuJauho/pocketts) and
+[everyone who helped](CREDITS.md). Nearly all of this app is their work. If you like it,
+[thank PocketTS's author](https://buymeacoffee.com/jauho). Please report bugs of Teamsheep here, not there.
+
+[GNU General Public License v3.0](LICENSE), the same as PocketTS: any version you share has to come with its source code under
+the same license.
+
+The PocketTS name and icon belong to its author, so Teamsheep uses its own. Teamsheep isn't affiliated with or endorsed by
+PocketTS's author or by TeamSpeak Systems GmbH. TeamSpeak is their trademark.

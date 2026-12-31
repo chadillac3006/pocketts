@@ -178,7 +178,8 @@
     <string name="share_fewer_viewers">Moins de spectateurs</string>
     <string name="share_quality_480">Économie de données : le moins de données, pour les réseaux mobiles.</string>
     <string name="share_quality_720">HD : nette, et assez légère pour la plupart des connexions.</string>
-    <string name="share_quality_1080">Full HD : la plus nette, demande une bonne connexion des deux côtés.</string>
+    <string name="share_quality_1080">Full HD : net, même les petits textes. Demande une bonne connexion des deux côtés.</string>
+    <string name="share_quality_1440">Encore plus net, pour les grands écrans. Demande une très bonne connexion des deux côtés.</string>
     <string name="share_sound">Son de la diffusion</string>
     <string name="share_sound_on_desc">Les spectateurs entendent votre micro avec l’image. Il se tait quand votre micro est coupé et quand vous parlez dans le canal, pour qu’on ne vous entende pas deux fois.</string>
     <string name="share_sound_off_desc">Pas de son avec l’image : parlez dans le canal comme d’habitude.</string>

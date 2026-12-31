@@ -188,7 +188,8 @@
     <string name="share_fewer_viewers">بینندگان کمتر</string>
     <string name="share_quality_480">صرفه‌جویی در داده: کمترین مصرف داده، برای اینترنت همراه.</string>
     <string name="share_quality_720">HD: واضح، و به‌اندازه کافی سبک برای بیشتر اتصال‌ها.</string>
-    <string name="share_quality_1080">Full HD: واضح‌ترین، به اتصال خوب در هر دو طرف نیاز دارد.</string>
+    <string name="share_quality_1080">فول اچ‌دی: واضح، حتی برای نوشته‌های ریز. در هر دو طرف به اتصال خوب نیاز دارد.</string>
+    <string name="share_quality_1440">باز هم واضح‌تر، برای صفحه‌های بزرگ. در هر دو طرف به اتصال بسیار خوب نیاز دارد.</string>
     <string name="share_sound">صدای استریم</string>
     <string name="share_sound_on_desc">بینندگان صدای میکروفون شما را همراه تصویر می‌شنوند. وقتی میکروفون بی‌صداست و وقتی در کانال صحبت می‌کنید ساکت می‌شود، تا صدایتان دو بار شنیده نشود.</string>
     <string name="share_sound_off_desc">بدون صدا همراه تصویر: مثل همیشه در کانال صحبت کنید.</string>

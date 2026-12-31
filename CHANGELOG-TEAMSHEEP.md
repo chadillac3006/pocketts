@@ -39,3 +39,4 @@ What Teamsheep changes on top of PocketTS. PocketTS's own changes are in [CHANGE
 - **Voices catch up:** after the network stood still, people could be up to a second behind until they stopped talking. Now
   the app skips ahead.
 - **Settings tabs open at their top:** not as far down as the last tab was scrolled.
+- **Streams don't wait for each other:** when one connection failed, nobody could start, stop or join a stream for 20 seconds.

@@ -3,3 +3,6 @@
 *.png binary
 *.webp binary
 *.bat text eol=crlf
+# Teamsheep keeps its own when an update of PocketTS is merged (git config merge.ours.driver true)
+README.md merge=ours
+PRIVACY.md merge=ours

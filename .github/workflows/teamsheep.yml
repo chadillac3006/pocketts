@@ -8,7 +8,7 @@ name: Teamsheep
 on:
   push:
     branches: [teamsheep]
-    paths-ignore: ["**.md", "docs/**"]
+    paths-ignore: ["**.md", "docs/**", "scripts/phone/**", ".github/workflows/phone.yml", ".github/workflows/pictures.yml", ".github/workflows/pocketts-watch.yml"]
   workflow_dispatch:
     inputs:
       publish:

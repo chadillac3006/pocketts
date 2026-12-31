@@ -28,10 +28,10 @@ class ChatFollowTest {
     val compose = createComposeRule()
 
     private val channel = Chat.Key.Channel(1)
-    private fun lines(n: Int, own: Boolean = false) = Example.state().copy(
+    private fun lines(n: Int, own: Boolean = false): Session.UiState = Example.state().copy(
         chat = mapOf(channel to (1..n).map { Chat.Entry(it.toLong(), Example.T0 + it * 1000L, senderName = "Robin", text = "Line $it", outgoing = own && it == n) }),
     )
-    private val state = mutableStateOf(lines(5))
+    private val state = mutableStateOf<Session.UiState>(lines(5))
 
     private fun open() = compose.setContent {
         PocketTsTheme { ChatPanel(state.value, channel, onView = {}, onCloseTab = {}, onSend = { _, _ -> true }, modifier = Modifier.fillMaxSize()) }

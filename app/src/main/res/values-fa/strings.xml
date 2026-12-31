@@ -175,7 +175,16 @@
     <string name="camera_back">عقب</string>
     <string name="camera_both">هر دو</string>
     <string name="share_both_desc">دوربین عقب بزرگ، دوربین جلو کوچک در گوشه. «جابه‌جایی» جایشان را عوض می‌کند.</string>
-    <string name="share_quality">کیفیت</string>
+    <string name="share_resolution">وضوح تصویر</string>
+    <string name="share_source">اصلی</string>
+    <string name="share_source_screen">«اصلی» صفحه را همان‌طور که هست می‌فرستد. عدد کوچک‌تر آن را کوچک می‌کند.</string>
+    <string name="share_source_camera">«اصلی» از بزرگ‌ترین تصویر دوربین استفاده می‌کند.</string>
+    <string name="share_frame_rate">نرخ فریم</string>
+    <string name="share_bitrate">نرخ بیت</string>
+    <string name="share_viewer_limit">سقف بینندگان</string>
+    <string name="share_no_limit">هیچ</string>
+    <string name="share_more_viewers">بینندگان بیشتر</string>
+    <string name="share_fewer_viewers">بینندگان کمتر</string>
     <string name="share_quality_480">صرفه‌جویی در داده: کمترین مصرف داده، برای اینترنت همراه.</string>
     <string name="share_quality_720">HD: واضح، و به‌اندازه کافی سبک برای بیشتر اتصال‌ها.</string>
     <string name="share_quality_1080">Full HD: واضح‌ترین، به اتصال خوب در هر دو طرف نیاز دارد.</string>
@@ -631,6 +640,7 @@
     <string name="end_server_stopped">سرور دیگر پاسخ نمی‌دهد</string>
     <string name="end_lost">اتصال قطع شد</string>
     <string name="end_handshake">برقراری اتصال با سرور ممکن نشد.</string>
+    <string name="end_flooding">سرور کمی مکث می‌خواهد: در زمان کوتاهی اتصال‌های زیادی برقرار شد. نیم دقیقهٔ دیگر دوباره تلاش کنید.</string>
     <string name="end_by_server">سرور اتصال را قطع کرد</string>
     <string name="end_kicked_channel">از کانال اخراج شدید</string>
     <!-- %1$s is the reason the admin gave -->
@@ -858,4 +868,17 @@
     <string name="talk_button_radio">دکمه PTT بی‌سیم با صفحه خاموش یا وقتی برنامه دیگری جلوست هم کار می‌کند.</string>
     <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
     <string name="more">بیشتر</string>
+
+    <!-- Lines: ours to the server, and other people's as their apps report them -->
+    <string name="line_title">اتصال</string>
+    <string name="line_refresh">تازه‌سازی</string>
+    <string name="line_nothing">سرور چیزی درباره‌اش نمی‌گوید.</string>
+    <string name="line_ping">Ping</string>
+    <string name="line_loss">بسته‌های ازدست‌رفته</string>
+    <string name="line_no_answer">پاسخی نیست</string>
+    <string name="line_connected">مدت اتصال</string>
+    <string name="line_sending">ارسال</string>
+    <string name="line_receiving">دریافت</string>
+    <string name="line_sent">کل ارسال</string>
+    <string name="line_received">کل دریافت</string>
 </resources>

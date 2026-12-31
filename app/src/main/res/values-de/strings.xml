@@ -164,7 +164,16 @@
     <string name="camera_back">Hinten</string>
     <string name="camera_both">Beide</string>
     <string name="share_both_desc">Die hintere Kamera groß, die vordere klein in der Ecke. Tauschen wechselt sie.</string>
-    <string name="share_quality">Qualität</string>
+    <string name="share_resolution">Auflösung</string>
+    <string name="share_source">Original</string>
+    <string name="share_source_screen">Original sendet den Bildschirm, wie er ist. Eine kleinere Zahl verkleinert ihn.</string>
+    <string name="share_source_camera">Original nutzt das größte Bild der Kamera.</string>
+    <string name="share_frame_rate">Bildrate</string>
+    <string name="share_bitrate">Bitrate</string>
+    <string name="share_viewer_limit">Zuschauerlimit</string>
+    <string name="share_no_limit">Keine</string>
+    <string name="share_more_viewers">Mehr Zuschauer</string>
+    <string name="share_fewer_viewers">Weniger Zuschauer</string>
     <string name="share_quality_480">Datensparer: die wenigsten Daten, für Mobilfunknetze.</string>
     <string name="share_quality_720">HD: scharf und leicht genug für die meisten Verbindungen.</string>
     <string name="share_quality_1080">Full HD: am schärfsten, braucht auf beiden Seiten eine gute Verbindung.</string>
@@ -601,6 +610,7 @@
     <string name="end_server_stopped">Der Server antwortet nicht mehr</string>
     <string name="end_lost">Verbindung verloren</string>
     <string name="end_handshake">Die Verbindung zum Server konnte nicht aufgebaut werden.</string>
+    <string name="end_flooding">Der Server möchte eine kurze Pause: Es gab zu viele Verbindungen in kurzer Zeit. Versuche es in einer halben Minute noch einmal.</string>
     <string name="end_by_server">Vom Server getrennt</string>
     <string name="end_kicked_channel">Aus dem Channel gekickt</string>
     <string name="end_kicked_channel_reason">Aus dem Channel gekickt: %1$s</string>
@@ -820,4 +830,17 @@
     <string name="talk_button_radio">Die PTT-Taste eines Funkgeräts funktioniert auch bei ausgeschaltetem Bildschirm oder wenn eine andere App vorne ist.</string>
     <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
     <string name="more">Mehr</string>
+
+    <!-- Lines: ours to the server, and other people's as their apps report them -->
+    <string name="line_title">Verbindung</string>
+    <string name="line_refresh">Aktualisieren</string>
+    <string name="line_nothing">Der Server sagt nichts darüber.</string>
+    <string name="line_ping">Ping</string>
+    <string name="line_loss">Paketverlust</string>
+    <string name="line_no_answer">Keine Antwort</string>
+    <string name="line_connected">Verbunden seit</string>
+    <string name="line_sending">Senden</string>
+    <string name="line_receiving">Empfangen</string>
+    <string name="line_sent">Insgesamt gesendet</string>
+    <string name="line_received">Insgesamt empfangen</string>
 </resources>

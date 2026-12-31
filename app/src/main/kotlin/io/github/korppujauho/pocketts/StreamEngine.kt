@@ -2,7 +2,6 @@ package io.github.korppujauho.pocketts
 
 import android.content.Context
 import android.content.Intent
-import android.media.projection.MediaProjection
 import io.github.korppujauho.pocketts.proto.Command
 import io.github.korppujauho.pocketts.proto.ServerModel
 import io.github.korppujauho.pocketts.proto.Streams
@@ -23,7 +22,6 @@ import org.webrtc.PeerConnectionFactory
 import org.webrtc.RtpParameters
 import org.webrtc.RtpReceiver
 import org.webrtc.RtpTransceiver
-import org.webrtc.ScreenCapturerAndroid
 import org.webrtc.SdpObserver
 import org.webrtc.SessionDescription
 import org.webrtc.SurfaceTextureHelper
@@ -278,14 +276,96 @@ class StreamEngine(
         var paused = false // the streamer paused (their last offer sends nothing)
         val pending = ArrayList<IceCandidate>()
         var original: Map<String, String> = emptyMap()
+        @Volatile var seen = false // a picture has come
+        val first = FirstPicture()
+        var tries = 0 // how often it was started over because none came
+        var notH264 = false // the phone can't show its H.264: another codec first
     }
 
     private var watch: Watch? = null
+    private var watchTask: java.util.concurrent.ScheduledFuture<*>? = null
+
+    private fun begin(w: Watch) {
+        watch = w
+        watchTask?.cancel(false)
+        watchTask = ticker.scheduleWithFixedDelay({ exec.execute { lookAtWatch() } }, 1, 1, TimeUnit.SECONDS)
+    }
+
+    /** Tells when the track's first picture is there to be shown. */
+    private fun tellFirstPicture(w: Watch, track: VideoTrack) {
+        val sink = object : org.webrtc.VideoSink {
+            private var told = false
+            override fun onFrame(frame: org.webrtc.VideoFrame) {
+                if (told) return
+                told = true
+                exec.execute {
+                    if (watch !== w) return@execute
+                    w.seen = true
+                    log("The first picture is here")
+                    runCatching { track.removeSink(this) }
+                    update { it.copy(watchStatus = watchStatus(w, w.pc?.connectionState() == PeerConnection.PeerConnectionState.CONNECTED)) }
+                }
+            }
+        }
+        track.addSink(sink)
+    }
+
+    /** Connected and yet no picture: after a while the stream is started over. */
+    private fun lookAtWatch() {
+        val w = watch ?: return
+        val pc = w.pc ?: return
+        if (w.seen) {
+            watchTask?.cancel(false)
+            return
+        }
+        if (w.paused || pc.connectionState() != PeerConnection.PeerConnectionState.CONNECTED) return
+        pc.getStats { report ->
+            val video = report.statsMap.values.filter { it.type == "inbound-rtp" && it.members["kind"] == "video" }
+            fun sum(key: String) = video.sumOf { (it.members[key] as? Number)?.toLong() ?: 0L }
+            val packets = sum("packetsReceived")
+            val frames = sum("framesReceived")
+            val codec = video.firstNotNullOfOrNull { v -> report.statsMap[v.members["codecId"] as? String]?.members?.get("mimeType") } ?: "no codec"
+            exec.execute {
+                if (watch !== w || w.seen) return@execute
+                val over = w.first.startOver(packets, frames)
+                if (w.first.waited == 4 || w.first.waited == 9) {
+                    log("No picture after ${w.first.waited} s: $codec, $packets packets, $frames pictures, ${sum("framesDecoded")} decoded, ${sum("packetsLost")} lost")
+                }
+                if (over && w.tries < FirstPicture.MAX_TRIES) startOver(w, FirstPicture.unshowable(packets))
+            }
+        }
+    }
+
+    private fun startOver(old: Watch, unshowable: Boolean) {
+        val id = old.streamId ?: return
+        val w = Watch(old.streamerId, id)
+        w.tries = old.tries + 1
+        w.notH264 = old.notH264 || unshowable
+        log("Starting the stream over" + if (w.notH264) ", with another codec first" else "")
+        send(Streams.leave(id, old.streamerId, rc("leave")))
+        begin(w)
+        old.pc?.dispose()
+        update { it.copy(watchStatus = text(R.string.stream_connecting), watchVideo = null, watchAudio = null) }
+        ticker.schedule({ exec.execute { if (watch === w) send(Streams.join(id, w.streamerId, rc("join"))) } }, 1, TimeUnit.SECONDS)
+    }
+
+    // The codecs, the one we want first in front
+    private fun sorted(codecs: List<org.webrtc.RtpCapabilities.CodecCapability>, order: List<String>) =
+        codecs.sortedBy { c -> order.indexOfFirst { it.equals(c.name, true) }.let { if (it < 0) order.size else it } }
+
+    private fun otherThanH264(pc: PeerConnection) {
+        try {
+            val caps = sorted(factory.getRtpReceiverCapabilities(MediaStreamTrack.MediaType.MEDIA_TYPE_VIDEO).codecs, listOf("VP8", "VP9", "AV1", "H264"))
+            pc.transceivers.filter { it.mediaType == MediaStreamTrack.MediaType.MEDIA_TYPE_VIDEO }.forEach { it.setCodecPreferences(caps) }
+        } catch (e: Throwable) {
+            log("Codec order not applied: ${e.message}")
+        }
+    }
 
     /** Starts watching [streamer]'s stream ([streamId] when known; else asked from the server first). */
     fun watch(streamer: ServerModel.Client, streamId: String?) = exec.execute {
         closeWatch(sendLeave = true)
-        watch = Watch(streamer.id, streamId)
+        begin(Watch(streamer.id, streamId))
         update { it.copy(watching = streamer.id, watchStatus = text(R.string.stream_requesting), watchVideo = null, watchAudio = null, watchMuted = false) }
         if (streamId == null) send(Streams.requestInfo(streamer.id, rc("info"))) else send(Streams.join(streamId, streamer.id, rc("join")))
     }
@@ -307,6 +387,7 @@ class StreamEngine(
     private fun closeWatch(sendLeave: Boolean) {
         val w = watch ?: return
         watch = null
+        watchTask?.cancel(false)
         if (sendLeave) w.streamId?.let { send(Streams.leave(it, w.streamerId, rc("leave"))) }
         w.pc?.dispose()
         update { it.copy(watching = 0, watchStatus = "", watchVideo = null, watchAudio = null) }
@@ -336,6 +417,7 @@ class StreamEngine(
             setRemote(pc, SessionDescription.Type.OFFER, relabel.sdp)
             w.pending.forEach { pc.addIceCandidate(it) }
             w.pending.clear()
+            if (w.notH264) otherThanH264(pc)
             val local = answer(pc)
             setLocal(pc, local)
             val sdp = Streams.withOfferSessionVersion(Streams.restoreH264(pc.localDescription.description, w.original), offerSdp)
@@ -345,7 +427,7 @@ class StreamEngine(
             w.paused = Streams.isPausedOffer(offerSdp)
             if (w.paused != wasPaused) log(if (w.paused) "Stream paused by the streamer" else "Stream going on")
             val connected = pc.connectionState() == PeerConnection.PeerConnectionState.CONNECTED
-            update { it.copy(watchStatus = watchStatus(w, connected, it.watchVideo != null)) }
+            update { it.copy(watchStatus = watchStatus(w, connected)) }
         } catch (e: Throwable) {
             log("Watching failed: $e")
             endWatch(text(R.string.stream_open_failed))
@@ -353,10 +435,10 @@ class StreamEngine(
     }
 
     /** What the player says over the picture: paused, connecting, waiting for the picture, or nothing. */
-    private fun watchStatus(w: Watch, connected: Boolean, hasVideo: Boolean) = when {
+    private fun watchStatus(w: Watch, connected: Boolean) = when {
         w.paused -> text(R.string.stream_paused)
         !connected -> text(R.string.stream_connecting)
-        !hasVideo -> text(R.string.stream_waiting_picture)
+        !w.seen -> text(R.string.stream_waiting_picture)
         else -> ""
     }
 
@@ -372,7 +454,7 @@ class StreamEngine(
                 exec.execute {
                     if (watch !== w) return@execute
                     when (s) {
-                        PeerConnection.PeerConnectionState.CONNECTED -> update { it.copy(watchStatus = watchStatus(w, true, it.watchVideo != null)) }
+                        PeerConnection.PeerConnectionState.CONNECTED -> update { it.copy(watchStatus = watchStatus(w, true)) }
                         PeerConnection.PeerConnectionState.FAILED -> {
                             update { it.copy(watchStatus = text(R.string.stream_trying)) }
                             exec.execute {
@@ -389,7 +471,10 @@ class StreamEngine(
                 exec.execute {
                     if (watch !== w) return@execute
                     when (track) {
-                        is VideoTrack -> update { it.copy(watchVideo = track, watchStatus = if (w.paused) text(R.string.stream_paused) else "") }
+                        is VideoTrack -> {
+                            tellFirstPicture(w, track)
+                            update { it.copy(watchVideo = track, watchStatus = watchStatus(w, w.pc?.connectionState() == PeerConnection.PeerConnectionState.CONNECTED)) }
+                        }
                         is org.webrtc.AudioTrack -> {
                             track.setEnabled(!state.watchMuted)
                             track.setVolume(state.watchVolume.toDouble())
@@ -413,6 +498,8 @@ class StreamEngine(
         var answered = false
         var offerSent = false
         var original: Map<String, String> = emptyMap()
+        val encoder = EncoderCheck()
+        var software = false // the phone's encoder gave up: goes on in VP8
     }
 
     private var shareId: String? = null
@@ -424,8 +511,10 @@ class StreamEngine(
     private var track: VideoTrack? = null
     private var soundSource: org.webrtc.AudioSource? = null
     private var sound: org.webrtc.AudioTrack? = null
-    private var bitrate = 2500
-    private var fps = 30
+    private var options = ShareOptions()
+    private var softwareFrom = false // the phone's encoder gave up in this share: later viewers get VP8 from the start
+    private var repeating: PhoneScreen.Repeating? = null
+    private var repeatTask: java.util.concurrent.ScheduledFuture<*>? = null
     private val turn by lazy {
         CameraTurn(context).also { t -> t.onTurn = { deg -> exec.execute { if (state.sharing == Streams.Kind.CAMERA || deg == 0) update { it.copy(phoneTurn = deg) } } } }
     }
@@ -439,8 +528,8 @@ class StreamEngine(
     @Volatile private var phoneSound: ScreenSound? = null
     private val idlePace = SoundPace() // WebRTC's sound loop without a microphone and without the phone's sound
 
-    /** Starts sharing the camera: [front] or back (its main lens; the share bar switches lenses), [quality] its picture's height. */
-    fun shareCamera(front: Boolean, quality: Int, name: String, withSound: Boolean = false) = exec.execute {
+    /** Starts sharing the camera: [front] or back (its main lens; the share bar switches lenses), sent as [chosen]. */
+    fun shareCamera(front: Boolean, chosen: ShareOptions, name: String, withSound: Boolean = false) = exec.execute {
         if (state.sharing != null) return@execute
         lenses = CameraInfo.backLenses(context)
         val cams = CameraInfo.all(context)
@@ -448,32 +537,34 @@ class StreamEngine(
             log("No camera")
             return@execute
         }
-        bitrate = when { quality >= 1080 -> 4500; quality >= 720 -> 2500; else -> 1000 }
+        options = chosen
         if (!cam.front) backCamera = cam.id
         torchWanted = false
         borrowFails = false
         backFlash = cams.firstOrNull { !it.front && it.hasFlash }?.id
         update { it.copy(shareFront = cam.front, shareBoth = false, shareFlash = lightable(cam), torch = false).zoomed(cam, 1f) }
         turn.start(settings().cameraRotateLock)
-        startCapture(PhoneCamera(context, cam, ::cameraLost), false, widthFor(quality), quality, Streams.Kind.CAMERA, name, withSound) {
+        startCapture(PhoneCamera(context, cam, ::cameraLost), false, chosen.cameraSize.first, chosen.cameraSize.second, Streams.Kind.CAMERA, name, withSound) {
             turn.observer(it) { state.shareFront }
         }
     }
 
     /** Both cameras at once: the back one big, the front one small in a corner (Flip swaps them). */
-    fun shareBothCameras(quality: Int, name: String, withSound: Boolean = false) = exec.execute {
+    fun shareBothCameras(chosen: ShareOptions, name: String, withSound: Boolean = false) = exec.execute {
         if (state.sharing != null) return@execute
         val ids = DualCamera.pair(context) ?: run {
             update { it.copy(message = text(R.string.share_both_unsupported)) }
             return@execute
         }
-        bitrate = when { quality >= 1080 -> 5000; quality >= 720 -> 3000; else -> 1200 }
+        // Two cameras at more than 30 pictures a second, or in 4K, get the phone hot
+        options = chosen.copy(fps = minOf(30, chosen.fps))
+        val (w, h) = if (chosen.height == ShareOptions.SOURCE) 1920 to 1080 else chosen.cameraSize
         val back = CameraInfo.of(context, ids.first)
         update { it.copy(shareFront = false, shareBoth = true, shareFlash = back?.hasFlash == true, torch = false) }
         turn.start(settings().cameraRotateLock)
         val cam = DualCamera(context, egl.eglBaseContext, ids, ::cameraLost) { front -> turn.extra(front) }
         dual = cam
-        startCapture(cam, false, widthFor(quality), quality, Streams.Kind.CAMERA, name, withSound)
+        startCapture(cam, false, w, h, Streams.Kind.CAMERA, name, withSound)
     }
 
     // The phone's sound (a screen share's) goes on while you talk; the microphone's (a camera's) doesn't
@@ -492,13 +583,6 @@ class StreamEngine(
         }
     }
 
-    // 16:9 for HD and Full HD, 4:3 for the data saver (as cameras offer them)
-    private fun widthFor(height: Int) = when {
-        height >= 1080 -> 1920
-        height >= 720 -> 1280
-        else -> 640
-    }
-
     /** The warning about a share was closed. */
     fun clearMessage() = exec.execute {
         if (state.message != null) update { it.copy(message = null) }
@@ -511,16 +595,17 @@ class StreamEngine(
         update { it.copy(rotateLocked = on, lockedTurn = turn.extra(false)) }
     }
 
-    /** Starts sharing the screen, with the permission Android gave ([projection]: its result). */
-    fun shareScreen(projection: Intent, width: Int, height: Int, name: String, withSound: Boolean = false) = exec.execute {
+    /** Starts sharing the screen, sent as [chosen], with the permission Android gave ([projection]: its result). */
+    fun shareScreen(projection: Intent, chosen: ShareOptions, name: String, withSound: Boolean = false) = exec.execute {
         if (state.sharing != null) return@execute
-        val cap = ScreenCapturerAndroid(projection, object : MediaProjection.Callback() {
-            override fun onStop() = stopShare()
-        })
-        // At most 1920 on the long side, the screen's shape kept
-        val scale = minOf(1.0, 1920.0 / maxOf(width, height))
-        bitrate = 4000
-        startCapture(cap, true, (width * scale).toInt() / 2 * 2, (height * scale).toInt() / 2 * 2, Streams.Kind.SCREEN, name, withSound)
+        options = chosen
+        val (w, h) = PhoneScreen.size(context)
+        startCapture(PhoneScreen(projection, chosen::fit) { stopShare() }, true, w, h, Streams.Kind.SCREEN, name, withSound) {
+            PhoneScreen.Repeating(it).also { r -> repeating = r }
+        }
+        // A screen that stands still is sent again, for whoever starts watching then
+        repeatTask?.cancel(false)
+        if (state.sharing != null) repeatTask = ticker.scheduleWithFixedDelay({ exec.execute { if (repeating?.still() == true && !state.sharePaused) helper?.forceFrame() } }, 1, 1, TimeUnit.SECONDS)
     }
 
     private fun startCapture(
@@ -528,22 +613,25 @@ class StreamEngine(
         observer: (org.webrtc.CapturerObserver) -> org.webrtc.CapturerObserver = { it },
     ) {
         try {
-            val phoneWanted = withSound && cap is ScreenCapturerAndroid
+            val phoneWanted = withSound && cap is PhoneScreen
             val phoneReady = !withSound || factoryForSound(phone = phoneWanted)
             val src = factory.createVideoSource(screen)
             val help = SurfaceTextureHelper.create("capture", egl.eglBaseContext)
             cap.initialize(help, context.applicationContext, observer(src.capturerObserver))
-            cap.startCapture(w, h, fps)
+            // No more pictures a second than chosen, however many the screen or the camera gives
+            val any = VideoSource.AspectRatio.UNDEFINED
+            src.adaptOutputFormat(any, null, any, null, options.fps)
+            cap.startCapture(w, h, options.fps)
             capturer = cap; source = src; helper = help
             track = factory.createVideoTrack("share", src)
             // The screen's sound is what the phone plays: recorded through the share's own permission
-            val phone = if (phoneWanted && phoneReady) (cap as ScreenCapturerAndroid).mediaProjection?.let { ScreenSound(it) } else null
+            val phone = if (phoneWanted && phoneReady) (cap as PhoneScreen).projection?.let { ScreenSound(it) } else null
             if (phone != null) {
                 phoneSound = phone
             } else if (phoneWanted) {
                 log(if (phoneReady) "No screen to record the sound with: sharing without it" else "Watching a stream: the phone's sound can't be shared now, sharing without it")
             }
-            if (withSound && (cap !is ScreenCapturerAndroid || phone != null)) {
+            if (withSound && (cap !is PhoneScreen || phone != null)) {
                 fun option(key: String, on: Boolean) = org.webrtc.MediaConstraints.KeyValuePair(key, "$on")
                 val constraints = org.webrtc.MediaConstraints().apply {
                     // The phone's sound as it is: no echo cancelling, levelling or filtering meant for a voice
@@ -564,10 +652,11 @@ class StreamEngine(
                     lockedTurn = turn.extra(false), shareSound = sound != null, soundPaused = sound != null && paused(),
                 )
             }
-            send(Streams.setup(name, kind, bitrate, audio = sound != null, returnCode = rc("setup")))
-            log("Share starting: $kind ${w}x$h${if (sound != null) " with sound" else ""}")
+            send(Streams.setup(name, kind, options.kbps, audio = sound != null, returnCode = rc("setup"), viewerLimit = options.viewerLimit))
+            log("Share starting: $kind ${w}x$h, at most ${if (options.height == ShareOptions.SOURCE) "its own size" else "${options.height}p"}, ${options.fps} fps, ${options.kbps} kbit/s${if (sound != null) ", with sound" else ""}")
         } catch (e: Exception) {
             log("Share failed to start: $e")
+            if (cap is PhoneScreen) runCatching { cap.stopCapture() } // Android's permission is let go
             releaseCapture()
             update { it.copy(sharing = null, localVideo = null, message = text(R.string.share_failed)) }
         }
@@ -699,15 +788,53 @@ class StreamEngine(
         for (v in viewers.values.toList()) {
             try {
                 v.pc.transceivers.forEach { it.setDirection(shareDirection()) }
-                val local = offer(v.pc)
-                setLocal(v.pc, local)
-                applyLimits(v.pc)
-                val relabel = Streams.relabelShareOfferH264(Streams.withoutVideoOrientation(Streams.withoutStrayPayloadLines(v.pc.localDescription.description)))
-                v.original = relabel.original
-                send(Streams.renegotiateOffer(id, v.id, relabel.sdp, rc("pause")))
+                v.encoder.reset()
+                offerAgain(id, v, "pause")
             } catch (e: Throwable) {
                 log("Couldn't ${if (paused) "pause" else "go on"} for ${v.id}: $e")
             }
+        }
+    }
+
+    /** A further offer on a viewer's running connection. */
+    private fun offerAgain(id: String, v: Viewer, what: String) {
+        setLocal(v.pc, offer(v.pc))
+        applyLimits(v)
+        val relabel = Streams.relabelShareOfferH264(Streams.withoutVideoOrientation(Streams.withoutStrayPayloadLines(v.pc.localDescription.description)))
+        v.original = relabel.original
+        send(Streams.renegotiateOffer(id, v.id, relabel.sdp, rc(what)))
+    }
+
+    /** Whether the phone's encoder still gives pictures for each viewer; if not, their stream goes on as VP8. */
+    private fun lookAtEncoders() {
+        for (v in viewers.values) {
+            if (!v.answered || v.software || state.sharePaused || v.pc.connectionState() != PeerConnection.PeerConnectionState.CONNECTED) {
+                v.encoder.reset()
+                continue
+            }
+            v.pc.getStats { report ->
+                fun sum(type: String, key: String) = report.statsMap.values.filter { it.type == type && it.members["kind"] == "video" }
+                    .sumOf { (it.members[key] as? Number)?.toLong() ?: 0L }
+                val taken = sum("media-source", "frames")
+                val made = sum("outbound-rtp", "framesEncoded")
+                exec.execute {
+                    if (viewers[v.id] !== v || v.software || state.sharePaused) return@execute
+                    if (v.encoder.stopped(taken, made)) goOnInSoftware(v)
+                }
+            }
+        }
+    }
+
+    private fun goOnInSoftware(v: Viewer) {
+        val id = shareId ?: return
+        log("The phone's video encoder gives nothing: the share goes on as VP8")
+        v.software = true
+        softwareFrom = true
+        try {
+            v.pc.transceivers.filter { it.mediaType == MediaStreamTrack.MediaType.MEDIA_TYPE_VIDEO }.forEach { codecOrder(it, software = true) }
+            offerAgain(id, v, "codec")
+        } catch (e: Throwable) {
+            log("Couldn't change the codec for ${v.id}: $e")
         }
     }
 
@@ -724,7 +851,10 @@ class StreamEngine(
         statsTask?.cancel(false)
         lastVideo = emptyMap()
         statsTask = ticker.scheduleWithFixedDelay({ exec.execute { logStats() } }, 5, 5, java.util.concurrent.TimeUnit.SECONDS)
+        encoderTask?.cancel(false)
+        encoderTask = ticker.scheduleWithFixedDelay({ exec.execute { lookAtEncoders() } }, 3, 3, TimeUnit.SECONDS)
     }
+    private var encoderTask: java.util.concurrent.ScheduledFuture<*>? = null
 
     // The previous stats' video counters, for what happened in between
     private var lastVideo: Map<String, Double> = emptyMap()
@@ -774,6 +904,9 @@ class StreamEngine(
     private fun endShare() {
         statsTask?.cancel(false)
         statsTask = null
+        encoderTask?.cancel(false)
+        encoderTask = null
+        softwareFrom = false
         shareId = null
         sharePending = false
         // First, so WebRTC's recording loop isn't left waiting for the phone's sound while the viewers are let go
@@ -785,6 +918,9 @@ class StreamEngine(
     }
 
     private fun releaseCapture() {
+        repeatTask?.cancel(false)
+        repeatTask = null
+        repeating = null
         // A borrowed flash goes out with the share
         torchApart?.let { id ->
             try { cameraManager?.setTorchMode(id, false) } catch (_: Exception) {}
@@ -832,7 +968,8 @@ class StreamEngine(
         viewers[clid] = v
         try {
             val video = pc.addTransceiver(t, RtpTransceiver.RtpTransceiverInit(shareDirection(), listOf("share")))
-            preferH264(video)
+            v.software = softwareFrom
+            codecOrder(video, v.software)
             // The sound line: the microphone when the stream has sound, else one without a track (the TeamSpeak app
             // never answers an offer with video only)
             val withSound = sound
@@ -846,7 +983,7 @@ class StreamEngine(
             }
             val local = offer(pc)
             setLocal(pc, local)
-            applyLimits(pc)
+            applyLimits(v)
             val relabel = Streams.relabelShareOfferH264(Streams.withoutVideoOrientation(Streams.withoutStrayPayloadLines(pc.localDescription.description)))
             v.original = relabel.original
             send(Streams.accept(id, clid, relabel.sdp, rc("accept")))
@@ -860,27 +997,32 @@ class StreamEngine(
         }
     }
 
-    /** H.264 first when this phone can encode it in hardware (as WebTS prefers it for the TeamSpeak app). */
-    private fun preferH264(t: RtpTransceiver) {
+    /**
+     * H.264 first when this phone can encode it in hardware (as WebTS prefers it for the TeamSpeak app), or VP8 when the
+     * phone's encoder has given up ([software]).
+     */
+    private fun codecOrder(t: RtpTransceiver, software: Boolean) {
         try {
             val caps = factory.getRtpSenderCapabilities(MediaStreamTrack.MediaType.MEDIA_TYPE_VIDEO).codecs
-            val order = listOf("H264", "VP8", "VP9", "AV1")
-            val sorted = caps.sortedBy { c -> order.indexOfFirst { it.equals(c.name, true) }.let { if (it < 0) order.size else it } }
-            t.setCodecPreferences(sorted)
+            t.setCodecPreferences(sorted(caps, if (software) listOf("VP8", "H264", "VP9", "AV1") else listOf("H264", "VP8", "VP9", "AV1")))
         } catch (e: Throwable) {
             log("Codec order not applied: ${e.message}")
         }
     }
 
     /** The real limits are on the connection: bitrate and frame rate, keeping the resolution when it struggles. */
-    private fun applyLimits(pc: PeerConnection) {
-        for (sender in pc.senders) {
+    private fun applyLimits(v: Viewer) {
+        for (sender in v.pc.senders) {
             if (sender.track() == null) continue
             val p = sender.parameters
             p.degradationPreference = RtpParameters.DegradationPreference.MAINTAIN_RESOLUTION
             p.encodings.forEach {
-                it.maxBitrateBps = bitrate * 1000
-                it.maxFramerate = fps
+                it.maxBitrateBps = options.kbps * 1000
+                it.maxFramerate = options.fps
+                // Encoded by the processor alone, more than HD would stutter
+                if (v.software && (options.height > 720 || options.height == ShareOptions.SOURCE)) {
+                    it.scaleResolutionDownBy = if (options.height == 1080) 1.5 else 2.0
+                }
             }
             sender.parameters = p
         }
@@ -913,7 +1055,7 @@ class StreamEngine(
                     v.offerSent = false
                     val local = offer(v.pc, restart = true)
                     setLocal(v.pc, local)
-                    applyLimits(v.pc)
+                    applyLimits(v)
                     val relabel = Streams.relabelShareOfferH264(Streams.withoutVideoOrientation(Streams.withoutStrayPayloadLines(v.pc.localDescription.description)))
                     v.original = relabel.original
                     v.answered = false

@@ -644,7 +644,7 @@ object Example {
         override fun toggleMic() {}
         override fun toggleSound() {}
         override fun openSettings() {}
-        override fun send(key: Chat.Key, text: String) {}
+        override fun send(key: Chat.Key, text: String) = true
         override fun openPrivate(person: ServerModel.Client) {}
         override fun closePrivate(uid: String) {}
         override fun poke(person: ServerModel.Client, text: String) {}
@@ -658,8 +658,8 @@ object Example {
         override fun addFavorite(f: Favorite) {}
         override fun watch(person: ServerModel.Client) {}
         override fun stopWatching() {}
-        override fun shareCamera(front: Boolean, quality: Int, sound: Boolean) {}
-        override fun shareScreen(sound: Boolean) {}
+        override fun shareCamera(front: Boolean, options: ShareOptions, sound: Boolean) {}
+        override fun shareScreen(options: ShareOptions, sound: Boolean) {}
         override fun stopShare() {}
         override fun flipCamera() {}
     }

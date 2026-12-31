@@ -180,7 +180,16 @@
     <string name="camera_back">Задня</string>
     <string name="camera_both">Обидві</string>
     <string name="share_both_desc">Задня камера великою, передня — малою в кутку. Кнопка заміни міняє їх місцями.</string>
-    <string name="share_quality">Якість</string>
+    <string name="share_resolution">Роздільна здатність</string>
+    <string name="share_source">Оригінал</string>
+    <string name="share_source_screen">«Оригінал» передає екран як є. Менше число зменшує його.</string>
+    <string name="share_source_camera">«Оригінал» використовує найбільше зображення камери.</string>
+    <string name="share_frame_rate">Частота кадрів</string>
+    <string name="share_bitrate">Бітрейт</string>
+    <string name="share_viewer_limit">Ліміт глядачів</string>
+    <string name="share_no_limit">Немає</string>
+    <string name="share_more_viewers">Більше глядачів</string>
+    <string name="share_fewer_viewers">Менше глядачів</string>
     <string name="share_quality_480">Економія даних: найменше трафіку, для мобільних мереж.</string>
     <string name="share_quality_720">HD: чітко й досить легко для більшості зʼєднань.</string>
     <string name="share_quality_1080">Full HD: найчіткіше, потрібне добре зʼєднання з обох боків.</string>
@@ -658,6 +667,7 @@
     <string name="end_server_stopped">Сервер перестав відповідати</string>
     <string name="end_lost">Зʼєднання втрачено</string>
     <string name="end_handshake">Не вдалося встановити зʼєднання з сервером.</string>
+    <string name="end_flooding">Серверу потрібна коротка пауза: за короткий час було забагато підключень. Спробуйте знову за пів хвилини.</string>
     <string name="end_by_server">Відключено сервером</string>
     <string name="end_kicked_channel">Вигнано з каналу</string>
     <!-- %1$s is the reason the admin gave -->
@@ -891,4 +901,17 @@
     <string name="talk_button_radio">Кнопка PTT рації працює і з вимкненим екраном або коли відкрито інший застосунок.</string>
     <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
     <string name="more">Більше</string>
+
+    <!-- Lines: ours to the server, and other people's as their apps report them -->
+    <string name="line_title">Підключення</string>
+    <string name="line_refresh">Оновити</string>
+    <string name="line_nothing">Сервер нічого про це не каже.</string>
+    <string name="line_ping">Ping</string>
+    <string name="line_loss">Втрата пакетів</string>
+    <string name="line_no_answer">Немає відповіді</string>
+    <string name="line_connected">Час підключення</string>
+    <string name="line_sending">Надсилання</string>
+    <string name="line_receiving">Отримання</string>
+    <string name="line_sent">Усього надіслано</string>
+    <string name="line_received">Усього отримано</string>
 </resources>

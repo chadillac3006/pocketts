@@ -166,7 +166,16 @@
     <string name="camera_back">Основная</string>
     <string name="camera_both">Обе</string>
     <string name="share_both_desc">Основная камера крупно, фронтальная маленькой в углу. «Поменять» меняет их местами.</string>
-    <string name="share_quality">Качество</string>
+    <string name="share_resolution">Разрешение</string>
+    <string name="share_source">Исходное</string>
+    <string name="share_source_screen">«Исходное» передаёт экран как есть. Меньшее число уменьшает его.</string>
+    <string name="share_source_camera">«Исходное» использует самую большую картинку камеры.</string>
+    <string name="share_frame_rate">Частота кадров</string>
+    <string name="share_bitrate">Битрейт</string>
+    <string name="share_viewer_limit">Лимит зрителей</string>
+    <string name="share_no_limit">Нет</string>
+    <string name="share_more_viewers">Больше зрителей</string>
+    <string name="share_fewer_viewers">Меньше зрителей</string>
     <string name="share_quality_480">Экономия трафика: меньше всего данных, для мобильных сетей.</string>
     <string name="share_quality_720">HD: чётко и достаточно легко для большинства соединений.</string>
     <string name="share_quality_1080">Full HD: чётче всего, нужно хорошее соединение с обеих сторон.</string>
@@ -625,6 +634,7 @@
     <string name="end_server_stopped">Сервер перестал отвечать</string>
     <string name="end_lost">Соединение потеряно</string>
     <string name="end_handshake">Не удалось установить соединение с сервером.</string>
+    <string name="end_flooding">Серверу нужна короткая пауза: за короткое время было слишком много подключений. Попробуйте снова через полминуты.</string>
     <string name="end_by_server">Отключено сервером</string>
     <string name="end_kicked_channel">Вас выгнали из канала</string>
     <string name="end_kicked_channel_reason">Вас выгнали из канала: %1$s</string>
@@ -850,4 +860,17 @@
     <string name="talk_button_radio">Кнопка PTT рации работает и при выключенном экране или когда открыто другое приложение.</string>
     <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
     <string name="more">Ещё</string>
+
+    <!-- Lines: ours to the server, and other people's as their apps report them -->
+    <string name="line_title">Подключение</string>
+    <string name="line_refresh">Обновить</string>
+    <string name="line_nothing">Сервер ничего об этом не сообщает.</string>
+    <string name="line_ping">Ping</string>
+    <string name="line_loss">Потеря пакетов</string>
+    <string name="line_no_answer">Нет ответа</string>
+    <string name="line_connected">Время подключения</string>
+    <string name="line_sending">Отправка</string>
+    <string name="line_receiving">Приём</string>
+    <string name="line_sent">Всего отправлено</string>
+    <string name="line_received">Всего получено</string>
 </resources>

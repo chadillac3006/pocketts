@@ -104,7 +104,7 @@ fun ChatPanel(
     view: Chat.Key,
     onView: (Chat.Key) -> Unit,
     onCloseTab: (String) -> Unit,
-    onSend: (Chat.Key, String) -> Unit,
+    onSend: (Chat.Key, String) -> Boolean, // false: not sent, so the text stays
     onPicture: (List<Uri>, String) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier,
     draft: (Chat.Key) -> String = { "" },
@@ -402,7 +402,7 @@ private fun MessageBox(
     sendingPicture: Boolean,
     progress: Pair<Int, Int>?,
     onPicture: (List<Uri>, String) -> Unit,
-    onSend: (String) -> Unit,
+    onSend: (String) -> Boolean,
 ) {
     // Each conversation its own unsent text: switching chats keeps it there, and doesn't carry it to another
     var text by remember(key) { mutableStateOf(draft(key)) }
@@ -475,8 +475,7 @@ private fun MessageBox(
             pending = emptyList()
             type("")
         } else if (text.isNotBlank()) {
-            onSend(text)
-            type("")
+            if (onSend(text)) type("")
         }
     }
     Row(

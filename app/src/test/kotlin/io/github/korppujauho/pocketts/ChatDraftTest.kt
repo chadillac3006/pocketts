@@ -32,6 +32,7 @@ class ChatDraftTest {
 
     private val drafts = HashMap<Chat.Key, String>()
     private val sent = mutableListOf<Pair<Chat.Key, String>>()
+    private var online = true
     private val channel = Chat.Key.Channel(1)
     private val robin = Chat.Key.Private("robin=")
 
@@ -39,7 +40,7 @@ class ChatDraftTest {
         PocketTsTheme {
             var view by remember { mutableStateOf<Chat.Key>(channel) }
             ChatPanel(
-                Example.chatState(), view, onView = { view = it }, onCloseTab = {}, onSend = { k, t -> sent += k to t },
+                Example.chatState(), view, onView = { view = it }, onCloseTab = {}, onSend = { k, t -> if (online) sent += k to t; online },
                 draft = { drafts[it].orEmpty() }, onDraft = { k, t -> if (t.isEmpty()) drafts.remove(k) else drafts[k] = t },
             )
         }
@@ -62,6 +63,21 @@ class ChatDraftTest {
         tab("Robin")
         assertEquals("Psst back", shown())
         assertEquals(mapOf(channel to "Match at 8?", robin to "Psst back"), drafts)
+    }
+
+    /** Not sent (the connection is away just now): the text stays, and goes with the next try. */
+    @Test
+    fun whatIsntSentStays() {
+        online = false
+        open()
+        box().performTextInput("Match at 8?")
+        compose.onNodeWithContentDescription("Send").performClick()
+        assertEquals("Match at 8?", shown())
+        assertEquals(mapOf<Chat.Key, String>(channel to "Match at 8?"), drafts)
+        online = true
+        compose.onNodeWithContentDescription("Send").performClick()
+        assertEquals(listOf<Pair<Chat.Key, String>>(channel to "Match at 8?"), sent)
+        assertEquals("", shown())
     }
 
     @Test

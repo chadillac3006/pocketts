@@ -30,6 +30,8 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
         fun onDisconnected(reason: String?) {}
         /** Nothing has come from the server for a few seconds ([down]), or it is heard again. The connection is still on. */
         fun onLineDown(down: Boolean) {}
+        /** Every second: the last ping's round trip (null: no answer yet), and the share of recent pings without one (0 - 100). */
+        fun onLineQuality(pingMs: Int?, lossPercent: Int) {}
     }
 
     class Voice(val packetId: Int, val clientId: Int, val codec: Int, val data: ByteArray, val whisper: Boolean)
@@ -230,6 +232,7 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
 
     // The figures other people's clients see about us (ConnectionStats.kt), and the pings waiting for their pong
     private val stats = ConnectionStats()
+    private val line = LineQuality()
     private val pingTimes = HashMap<Int, Long>()
 
     // ====== API (any thread) ======
@@ -337,6 +340,7 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
         pending.clear()
         pingTimes.clear()
         stats.reset()
+        line.reset()
         initPending = null
         fragments = null
         disconnectReason = null
@@ -667,7 +671,10 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
                 // The pong carries the ping's id, in its content or in its own packet id, depending on the server
                 val echoed = ((data[0].toInt() and 0xff) shl 8) or (data[1].toInt() and 0xff)
                 val sent = pingTimes.remove(echoed) ?: pingTimes.remove(id)
-                if (sent != null) stats.addRtt((now() - sent).toDouble())
+                if (sent != null) {
+                    stats.addRtt((now() - sent).toDouble())
+                    line.answered(now() - sent)
+                }
             }
             Type.VOICE, Type.VOICE_WHISPER -> if (data.size >= 5) {
                 listener.onVoice(
@@ -929,6 +936,8 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
         pinger = exec.scheduleWithFixedDelay({
             if (state == State.CONNECTED) {
                 stats.secondPassed()
+                line.pinged()
+                listener.onLineQuality(line.pingMs, line.lossPercent)
                 pingTimes[outId[Type.PING]] = now()
                 sendOutgoing(ByteArray(0), Type.PING)
             }

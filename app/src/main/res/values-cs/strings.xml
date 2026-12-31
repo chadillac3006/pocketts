@@ -176,7 +176,16 @@
     <string name="camera_back">Zadní</string>
     <string name="camera_both">Obě</string>
     <string name="share_both_desc">Zadní kamera zabírá většinu obrazu, přední je v malém okně v rohu. Tlačítkem Prohodit kamery je vyměníte.</string>
-    <string name="share_quality">Kvalita</string>
+    <string name="share_resolution">Rozlišení</string>
+    <string name="share_source">Originál</string>
+    <string name="share_source_screen">Originál odesílá obrazovku tak, jak je. Menší číslo ji zmenší.</string>
+    <string name="share_source_camera">Originál používá největší obraz fotoaparátu.</string>
+    <string name="share_frame_rate">Snímková frekvence</string>
+    <string name="share_bitrate">Datový tok</string>
+    <string name="share_viewer_limit">Limit diváků</string>
+    <string name="share_no_limit">Žádné</string>
+    <string name="share_more_viewers">Více diváků</string>
+    <string name="share_fewer_viewers">Méně diváků</string>
     <string name="share_quality_480">Úspora dat: nejnižší spotřeba dat, vhodné pro mobilní sítě.</string>
     <string name="share_quality_720">HD: ostrý obraz s přiměřenými nároky pro většinu připojení.</string>
     <string name="share_quality_1080">Full HD: nejostřejší obraz, vyžaduje dobré připojení na obou stranách.</string>
@@ -654,6 +663,7 @@
     <string name="end_server_stopped">Server přestal odpovídat</string>
     <string name="end_lost">Spojení bylo ztraceno</string>
     <string name="end_handshake">Nepodařilo se navázat spojení se serverem.</string>
+    <string name="end_flooding">Server chce krátkou pauzu: v krátké době bylo příliš mnoho připojení. Zkus to znovu za půl minuty.</string>
     <string name="end_by_server">Server vás odpojil</string>
     <string name="end_kicked_channel">Byli jste vykopnuti z kanálu</string>
     <!-- %1$s is the reason the admin gave -->
@@ -887,4 +897,17 @@
     <string name="talk_button_radio">Tlačítko PTT vysílačky funguje i při vypnuté obrazovce nebo když je vpředu jiná aplikace.</string>
     <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
     <string name="more">Více</string>
+
+    <!-- Lines: ours to the server, and other people's as their apps report them -->
+    <string name="line_title">Připojení</string>
+    <string name="line_refresh">Obnovit</string>
+    <string name="line_nothing">Server o tom nic neříká.</string>
+    <string name="line_ping">Ping</string>
+    <string name="line_loss">Ztracené pakety</string>
+    <string name="line_no_answer">Žádná odpověď</string>
+    <string name="line_connected">Připojeno</string>
+    <string name="line_sending">Odesílání</string>
+    <string name="line_receiving">Příjem</string>
+    <string name="line_sent">Odesláno celkem</string>
+    <string name="line_received">Přijato celkem</string>
 </resources>

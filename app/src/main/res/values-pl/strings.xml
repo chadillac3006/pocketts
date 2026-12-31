@@ -176,7 +176,16 @@
     <string name="camera_back">Tylna</string>
     <string name="camera_both">Obie</string>
     <string name="share_both_desc">Tylna kamera duża, przednia mała w rogu. Przycisk zamiany zamienia je miejscami.</string>
-    <string name="share_quality">Jakość</string>
+    <string name="share_resolution">Rozdzielczość</string>
+    <string name="share_source">Oryginał</string>
+    <string name="share_source_screen">Oryginał wysyła ekran bez zmian. Mniejsza liczba go zmniejsza.</string>
+    <string name="share_source_camera">Oryginał używa największego obrazu z aparatu.</string>
+    <string name="share_frame_rate">Klatki na sekundę</string>
+    <string name="share_bitrate">Przepływność</string>
+    <string name="share_viewer_limit">Limit widzów</string>
+    <string name="share_no_limit">Brak</string>
+    <string name="share_more_viewers">Więcej widzów</string>
+    <string name="share_fewer_viewers">Mniej widzów</string>
     <string name="share_quality_480">Oszczędzanie danych: najmniej danych, do sieci komórkowej.</string>
     <string name="share_quality_720">HD: ostry obraz, wystarczająco lekki dla większości połączeń.</string>
     <string name="share_quality_1080">Full HD: najostrzejszy, wymaga dobrego połączenia po obu stronach.</string>
@@ -654,6 +663,7 @@
     <string name="end_server_stopped">Serwer przestał odpowiadać</string>
     <string name="end_lost">Utracono połączenie</string>
     <string name="end_handshake">Nie udało się nawiązać połączenia z serwerem.</string>
+    <string name="end_flooding">Serwer prosi o krótką przerwę: w krótkim czasie było zbyt wiele połączeń. Spróbuj ponownie za pół minuty.</string>
     <string name="end_by_server">Serwer zakończył połączenie</string>
     <string name="end_kicked_channel">Wyrzucono z kanału</string>
     <!-- %1$s is the reason the admin gave -->
@@ -887,4 +897,17 @@
     <string name="talk_button_radio">Przycisk PTT radiotelefonu działa też przy wyłączonym ekranie lub gdy inna aplikacja jest na wierzchu.</string>
     <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
     <string name="more">Więcej</string>
+
+    <!-- Lines: ours to the server, and other people's as their apps report them -->
+    <string name="line_title">Połączenie</string>
+    <string name="line_refresh">Odśwież</string>
+    <string name="line_nothing">Serwer nic o tym nie mówi.</string>
+    <string name="line_ping">Ping</string>
+    <string name="line_loss">Utracone pakiety</string>
+    <string name="line_no_answer">Brak odpowiedzi</string>
+    <string name="line_connected">Połączono od</string>
+    <string name="line_sending">Wysyłanie</string>
+    <string name="line_receiving">Odbieranie</string>
+    <string name="line_sent">Wysłano łącznie</string>
+    <string name="line_received">Odebrano łącznie</string>
 </resources>

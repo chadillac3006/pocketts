@@ -94,6 +94,8 @@ fun PersonSheet(
     onGroups: (() -> Unit)? = null,
     whispered: Boolean = false,
     onWhisper: (() -> Unit)? = null,
+    line: io.github.korppujauho.pocketts.proto.ConnectionInfo? = null,
+    onLine: (() -> Unit)? = null, // asks how their line is doing (null: not connected)
 ) = Solid {
     // Solid over a background picture: the sheet is over the screens, not the picture
     ModalBottomSheet(
@@ -173,6 +175,7 @@ fun PersonSheet(
                 }
             }
             if (admin) AdminTiles(onMove, onKick, onBan, onGroups)
+            if (onLine != null) LineCard(line, onLine)
         }
     }
 }

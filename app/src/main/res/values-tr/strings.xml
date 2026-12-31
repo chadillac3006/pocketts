@@ -164,7 +164,16 @@
     <string name="camera_back">Arka</string>
     <string name="camera_both">İkisi</string>
     <string name="share_both_desc">Arka kamera büyük, ön kamera köşede küçük görünür. Yer değiştir düğmesi ikisinin yerini değiştirir.</string>
-    <string name="share_quality">Kalite</string>
+    <string name="share_resolution">Çözünürlük</string>
+    <string name="share_source">Orijinal</string>
+    <string name="share_source_screen">Orijinal, ekranı olduğu gibi gönderir. Daha küçük bir sayı onu küçültür.</string>
+    <string name="share_source_camera">Orijinal, kameranın en büyük görüntüsünü kullanır.</string>
+    <string name="share_frame_rate">Kare hızı</string>
+    <string name="share_bitrate">Bit hızı</string>
+    <string name="share_viewer_limit">İzleyici sınırı</string>
+    <string name="share_no_limit">Yok</string>
+    <string name="share_more_viewers">Daha çok izleyici</string>
+    <string name="share_fewer_viewers">Daha az izleyici</string>
     <string name="share_quality_480">Veri tasarrufu: en az veri, mobil ağlar için.</string>
     <string name="share_quality_720">HD: net ve çoğu bağlantı için yeterince hafif.</string>
     <string name="share_quality_1080">Full HD: en net görüntü, iki tarafta da iyi bağlantı gerekir.</string>
@@ -601,6 +610,7 @@
     <string name="end_server_stopped">Sunucu yanıt vermeyi bıraktı</string>
     <string name="end_lost">Bağlantı koptu</string>
     <string name="end_handshake">Sunucuyla bağlantı kurulamadı.</string>
+    <string name="end_flooding">Sunucu kısa bir ara istiyor: kısa sürede çok fazla bağlantı oldu. Yarım dakika sonra tekrar dene.</string>
     <string name="end_by_server">Sunucu bağlantıyı kesti</string>
     <string name="end_kicked_channel">Kanaldan atıldın</string>
     <string name="end_kicked_channel_reason">Kanaldan atıldın: %1$s</string>
@@ -820,4 +830,17 @@
     <string name="talk_button_radio">Bir telsizin PTT düğmesi ekran kapalıyken veya önde başka bir uygulama varken de çalışır.</string>
     <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
     <string name="more">Daha fazla</string>
+
+    <!-- Lines: ours to the server, and other people's as their apps report them -->
+    <string name="line_title">Bağlantı</string>
+    <string name="line_refresh">Yenile</string>
+    <string name="line_nothing">Sunucu bu konuda bir şey söylemiyor.</string>
+    <string name="line_ping">Ping</string>
+    <string name="line_loss">Paket kaybı</string>
+    <string name="line_no_answer">Yanıt yok</string>
+    <string name="line_connected">Bağlantı süresi</string>
+    <string name="line_sending">Gönderme</string>
+    <string name="line_receiving">Alma</string>
+    <string name="line_sent">Toplam gönderilen</string>
+    <string name="line_received">Toplam alınan</string>
 </resources>

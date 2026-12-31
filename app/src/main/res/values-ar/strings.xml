@@ -181,7 +181,16 @@
     <string name="camera_back">الخلفية</string>
     <string name="camera_both">كلتاهما</string>
     <string name="share_both_desc">الكاميرا الخلفية كبيرة، والأمامية صغيرة في الزاوية. زر التبديل يبدّل مكانيهما.</string>
-    <string name="share_quality">الجودة</string>
+    <string name="share_resolution">الدقة</string>
+    <string name="share_source">الأصل</string>
+    <string name="share_source_screen">«الأصل» يرسل الشاشة كما هي. الرقم الأصغر يصغّرها.</string>
+    <string name="share_source_camera">«الأصل» يستخدم أكبر صورة للكاميرا.</string>
+    <string name="share_frame_rate">معدل الإطارات</string>
+    <string name="share_bitrate">معدل البت</string>
+    <string name="share_viewer_limit">الحد الأقصى للمشاهدين</string>
+    <string name="share_no_limit">لا شيء</string>
+    <string name="share_more_viewers">مشاهدون أكثر</string>
+    <string name="share_fewer_viewers">مشاهدون أقل</string>
     <string name="share_quality_480">توفير البيانات: أقل استهلاك للبيانات، لشبكات الهاتف المحمول.</string>
     <string name="share_quality_720">HD: صورة واضحة، وخفيفة بما يكفي لمعظم الاتصالات.</string>
     <string name="share_quality_1080">Full HD: الأوضح، ويتطلب اتصالًا جيدًا لدى الطرفين.</string>
@@ -682,6 +691,7 @@
     <string name="end_server_stopped">توقف الخادم عن الرد</string>
     <string name="end_lost">انقطع الاتصال</string>
     <string name="end_handshake">تعذّر إعداد الاتصال بالخادم.</string>
+    <string name="end_flooding">يريد الخادم استراحة قصيرة: كانت هناك اتصالات كثيرة جدًا في وقت قصير. حاول مرة أخرى بعد نصف دقيقة.</string>
     <string name="end_by_server">قطع الخادم الاتصال</string>
     <string name="end_kicked_channel">طُردت من القناة</string>
     <!-- %1$s is the reason the admin gave -->
@@ -921,4 +931,17 @@
     <string name="talk_button_radio">زر PTT في جهاز اللاسلكي يعمل أيضًا والشاشة مطفأة أو عند وجود تطبيق آخر في المقدمة.</string>
     <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
     <string name="more">المزيد</string>
+
+    <!-- Lines: ours to the server, and other people's as their apps report them -->
+    <string name="line_title">الاتصال</string>
+    <string name="line_refresh">تحديث</string>
+    <string name="line_nothing">لا يقول الخادم شيئًا عن ذلك.</string>
+    <string name="line_ping">Ping</string>
+    <string name="line_loss">فقدان الحزم</string>
+    <string name="line_no_answer">لا رد</string>
+    <string name="line_connected">مدة الاتصال</string>
+    <string name="line_sending">الإرسال</string>
+    <string name="line_receiving">الاستقبال</string>
+    <string name="line_sent">إجمالي المُرسَل</string>
+    <string name="line_received">إجمالي المُستقبَل</string>
 </resources>

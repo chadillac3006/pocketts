@@ -519,20 +519,24 @@ private fun FullScreenPlayer(
     }
 }
 
-/** WebTS's "Share" window: what (camera or screen), which camera, how good. */
+/** WebTS's "Share" window: what (camera or screen), which camera, and how it's sent: size, frame rate, bitrate, viewers. */
 @Composable
 fun ShareDialog(
-    onCamera: (front: Boolean, quality: Int, sound: Boolean) -> Unit, onScreen: (sound: Boolean) -> Unit, onDismiss: () -> Unit,
-    onBoth: (quality: Int, sound: Boolean) -> Unit = { _, _ -> }, canBoth: Boolean = false, sound: Boolean = false,
+    onCamera: (front: Boolean, options: io.github.korppujauho.pocketts.ShareOptions, sound: Boolean) -> Unit,
+    onScreen: (options: io.github.korppujauho.pocketts.ShareOptions, sound: Boolean) -> Unit, onDismiss: () -> Unit,
+    onBoth: (options: io.github.korppujauho.pocketts.ShareOptions, sound: Boolean) -> Unit = { _, _ -> }, canBoth: Boolean = false, sound: Boolean = false,
     screenSound: Boolean = true,
     screenSoundBlocked: Boolean = false, // watching a stream: the phone's sound can't go with the screen now
+    cameraOptions: io.github.korppujauho.pocketts.ShareOptions = io.github.korppujauho.pocketts.ShareOptions.CAMERA,
+    screenOptions: io.github.korppujauho.pocketts.ShareOptions = io.github.korppujauho.pocketts.ShareOptions.SCREEN,
+    startScreen: Boolean = false,
 ) {
     var withSound by remember { mutableStateOf(sound) }
     var withScreenSound by remember { mutableStateOf(screenSound) }
-    var screen by remember { mutableStateOf(false) }
+    var screen by remember { mutableStateOf(startScreen) }
     var camera by remember { mutableStateOf(0) } // front, back, both
-    var quality by remember { mutableStateOf(720) }
-    val qualities = listOf(480, 720, 1080)
+    var forCamera by remember { mutableStateOf(cameraOptions) }
+    var forScreen by remember { mutableStateOf(screenOptions) }
     TsDialog(
         onDismiss = onDismiss, title = stringResource(if (screen) R.string.share_screen_title else R.string.share_camera_title),
         icon = if (screen) androidx.compose.material.icons.Icons.AutoMirrored.Rounded.ScreenShare else androidx.compose.material.icons.Icons.Rounded.Videocam, tint = Ts.share,
@@ -541,9 +545,9 @@ fun ShareDialog(
             PillButton(stringResource(R.string.cancel), onClick = onDismiss)
             PillButton(stringResource(R.string.start), PillKind.PRIMARY) {
                 when {
-                    screen -> onScreen(withScreenSound && !screenSoundBlocked)
-                    camera == 2 -> onBoth(quality, withSound)
-                    else -> onCamera(camera == 0, quality, withSound)
+                    screen -> onScreen(forScreen, withScreenSound && !screenSoundBlocked)
+                    camera == 2 -> onBoth(forCamera, withSound)
+                    else -> onCamera(camera == 0, forCamera, withSound)
                 }
             }
         },
@@ -574,22 +578,14 @@ fun ShareDialog(
                     Text(stringResource(R.string.share_camera), color = Ts.text, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                     Segments(listOf(stringResource(R.string.camera_front), stringResource(R.string.camera_back)) + if (canBoth) listOf(stringResource(R.string.camera_both)) else emptyList(), camera) { camera = it }
                     if (camera == 2) Text(stringResource(R.string.share_both_desc), color = Ts.muted, fontSize = 13.sp)
-                    Text(stringResource(R.string.share_quality), color = Ts.text, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                    Segments(listOf("480p", "720p", "1080p"), qualities.indexOf(quality)) { quality = qualities[it] }
-                    Text(
-                        when (quality) {
-                            480 -> stringResource(R.string.share_quality_480)
-                            720 -> stringResource(R.string.share_quality_720)
-                            else -> stringResource(R.string.share_quality_1080)
-                        },
-                        color = Ts.muted, fontSize = 13.sp,
-                    )
+                    HowSent(forCamera, screen = false) { forCamera = it }
                     SoundChoice(
                         stringResource(R.string.share_sound), withSound,
                         stringResource(if (withSound) R.string.share_sound_on_desc else R.string.share_sound_off_desc),
                     ) { withSound = it }
                 } else {
                     Text(stringResource(R.string.share_screen_desc), color = Ts.muted, fontSize = 13.sp)
+                    HowSent(forScreen, screen = true) { forScreen = it }
                     SoundChoice(
                         stringResource(R.string.share_screen_sound), withScreenSound && !screenSoundBlocked,
                         stringResource(
@@ -603,6 +599,43 @@ fun ShareDialog(
                     ) { withScreenSound = it }
                 }
             }
+    }
+}
+
+/** How a share is sent: the picture's size, pictures a second, the data it may take, and how many may watch. */
+@Composable
+private fun HowSent(o: io.github.korppujauho.pocketts.ShareOptions, screen: Boolean, onChange: (io.github.korppujauho.pocketts.ShareOptions) -> Unit) {
+    val all = io.github.korppujauho.pocketts.ShareOptions.Companion
+    @Composable
+    fun Heading(text: String, modifier: Modifier = Modifier) = Text(text, color = Ts.text, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, modifier = modifier)
+    Heading(stringResource(R.string.share_resolution))
+    Segments(all.HEIGHTS.map { if (it == all.SOURCE) stringResource(R.string.share_source) else "${it}p" }, all.HEIGHTS.indexOf(o.height)) { onChange(o.sized(height = all.HEIGHTS[it])) }
+    Text(
+        stringResource(
+            when (o.height) {
+                480 -> R.string.share_quality_480
+                720 -> R.string.share_quality_720
+                all.SOURCE -> if (screen) R.string.share_source_screen else R.string.share_source_camera
+                else -> R.string.share_quality_1080
+            },
+        ),
+        color = Ts.muted, fontSize = 13.sp,
+    )
+    Heading(stringResource(R.string.share_frame_rate))
+    Segments(all.RATES.map { "$it fps" }, all.RATES.indexOf(o.fps)) { onChange(o.sized(fps = all.RATES[it])) }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Heading(stringResource(R.string.share_bitrate), Modifier.weight(1f))
+        Text("${o.kbps} kbit/s", color = Ts.bright, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+    }
+    TsSlider(o.kbps.toFloat(), all.KBPS.first.toFloat()..all.KBPS.last.toFloat(), 0) { onChange(o.copy(kbps = Math.round(it / 100) * 100)) }
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Heading(stringResource(R.string.share_viewer_limit), Modifier.weight(1f))
+        RoundButton(Icons.Filled.Remove, stringResource(R.string.share_fewer_viewers), Ts.text, size = 36.dp) { onChange(o.copy(viewerLimit = maxOf(0, o.viewerLimit - 1))) }
+        Text(
+            if (o.viewerLimit == 0) stringResource(R.string.share_no_limit) else "${o.viewerLimit}", color = Ts.bright, fontWeight = FontWeight.SemiBold, fontSize = 14.sp,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.width(56.dp),
+        )
+        RoundButton(Icons.Filled.Add, stringResource(R.string.share_more_viewers), Ts.text, size = 36.dp) { onChange(o.copy(viewerLimit = minOf(all.MAX_VIEWERS, o.viewerLimit + 1))) }
     }
 }
 

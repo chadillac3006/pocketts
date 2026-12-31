@@ -49,9 +49,9 @@ class MainActivity : ComponentActivity() {
     }
 
     /** The camera: asked for first if needed. */
-    fun shareCamera(front: Boolean, quality: Int, sound: Boolean) = withCamera { Session.shareCamera(front, quality, sound) }
+    fun shareCamera(front: Boolean, options: ShareOptions, sound: Boolean) = withCamera { Session.shareCamera(front, options, sound) }
 
-    fun shareBothCameras(quality: Int, sound: Boolean) = withCamera { Session.shareBothCameras(quality, sound) }
+    fun shareBothCameras(options: ShareOptions, sound: Boolean) = withCamera { Session.shareBothCameras(options, sound) }
 
     private fun withCamera(start: () -> Unit) {
         if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
@@ -107,14 +107,13 @@ class MainActivity : ComponentActivity() {
     private val askScreen = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val data = result.data
         if (result.resultCode == RESULT_OK && data != null) {
-            val m = resources.displayMetrics
-            Session.shareScreen(data, m.widthPixels, m.heightPixels)
+            Session.shareScreen(data)
         }
     }
 
     /** The screen ([sound]: with what the phone plays): Android asks the person first. */
-    fun shareScreen(sound: Boolean) {
-        Session.setScreenSound(sound) // remembered now: the app may be made again while Android asks
+    fun shareScreen(options: ShareOptions, sound: Boolean) {
+        Session.keepScreenChoices(options, sound) // remembered now: the app may be made again while Android asks
         val pm = getSystemService(android.media.projection.MediaProjectionManager::class.java)
         askScreen.launch(pm.createScreenCaptureIntent())
     }
@@ -354,6 +353,7 @@ private fun readBackground(app: android.content.Context, version: Int) {
 @Composable
 private fun App() {
     val state by Session.state.collectAsState()
+    val line = Session.line.collectAsState() // read only where it's shown, too
     val voices = Session.voices.collectAsState() // handed on as it is: only the talking indicators read it
     val favs by favorites.collectAsState()
     val ctx = LocalContext.current
@@ -377,7 +377,7 @@ private fun App() {
         androidx.compose.foundation.layout.Box {
             ServerScreen(
                 state, SessionActions, AppSettingsActions(ctx), favorites = favs, egl = egl,
-                canBoth = canBoth, pip = pip, voices = voices,
+                canBoth = canBoth, pip = pip, voices = voices, line = line,
             )
             if (pip) io.github.korppujauho.pocketts.ui.PipPlayer(state.stream, egl)
         }
@@ -501,7 +501,7 @@ private object SessionActions : ServerActions {
     }
     override fun toggleSound() = Session.toggleSound()
     override fun openSettings() {}
-    override fun send(key: Chat.Key, text: String) = Session.send(key, text)
+    override fun send(key: Chat.Key, text: String): Boolean = Session.send(key, text)
     override fun draft(key: Chat.Key) = Session.draft(key)
     override fun setDraft(key: Chat.Key, text: String) = Session.setDraft(key, text)
     override fun openPrivate(person: ServerModel.Client) = Session.openPrivate(person)
@@ -543,6 +543,7 @@ private object SessionActions : ServerActions {
     override fun toggleWhisperPerson(person: ServerModel.Client) = Session.toggleWhisperPerson(person.id)
     override fun toggleWhisperChannel(channel: ServerModel.Channel) = Session.toggleWhisperChannel(channel.id)
     override fun clearWhisper() = Session.clearWhisper()
+    override fun askLine(person: ServerModel.Client) = Session.askLine(person.id)
     override fun sendPictures(uris: List<android.net.Uri>, text: String) {
         MainActivity.current?.let { Session.sendPictures(it.applicationContext, uris, text) }
     }
@@ -560,11 +561,11 @@ private object SessionActions : ServerActions {
     override fun stopWatching() {
         Session.stopWatching()
     }
-    override fun shareCamera(front: Boolean, quality: Int, sound: Boolean) {
-        MainActivity.current?.shareCamera(front, quality, sound)
+    override fun shareCamera(front: Boolean, options: ShareOptions, sound: Boolean) {
+        MainActivity.current?.shareCamera(front, options, sound)
     }
-    override fun shareScreen(sound: Boolean) {
-        MainActivity.current?.shareScreen(sound)
+    override fun shareScreen(options: ShareOptions, sound: Boolean) {
+        MainActivity.current?.shareScreen(options, sound)
     }
     override fun stopShare() {
         Session.stopShare()
@@ -572,8 +573,8 @@ private object SessionActions : ServerActions {
     override fun flipCamera() {
         Session.flipCamera()
     }
-    override fun shareBothCameras(quality: Int, sound: Boolean) {
-        MainActivity.current?.shareBothCameras(quality, sound)
+    override fun shareBothCameras(options: ShareOptions, sound: Boolean) {
+        MainActivity.current?.shareBothCameras(options, sound)
     }
     override fun setRotateLock(on: Boolean) = Session.setRotateLock(on)
     override fun setTorch(on: Boolean) {

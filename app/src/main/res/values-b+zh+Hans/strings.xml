@@ -163,7 +163,16 @@
     <string name="camera_back">后置</string>
     <string name="camera_both">两个</string>
     <string name="share_both_desc">后置摄像头画面大，前置摄像头画面小，位于角落。「互换」可交换两者。</string>
-    <string name="share_quality">画质</string>
+    <string name="share_resolution">分辨率</string>
+    <string name="share_source">原始</string>
+    <string name="share_source_screen">“原始”按原样发送屏幕。较小的数字会缩小画面。</string>
+    <string name="share_source_camera">“原始”使用相机的最大画面。</string>
+    <string name="share_frame_rate">帧率</string>
+    <string name="share_bitrate">比特率</string>
+    <string name="share_viewer_limit">观众上限</string>
+    <string name="share_no_limit">无</string>
+    <string name="share_more_viewers">增加观众</string>
+    <string name="share_fewer_viewers">减少观众</string>
     <string name="share_quality_480">省流量：数据最少，适合移动网络。</string>
     <string name="share_quality_720">高清：清晰，且对大多数网络足够轻量。</string>
     <string name="share_quality_1080">全高清：最清晰，需要双方都有良好的网络。</string>
@@ -589,6 +598,7 @@
     <string name="end_server_stopped">服务器停止响应</string>
     <string name="end_lost">连接已断开</string>
     <string name="end_handshake">无法与服务器建立连接。</string>
+    <string name="end_flooding">服务器需要稍等一下：短时间内连接次数过多。请半分钟后再试。</string>
     <string name="end_by_server">被服务器断开连接</string>
     <string name="end_kicked_channel">已被踢出频道</string>
     <string name="end_kicked_channel_reason">已被踢出频道：%1$s</string>
@@ -805,4 +815,17 @@
     <string name="talk_button_radio">对讲机的 PTT 键在屏幕关闭或其他应用在前台时也能说话。</string>
     <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
     <string name="more">更多</string>
+
+    <!-- Lines: ours to the server, and other people's as their apps report them -->
+    <string name="line_title">连接</string>
+    <string name="line_refresh">刷新</string>
+    <string name="line_nothing">服务器没有提供相关信息。</string>
+    <string name="line_ping">Ping</string>
+    <string name="line_loss">丢包率</string>
+    <string name="line_no_answer">无应答</string>
+    <string name="line_connected">已连接时长</string>
+    <string name="line_sending">发送</string>
+    <string name="line_receiving">接收</string>
+    <string name="line_sent">发送总量</string>
+    <string name="line_received">接收总量</string>
 </resources>

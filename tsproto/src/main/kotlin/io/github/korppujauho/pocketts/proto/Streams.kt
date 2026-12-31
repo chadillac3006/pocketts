@@ -24,12 +24,13 @@ object Streams {
     fun requestInfo(clientId: Int, returnCode: String) = Commands.build("requeststreaminfo", "clid" to clientId, "return_code" to returnCode)
 
     /** Our share: 1 camera, 2 screen; anyone may watch, peer to peer, no viewer limit. */
-    fun setup(name: String, kind: Kind, bitrateKbps: Int, audio: Boolean, returnCode: String) = Commands.build(
+    /** Announces a stream; [viewerLimit]: how many may watch (0: no limit). */
+    fun setup(name: String, kind: Kind, bitrateKbps: Int, audio: Boolean, returnCode: String, viewerLimit: Int = 0) = Commands.build(
         "setupstream",
         "name" to name.replace(Regex("[\r\n]+"), " ").trim().take(64).ifEmpty { "Screen" },
         "type" to kind.type,
         "bitrate" to bitrateKbps.coerceIn(500, 10000),
-        "accessibility" to 1, "mode" to 1, "viewer_limit" to 0,
+        "accessibility" to 1, "mode" to 1, "viewer_limit" to viewerLimit.coerceIn(0, 999),
         "audio" to if (audio) 1 else 0,
         "return_code" to returnCode,
     )

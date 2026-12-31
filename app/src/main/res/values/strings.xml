@@ -179,7 +179,16 @@
     <string name="camera_back">Back</string>
     <string name="camera_both">Both</string>
     <string name="share_both_desc">The back camera big, the front one small in the corner. Swap switches them.</string>
-    <string name="share_quality">Quality</string>
+    <string name="share_resolution">Resolution</string>
+    <string name="share_source">Source</string>
+    <string name="share_source_screen">Source sends the screen as it is. A lower number shrinks it.</string>
+    <string name="share_source_camera">Source uses the camera\'s biggest picture.</string>
+    <string name="share_frame_rate">Frame rate</string>
+    <string name="share_bitrate">Bitrate</string>
+    <string name="share_viewer_limit">Viewer limit</string>
+    <string name="share_no_limit">None</string>
+    <string name="share_more_viewers">More viewers</string>
+    <string name="share_fewer_viewers">Fewer viewers</string>
     <string name="share_quality_480">Data saver: the least data, for mobile networks.</string>
     <string name="share_quality_720">HD: sharp, and light enough for most connections.</string>
     <string name="share_quality_1080">Full HD: the sharpest, needs a good connection on both ends.</string>
@@ -636,6 +645,7 @@
     <string name="end_server_stopped">The server stopped answering</string>
     <string name="end_lost">Connection lost</string>
     <string name="end_handshake">The connection to the server couldn\'t be set up.</string>
+    <string name="end_flooding">The server wants a short pause: there were too many connections in a short time. Try again in half a minute.</string>
     <string name="end_by_server">Disconnected by the server</string>
     <string name="end_kicked_channel">Kicked from the channel</string>
     <!-- %1$s is the reason the admin gave -->
@@ -863,4 +873,17 @@
     <string name="talk_button_radio">A radio\'s PTT button also talks with the screen off or another app in front.</string>
     <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
     <string name="more">More</string>
+
+    <!-- Lines: ours to the server, and other people's as their apps report them -->
+    <string name="line_title">Connection</string>
+    <string name="line_refresh">Refresh</string>
+    <string name="line_nothing">The server says nothing about it.</string>
+    <string name="line_ping">Ping</string>
+    <string name="line_loss">Packet loss</string>
+    <string name="line_no_answer">No answer</string>
+    <string name="line_connected">Connected for</string>
+    <string name="line_sending">Sending</string>
+    <string name="line_receiving">Receiving</string>
+    <string name="line_sent">Sent in total</string>
+    <string name="line_received">Received in total</string>
 </resources>

@@ -165,7 +165,16 @@
     <string name="camera_back">Traseira</string>
     <string name="camera_both">Ambas</string>
     <string name="share_both_desc">A câmera traseira grande e a frontal pequena no canto. Trocar inverte as duas.</string>
-    <string name="share_quality">Qualidade</string>
+    <string name="share_resolution">Resolução</string>
+    <string name="share_source">Original</string>
+    <string name="share_source_screen">Original envia a tela como ela é. Um número menor a reduz.</string>
+    <string name="share_source_camera">Original usa a maior imagem da câmera.</string>
+    <string name="share_frame_rate">Quadros por segundo</string>
+    <string name="share_bitrate">Taxa de bits</string>
+    <string name="share_viewer_limit">Limite de espectadores</string>
+    <string name="share_no_limit">Nenhum</string>
+    <string name="share_more_viewers">Mais espectadores</string>
+    <string name="share_fewer_viewers">Menos espectadores</string>
     <string name="share_quality_480">Economia de dados: o mínimo de dados, para redes móveis.</string>
     <string name="share_quality_720">HD: nítido e leve o bastante para a maioria das conexões.</string>
     <string name="share_quality_1080">Full HD: o mais nítido, precisa de uma boa conexão nas duas pontas.</string>
@@ -613,6 +622,7 @@
     <string name="end_server_stopped">O servidor parou de responder</string>
     <string name="end_lost">Conexão perdida</string>
     <string name="end_handshake">Não foi possível estabelecer a conexão com o servidor.</string>
+    <string name="end_flooding">O servidor pede uma pausa curta: houve conexões demais em pouco tempo. Tente de novo em meio minuto.</string>
     <string name="end_by_server">Desconectado pelo servidor</string>
     <string name="end_kicked_channel">Expulso do canal</string>
     <string name="end_kicked_channel_reason">Expulso do canal: %1$s</string>
@@ -835,4 +845,17 @@
     <string name="talk_button_radio">O botão PTT de um rádio também funciona com a tela desligada ou com outro app na frente.</string>
     <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
     <string name="more">Mais</string>
+
+    <!-- Lines: ours to the server, and other people's as their apps report them -->
+    <string name="line_title">Conexão</string>
+    <string name="line_refresh">Atualizar</string>
+    <string name="line_nothing">O servidor não diz nada sobre isso.</string>
+    <string name="line_ping">Ping</string>
+    <string name="line_loss">Pacotes perdidos</string>
+    <string name="line_no_answer">Sem resposta</string>
+    <string name="line_connected">Conectado há</string>
+    <string name="line_sending">Enviando</string>
+    <string name="line_receiving">Recebendo</string>
+    <string name="line_sent">Total enviado</string>
+    <string name="line_received">Total recebido</string>
 </resources>

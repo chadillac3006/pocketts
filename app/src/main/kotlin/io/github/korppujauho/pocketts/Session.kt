@@ -2,10 +2,12 @@ package io.github.korppujauho.pocketts
 
 import android.content.Context
 import io.github.korppujauho.pocketts.proto.LogPrivacy
+import io.github.korppujauho.pocketts.proto.Reconnect
 import io.github.korppujauho.pocketts.proto.Chat
 import io.github.korppujauho.pocketts.proto.Command
 import io.github.korppujauho.pocketts.proto.ChannelEdits
 import io.github.korppujauho.pocketts.proto.Commands
+import io.github.korppujauho.pocketts.proto.ConnectionInfo
 import io.github.korppujauho.pocketts.proto.Crypto
 import io.github.korppujauho.pocketts.proto.FileTransfer
 import io.github.korppujauho.pocketts.proto.MessageText
@@ -21,7 +23,6 @@ import kotlinx.coroutines.flow.update
 /** The one connection the app has (or not), and what the screen shows about it. */
 object Session : TsClient.Listener {
     private const val WRONG_CHANNEL_PASSWORD = "781" // "invalid channel password"
-    private const val CLONE_STILL_ON = "521" // "too many clones already connected": our identity is still on
     private const val NO_PERMISSION = "2568" // "insufficient client permissions"
     private const val LEVEL_TOO_LOW = "519" // "could not validate client identity": its extra_msg is the level needed
     private const val AVATAR_TOO_BIG = 2565 // over the server's max avatar file size
@@ -35,6 +36,17 @@ object Session : TsClient.Listener {
     /** Who whispering goes to: people (by client id) and channels, in the order added. */
     data class WhisperList(val people: List<Int> = emptyList(), val channels: List<Int> = emptyList()) {
         val isEmpty: Boolean get() = people.isEmpty() && channels.isEmpty()
+    }
+
+    /** The whisper list by who it is: people by their identity, and channels. */
+    internal data class WhisperWho(val people: List<String> = emptyList(), val channels: List<Int> = emptyList()) {
+        val isEmpty: Boolean get() = people.isEmpty() && channels.isEmpty()
+
+        /** Those of them who are on the server, as it numbers them now. */
+        fun here(clients: Collection<ServerModel.Client>, inList: Set<Int>, ownId: Int) = WhisperList(
+            people = people.flatMap { uid -> clients.filter { it.uid == uid && it.id != ownId }.map { it.id } },
+            channels = channels.filter { it in inList },
+        )
     }
 
     /** A file being saved from the file browser ([upload]: sent to it): [done] bytes of [size]. */
@@ -73,10 +85,12 @@ object Session : TsClient.Listener {
         val sendingPicture: Boolean = false,
         val sendingProgress: Pair<Int, Int>? = null, // sending several pictures: which one (from 1), of how many
         val waitingForOld: Boolean = false, // reconnecting, but the server still has our old connection
+        val lineDown: Boolean = false, // connected, but nothing has come from the server for a few seconds
         val retryPassword: Int = 0, // a channel whose password was just refused: its password is asked again
         val retryRemember: Boolean = false, // ... and whether that one was to be remembered
         val avatarStatus: String? = null, // the profile picture's last change, as words
         val reconnecting: Int = 0, // the try, while getting a lost connection back (0 = not)
+        val lines: Map<Int, ConnectionInfo> = emptyMap(), // people's lines, as asked for ([askLine])
         val stream: StreamEngine.State = StreamEngine.State(),
         val streams: Map<Int, String> = emptyMap(), // running streams: whose and their id
         val away: Boolean = false,
@@ -124,6 +138,12 @@ object Session : TsClient.Listener {
      * those, not the whole screen.
      */
     data class Voices(val talking: Set<Int> = emptySet(), val whispering: Set<Int> = emptySet())
+
+    /** The line to the server: the last ping's round trip (null: no answer), and the loss in per cent. Apart, as it changes each second. */
+    data class Line(val pingMs: Int? = null, val lossPercent: Int = 0)
+
+    private val _line = MutableStateFlow(Line())
+    val line: StateFlow<Line> = _line
 
     private val _voices = MutableStateFlow(Voices())
     val voices: StateFlow<Voices> = _voices
@@ -184,19 +204,25 @@ object Session : TsClient.Listener {
         engine?.setRotateLock(on)
     }
 
-    fun shareCamera(front: Boolean, quality: Int, sound: Boolean) {
-        val name = _state.value.client(_state.value.ownId)?.nickname ?: "Camera"
-        if (_state.value.voice.cameraSound != sound) updateVoice(_state.value.voice.copy(cameraSound = sound))
-        // The service says "camera" before the camera opens (Android's rule for using it in the background)
-        ConnectionService.start(app, app.getString(R.string.notification_sharing_camera), camera = true)
-        streams().shareCamera(front, quality, name, sound && micPermitted())
+    // Remembered for the next share
+    private fun keepCameraChoices(options: ShareOptions, sound: Boolean) {
+        val v = _state.value.voice
+        if (v.cameraSound != sound || v.cameraShare != options) updateVoice(v.copy(cameraSound = sound, cameraShare = options))
     }
 
-    fun shareBothCameras(quality: Int, sound: Boolean) {
+    fun shareCamera(front: Boolean, options: ShareOptions, sound: Boolean) {
         val name = _state.value.client(_state.value.ownId)?.nickname ?: "Camera"
-        if (_state.value.voice.cameraSound != sound) updateVoice(_state.value.voice.copy(cameraSound = sound))
+        keepCameraChoices(options, sound)
+        // The service says "camera" before the camera opens (Android's rule for using it in the background)
+        ConnectionService.start(app, app.getString(R.string.notification_sharing_camera), camera = true)
+        streams().shareCamera(front, options, name, sound && micPermitted())
+    }
+
+    fun shareBothCameras(options: ShareOptions, sound: Boolean) {
+        val name = _state.value.client(_state.value.ownId)?.nickname ?: "Camera"
+        keepCameraChoices(options, sound)
         ConnectionService.start(app, app.getString(R.string.notification_sharing_cameras), camera = true)
-        streams().shareBothCameras(quality, name, sound && micPermitted())
+        streams().shareBothCameras(options, name, sound && micPermitted())
     }
 
     // The camera stream's sound is silent while the microphone is muted or we talk in the channel (else viewers
@@ -206,17 +232,19 @@ object Session : TsClient.Listener {
         return s.inputMuted || !s.micAllowed || s.ownId in _voices.value.talking
     }
 
-    /** Whether a screen share carries what the phone plays. */
-    fun setScreenSound(on: Boolean) {
-        if (_state.value.voice.screenSound != on) updateVoice(_state.value.voice.copy(screenSound = on))
+    /** How the screen is shared, and whether with what the phone plays. */
+    fun keepScreenChoices(options: ShareOptions, sound: Boolean) {
+        val v = _state.value.voice
+        if (v.screenSound != sound || v.screenShare != options) updateVoice(v.copy(screenSound = sound, screenShare = options))
     }
 
     /** Screen sharing, with Android's permission ([projection]); the service must say "screen" before it starts. */
-    fun shareScreen(projection: android.content.Intent, width: Int, height: Int) {
+    fun shareScreen(projection: android.content.Intent) {
         val name = _state.value.client(_state.value.ownId)?.nickname ?: "Screen"
         val sound = _state.value.voice.screenSound
+        val options = _state.value.voice.screenShare
         // Recording what other apps play needs the microphone's permission too
-        ConnectionService.onForeground = { streams().shareScreen(projection, width, height, name, sound && micPermitted()) }
+        ConnectionService.onForeground = { streams().shareScreen(projection, options, name, sound && micPermitted()) }
         ConnectionService.start(app, app.getString(R.string.notification_sharing_screen), projection = true)
     }
     private var player: VoicePlayer? = null
@@ -295,8 +323,9 @@ object Session : TsClient.Listener {
     // server tells where we are after the list's first part already.
     private var channelAskedFor: Target? = null
     private var channelListDone = false
-    private var retries = 0
-    private var oldWaits = 0 // tries refused because the server still had our old connection
+    @Volatile private var reconnect = Reconnect()
+    @Volatile private var lastChannel = 0 // where we are, or were when the connection went
+    private val typedPasswords = java.util.concurrent.ConcurrentHashMap<Int, String>() // the channels' passwords used in this connection
     @Volatile private var wasConnected = false // only a connection that worked is tried again
     private val retryTimer = java.util.concurrent.Executors.newSingleThreadScheduledExecutor { r -> Thread(r, "reconnect").apply { isDaemon = true } }
     private var retryTask: java.util.concurrent.ScheduledFuture<*>? = null
@@ -313,8 +342,10 @@ object Session : TsClient.Listener {
 
     private fun connectTo(t: Target) {
         if (_state.value.phase != Phase.IDLE) return
-        retries = 0
-        oldWaits = 0
+        reconnect = Reconnect()
+        lastChannel = 0
+        typedPasswords.clear()
+        whisperWho.set(WhisperWho())
         wasConnected = false
         target = t
         start(keepChat = false)
@@ -347,6 +378,8 @@ object Session : TsClient.Listener {
     private val trying = Any()
     private var tries = 0
 
+    private fun nameFor(nickname: String) = nickname.ifBlank { "Teamsheep user" }
+
     /** Connects to [target]; a reconnect keeps the chat and the pokes. */
     private fun start(keepChat: Boolean) {
         val t = this.target ?: return
@@ -362,16 +395,24 @@ object Session : TsClient.Listener {
             drafts.clear()
         }
         _voices.value = Voices()
+        _line.value = Line()
         _state.value = UiState(
             phase = Phase.CONNECTING, address = address, inputMuted = prev.inputMuted, outputMuted = prev.outputMuted,
             volumes = Settings(app).volumes(), voice = VoiceSettings.load(app), micAllowed = micPermitted(),
-            reconnecting = if (keepChat) retries else 0, identity = identityKey,
+            reconnecting = if (keepChat) reconnect.retries else 0, identity = identityKey,
             chat = if (keepChat) prev.chat else emptyMap(), privateTabs = if (keepChat) prev.privateTabs else emptyList(),
             pokes = if (keepChat) prev.pokes else emptyList(), away = prev.away && keepChat, awayMessage = prev.awayMessage,
         )
         watchNetwork()
         CallWatcher.start(app, ::onPhoneCall)
         ConnectionService.start(app, app.getString(R.string.notification_connecting, address))
+        // Connecting again: straight back to the channel we were in
+        val back = if (keepChat) lastChannel else 0
+        val backPassword = when {
+            back == 0 -> ""
+            back == t.channelId && t.channelPassword.isNotEmpty() -> t.channelPassword
+            else -> typedPasswords[back] ?: ChannelPasswords(app).get(address, back).orEmpty()
+        }
         val mine = synchronized(trying) { ++tries }
         worker.execute {
             val identity = try {
@@ -398,8 +439,9 @@ object Session : TsClient.Listener {
                     it.connect(
                         TsClient.Options(
                             host = target.host, port = target.port, identity = identity,
-                            nickname = nickname.ifBlank { "Teamsheep user" }, serverPassword = serverPassword,
-                            defaultChannel = t.channel, defaultChannelPassword = t.channelPassword,
+                            nickname = nameFor(nickname), serverPassword = serverPassword,
+                            defaultChannel = if (back > 0) "/$back" else t.channel,
+                            defaultChannelPassword = if (back > 0) backPassword else t.channelPassword,
                         )
                     )
                 }
@@ -460,13 +502,17 @@ object Session : TsClient.Listener {
         val address = _state.value.address
         val id = cmd["id"]
         when {
-            id == "0" -> when {
-                join.password.isEmpty() -> {}
-                join.remember -> saved.put(address, join.channel, join.password)
-                else -> saved.remove(address, join.channel) // remembering was turned off
+            id == "0" -> {
+                if (join.password.isNotEmpty()) typedPasswords[join.channel] = join.password
+                when {
+                    join.password.isEmpty() -> {}
+                    join.remember -> saved.put(address, join.channel, join.password)
+                    else -> saved.remove(address, join.channel) // remembering was turned off
+                }
             }
             id == WRONG_CHANNEL_PASSWORD || cmd["msg"].orEmpty().contains("password", ignoreCase = true) -> {
                 saved.remove(address, join.channel)
+                typedPasswords.remove(join.channel)
                 _state.update { it.copy(retryPassword = join.channel, retryRemember = join.remember) }
             }
             // The quiet try's other refusals (a full channel, no permission) are shown as any other
@@ -558,6 +604,16 @@ object Session : TsClient.Listener {
     /** A new nickname, now (also kept for next time by the caller). */
     fun setNickname(name: String) {
         client?.sendCommand(Commands.build("clientupdate", "client_nickname" to name))
+        target = target?.copy(nickname = name) // a reconnect asks for this one
+    }
+
+    /**
+     * After a lost connection the server may still have our old self, and calls the new one "Jamie1". The name to take
+     * back when the old one leaves; null: nothing to do.
+     */
+    internal fun nameToTakeBack(leaving: List<ServerModel.Client>, own: ServerModel.Client?, wanted: String): String? {
+        if (own == null || own.uid.isEmpty() || wanted.isEmpty() || own.nickname == wanted) return null
+        return wanted.takeIf { leaving.any { it.id != own.id && it.uid == own.uid && it.nickname == wanted } }
     }
 
     /**
@@ -581,17 +637,28 @@ object Session : TsClient.Listener {
         if (_state.value.whisperHeld != on) _state.update { it.copy(whisperHeld = on) }
     }
 
+    // Whom whispering goes to, by who they are: the server numbers people anew when they, or we, come back
+    private val whisperWho = java.util.concurrent.atomic.AtomicReference(WhisperWho())
+
     /** Someone on the whisper list, or off it. */
-    fun toggleWhisperPerson(clientId: Int) = changeWhisper { w ->
-        w.copy(people = if (clientId in w.people) w.people - clientId else w.people + clientId)
+    fun toggleWhisperPerson(clientId: Int) {
+        val uid = _state.value.client(clientId)?.uid.orEmpty()
+        val off = clientId in _state.value.whisperTo.people
+        if (uid.isNotEmpty()) whisperWho.updateAndGet { it.copy(people = if (off) it.people - uid else (it.people + uid).distinct()) }
+        changeWhisper { w -> w.copy(people = if (off) w.people - clientId else (w.people + clientId).distinct()) }
     }
 
     /** A channel (everyone in it) on the whisper list, or off it. */
-    fun toggleWhisperChannel(channelId: Int) = changeWhisper { w ->
-        w.copy(channels = if (channelId in w.channels) w.channels - channelId else w.channels + channelId)
+    fun toggleWhisperChannel(channelId: Int) {
+        val off = channelId in _state.value.whisperTo.channels
+        whisperWho.updateAndGet { it.copy(channels = if (off) it.channels - channelId else (it.channels + channelId).distinct()) }
+        changeWhisper { w -> w.copy(channels = if (off) w.channels - channelId else (w.channels + channelId).distinct()) }
     }
 
-    fun clearWhisper() = changeWhisper { WhisperList() }
+    fun clearWhisper() {
+        whisperWho.set(WhisperWho())
+        changeWhisper { WhisperList() }
+    }
 
     private fun changeWhisper(change: (WhisperList) -> WhisperList) {
         _state.update { it.copy(whisperTo = change(it.whisperTo)) }
@@ -599,11 +666,12 @@ object Session : TsClient.Listener {
         if (whisperTargets.isEmpty) setWhisper(false)
     }
 
-    /** Those who left (and channels that went) off the whisper list. */
-    private fun pruneWhisper() {
-        val w = _state.value.whisperTo
-        val kept = WhisperList(w.people.filter { it in model.clients }, w.channels.filter { it in model.channels })
-        if (kept != w) changeWhisper { kept }
+    /** The whisper list as it is on the server now: those who aren't here are left out until they come back. */
+    private fun matchWhisper() {
+        // Channels that are gone: only once the whole list has come, after connecting again
+        if (channelListDone) whisperWho.updateAndGet { w -> w.copy(channels = w.channels.filter { it in model.channels }) }
+        val list = whisperWho.get().here(model.clients.values, model.channels.keys, model.ownClientId)
+        if (list != _state.value.whisperTo) changeWhisper { list }
     }
 
     /** The microphone's level and whether it's "on", for the settings' meter. */
@@ -756,11 +824,25 @@ object Session : TsClient.Listener {
         if (text.isEmpty()) drafts.remove(key) else drafts[key] = text
     }
 
-    /** Sends a message to a conversation: our channel, the server, or a person (who must be on the server). */
-    fun send(key: Chat.Key, text: String) {
-        val c = client ?: return
+    /**
+     * Sends a message to a conversation: our channel, the server, or a person (who must be on the server). False: it
+     * wasn't sent (no connection just now, or they left), so what was typed should stay.
+     */
+    fun send(key: Chat.Key, text: String): Boolean {
         val msg = text.trim().take(1024)
-        if (msg.isEmpty()) return
+        if (msg.isEmpty()) return true
+        val s = _state.value
+        val c = client
+        if (c == null || s.phase != Phase.CONNECTED || s.lineDown) {
+            _state.update { it.copy(error = app.getString(R.string.files_not_connected)) }
+            return false
+        }
+        if (key is Chat.Key.Private && s.clientByUid(key.uid) == null) {
+            AppLog.log("Chat: a private message not sent (they left)")
+            val name = s.privateTabs.firstOrNull { it.uid == key.uid }?.name
+            _state.update { it.copy(error = name?.let { n -> app.getString(R.string.private_left, n) } ?: app.getString(R.string.private_left_unknown)) }
+            return false
+        }
         when (key) {
             is Chat.Key.Channel -> c.sendCommand(Commands.build("sendtextmessage", "targetmode" to 2, "target" to key.id, "msg" to msg))
             is Chat.Key.Private -> c.post {
@@ -773,6 +855,7 @@ object Session : TsClient.Listener {
                 c.sendCommand(Commands.build("sendtextmessage", "targetmode" to 1, "target" to person.id, "msg" to msg))
             }
         }
+        return true
     }
 
     /** Opens a private conversation with someone (their tab). */
@@ -990,8 +1073,8 @@ object Session : TsClient.Listener {
     override fun onConnected(clientId: Int) {
         AppLog.log("Connected as client $clientId")
         val s = _state.value
-        retries = 0
-        oldWaits = 0
+        reconnect.connected()
+        waitForServer = false
         if (s.waitingForOld) _state.update { it.copy(waitingForOld = false) }
         wasConnected = true
         channelAskedFor = target?.takeIf { it.channel.isNotEmpty() && s.reconnecting == 0 }
@@ -1371,6 +1454,10 @@ object Session : TsClient.Listener {
             .joinToString(", ").let { if (it.isEmpty()) "" else " ($it)" }
 
     override fun onCommand(cmd: Command) {
+        ConnectionInfo.parse(cmd)?.let { info ->
+            _state.update { it.copy(lines = it.lines + (info.clientId to info)) }
+            return
+        }
         when (cmd.name) {
             // See everyone on the server, not only our own channel; a new channel gets subscribed too.
             "channellistfinished" -> client?.sendCommand("channelsubscribeall")
@@ -1400,6 +1487,12 @@ object Session : TsClient.Listener {
         }
         files?.onCommand(cmd)
         engine?.onCommand(cmd, model.ownClientId, { _state.value.ownChannel }, { id -> _state.value.client(id)?.channel })
+        if (cmd.name == "notifyclientleftview") {
+            val leaving = cmd.groups.mapNotNull { g -> g["clid"]?.toIntOrNull()?.let { model.clients[it] } }
+            nameToTakeBack(leaving, model.ownClient, nameFor(target?.nickname.orEmpty()))?.let {
+                client?.sendCommand(Commands.build("clientupdate", "client_nickname" to it, "return_code" to "quiet-name"))
+            }
+        }
         val cues = eventCues(cmd)
         val result = chat.handle(cmd, model) // before the model: a move's line needs where they were
         val changed = model.apply(cmd)
@@ -1427,7 +1520,7 @@ object Session : TsClient.Listener {
         if (changed) {
             publish(_state.value.phase)
             if (cmd.name.startsWith("notifycliententerview") || cmd.name == "notifyclientleftview") updateGains()
-            if (cmd.name == "notifyclientleftview" || cmd.name == "notifychanneldeleted") pruneWhisper()
+            if (!whisperWho.get().isEmpty) matchWhisper()
         }
     }
 
@@ -1459,6 +1552,21 @@ object Session : TsClient.Listener {
         target = target?.copy(channel = "/$found", channelId = found)
     }
 
+    /** Nothing has come from the server for a few seconds, or it's heard again: the connection is still on. */
+    override fun onLineDown(down: Boolean) {
+        AppLog.log(if (down) "Nothing heard from the server" else "The server is heard again")
+        _state.update { it.copy(lineDown = down && it.phase == Phase.CONNECTED) }
+    }
+
+    override fun onLineQuality(pingMs: Int?, lossPercent: Int) {
+        _line.value = Line(pingMs, lossPercent)
+    }
+
+    /** What someone's app says about their line; the answer comes into [UiState.lines]. */
+    fun askLine(clientId: Int) {
+        client?.sendCommand(ConnectionInfo.request(clientId, "quiet-line"))
+    }
+
     override fun onVoice(voice: TsClient.Voice) {
         player?.onVoice(voice)
         // Who's whispering to us (until they stop, or talk to the channel instead)
@@ -1472,36 +1580,45 @@ object Session : TsClient.Listener {
         // Why, as the kind of end; the words can be someone's (a kick reason)
         AppLog.log("Disconnected (${client?.end ?: "left"})" + (reason?.let { ": ${LogPrivacy.message(it)}" } ?: ""))
         val text = endText(client, reason)
-        // The server still has our old connection, which it drops only after a while (the same identity may be on
-        // once): tried again every few seconds until it lets go, for up to two minutes
-        val oldStillThere = client?.refusal == CLONE_STILL_ON && oldWaits < 40
-        // Lost (no answer, or the network itself went: a failed try while reconnecting counts too)
-        val lost = oldStillThere || client?.lostConnection == true || _state.value.reconnecting > 0
-        if (lost && (wasConnected || oldStillThere) && target != null && (retries < 20 || oldStillThere)) {
-            // The network went away (Wi-Fi to mobile data, a tunnel...): try again, sooner when a network comes back
+        val was = _state.value
+        val c = client
+        if (target != null && !wasConnected && was.reconnecting == 0 && reconnect.firstTryAgain(c?.end)) {
+            AppLog.log("The first try ended early: once more")
             files?.onDisconnected()
             files = null
             engine?.reset()
             stopAudio()
             client = null
-            if (oldStillThere) {
-                oldWaits++
-                if (retries == 0) retries = 1
-                AppLog.log("The server still has the old connection; trying again shortly")
-            } else {
-                retries++
-                if (retries == 1) sound(Cue.CONNECTION_LOST)
-            }
+            retryTask?.cancel(false)
+            retryTask = retryTimer.schedule({ if (target != null && client == null) start(keepChat = false) }, 1, java.util.concurrent.TimeUnit.SECONDS)
+            return
+        }
+        // Lost (no answer, or the network itself went: a failed try while reconnecting counts too), or the server still
+        // has our old connection, which it drops only after a while (the same identity may be on once)
+        val lost = c?.lostConnection == true || was.reconnecting > 0
+        val again = if (target == null) null
+            else reconnect.ended(lost, wasConnected, refusal = c?.refusal, flooded = c?.refusedForFlooding == true)
+        if (again != null) {
+            // The network went away (a tunnel, a lift...): try again, sooner when a network comes back
+            if (was.phase == Phase.CONNECTED && was.ownChannel > 0) lastChannel = was.ownChannel
+            waitForServer = c?.refusal != null
+            files?.onDisconnected()
+            files = null
+            engine?.reset()
+            stopAudio()
+            client = null
+            if (again.waitingForOld) AppLog.log("The server still has the old connection; trying again in ${again.seconds} s")
+            else if (was.reconnecting == 0) sound(Cue.CONNECTION_LOST)
             _state.update {
                 it.copy(
-                    phase = Phase.CONNECTING, reconnecting = retries, waitingForOld = oldStillThere,
-                    error = if (oldStillThere) null else text,
+                    phase = Phase.CONNECTING, reconnecting = again.attempt, waitingForOld = again.waitingForOld, lineDown = false,
+                    error = if (again.waitingForOld) null else text,
                 )
             }
-            clearWhisper() // people come back with new ids
+            changeWhisper { WhisperList() } // people come back with new ids: matched again then (matchWhisper)
             _voices.value = Voices()
             ConnectionService.start(app, app.getString(R.string.notification_reconnecting, _state.value.address))
-            scheduleRetry(if (oldStillThere) 3L else minOf(30L, 2L * retries))
+            scheduleRetry(again.seconds.toLong())
             return
         }
         finish(text)
@@ -1509,6 +1626,8 @@ object Session : TsClient.Listener {
 
     /** Why the connection ended, in the phone's language; the client's English when it can't say more. */
     private fun endText(c: TsClient?, english: String?): String? {
+        // The server calls it a ban, but it's over after half a minute
+        if (c?.refusedForFlooding == true) return app.getString(R.string.end_flooding)
         val d = c?.endDetail.orEmpty()
         fun withReason(plain: Int, reason: Int) = if (d.isEmpty()) app.getString(plain) else app.getString(reason, d)
         return when (c?.end ?: return english) {
@@ -1537,32 +1656,35 @@ object Session : TsClient.Listener {
 
     private fun retryNow() {
         if (target == null || client != null || _state.value.reconnecting == 0) return
-        AppLog.log("Reconnecting (try $retries)")
+        AppLog.log("Reconnecting (try ${reconnect.retries})")
         start(keepChat = true)
     }
 
     /**
-     * The phone's network: when it goes or changes (Wi-Fi to mobile data, airplane mode), the connection is lost at
-     * once, instead of after the server's silence; a network coming back hurries a waiting reconnect.
+     * The phone's network: when it changes (Wi-Fi to mobile data) or comes back, the connection goes on over it, and
+     * nobody notices much. Only when the server has been silent for too long is a new connection made; a network coming
+     * back hurries that, unless it's the server that wants the wait.
      */
     @Volatile private var defaultNetwork: android.net.Network? = null
+    private var networkTold = false // Android says which network there is once we ask: that's no change
+    @Volatile private var waitForServer = false // it refused the last try for the time being
 
     private fun watchNetwork() {
         if (network != null) return
         val cm = app.getSystemService(android.net.ConnectivityManager::class.java) ?: return
         val cb = object : android.net.ConnectivityManager.NetworkCallback() {
             override fun onAvailable(n: android.net.Network) {
-                val before = defaultNetwork
+                val another = networkTold && defaultNetwork != n
+                networkTold = true
                 defaultNetwork = n
-                // Another network took over: the connection went out the old one, and the server won't follow
-                if (before != null && before != n) client?.networkGone(app.getString(R.string.end_network_changed))
-                if (_state.value.reconnecting > 0 && client == null) scheduleRetry(1)
+                if (another) client?.networkChanged(app.getString(R.string.end_network_changed))
+                if (_state.value.reconnecting > 0 && client == null && !waitForServer) scheduleRetry(1)
             }
 
             override fun onLost(n: android.net.Network) {
                 if (n != defaultNetwork) return
                 defaultNetwork = null
-                client?.networkGone(app.getString(R.string.end_network_gone))
+                client?.networkAway(app.getString(R.string.end_network_gone))
             }
         }
         try {
@@ -1595,6 +1717,7 @@ object Session : TsClient.Listener {
         client = null
         closeHistory()
         whisperTargets = WhisperList()
+        whisperWho.set(WhisperWho())
         // A call that muted us: as before (a reconnect during the call mutes again)
         if (::app.isInitialized) CallWatcher.stop(app)
         endCall()

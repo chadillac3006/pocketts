@@ -160,13 +160,13 @@ fun HeaderButton(icon: ImageVector, label: String, tint: Color = Ts.text, onClic
  * or by itself after a few seconds.
  */
 @Composable
-fun WarningBanner(text: String, onDismiss: () -> Unit, modifier: Modifier = Modifier, inset: androidx.compose.ui.unit.Dp = 15.dp) = Solid {
+fun WarningBanner(text: String, onDismiss: (() -> Unit)?, modifier: Modifier = Modifier, inset: androidx.compose.ui.unit.Dp = 15.dp) = Solid {
     // Solid over a background picture: the banner is over the screens, not the picture
     // Longer while a screen reader is on (as long as Android's own setting for that asks)
     val accessibility = androidx.compose.ui.platform.LocalAccessibilityManager.current
     androidx.compose.runtime.LaunchedEffect(text) {
         kotlinx.coroutines.delay(accessibility?.calculateRecommendedTimeoutMillis(6000, containsIcons = true, containsText = true, containsControls = true) ?: 6000)
-        onDismiss()
+        onDismiss?.invoke()
     }
     val shape = TsShape.corner(10.dp)
     Row(
@@ -178,7 +178,7 @@ fun WarningBanner(text: String, onDismiss: () -> Unit, modifier: Modifier = Modi
         Icon(Icons.Filled.Warning, contentDescription = null, tint = Ts.redText, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(10.dp))
         Text(text, color = Ts.errorText, fontSize = 14.sp, modifier = Modifier.weight(1f).padding(vertical = 8.dp))
-        androidx.compose.material3.IconButton(onClick = onDismiss, modifier = Modifier.size(40.dp)) {
+        if (onDismiss != null) androidx.compose.material3.IconButton(onClick = onDismiss, modifier = Modifier.size(40.dp)) {
             Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.close), tint = Ts.errorText, modifier = Modifier.size(20.dp))
         }
     }

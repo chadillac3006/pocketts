@@ -165,7 +165,16 @@
     <string name="camera_back">Trasera</string>
     <string name="camera_both">Ambas</string>
     <string name="share_both_desc">La cámara trasera grande y la delantera pequeña en la esquina. Intercambiar las cambia de sitio.</string>
-    <string name="share_quality">Calidad</string>
+    <string name="share_resolution">Resolución</string>
+    <string name="share_source">Original</string>
+    <string name="share_source_screen">Original envía la pantalla tal cual. Un número menor la reduce.</string>
+    <string name="share_source_camera">Original usa la imagen más grande de la cámara.</string>
+    <string name="share_frame_rate">Fotogramas por segundo</string>
+    <string name="share_bitrate">Tasa de bits</string>
+    <string name="share_viewer_limit">Límite de espectadores</string>
+    <string name="share_no_limit">Ninguno</string>
+    <string name="share_more_viewers">Más espectadores</string>
+    <string name="share_fewer_viewers">Menos espectadores</string>
     <string name="share_quality_480">Ahorro de datos: los menos datos, para redes móviles.</string>
     <string name="share_quality_720">HD: nítida y lo bastante ligera para la mayoría de las conexiones.</string>
     <string name="share_quality_1080">Full HD: la más nítida, necesita una buena conexión en ambos extremos.</string>
@@ -613,6 +622,7 @@
     <string name="end_server_stopped">El servidor ha dejado de responder</string>
     <string name="end_lost">Conexión perdida</string>
     <string name="end_handshake">No se ha podido establecer la conexión con el servidor.</string>
+    <string name="end_flooding">El servidor pide una pausa corta: hubo demasiadas conexiones en poco tiempo. Vuelve a intentarlo en medio minuto.</string>
     <string name="end_by_server">Desconectado por el servidor</string>
     <string name="end_kicked_channel">Expulsado del canal</string>
     <string name="end_kicked_channel_reason">Expulsado del canal: %1$s</string>
@@ -835,4 +845,17 @@
     <string name="talk_button_radio">El botón PTT de una radio también funciona con la pantalla apagada o con otra app delante.</string>
     <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
     <string name="more">Más</string>
+
+    <!-- Lines: ours to the server, and other people's as their apps report them -->
+    <string name="line_title">Conexión</string>
+    <string name="line_refresh">Actualizar</string>
+    <string name="line_nothing">El servidor no dice nada al respecto.</string>
+    <string name="line_ping">Ping</string>
+    <string name="line_loss">Paquetes perdidos</string>
+    <string name="line_no_answer">Sin respuesta</string>
+    <string name="line_connected">Conectado desde hace</string>
+    <string name="line_sending">Enviando</string>
+    <string name="line_receiving">Recibiendo</string>
+    <string name="line_sent">Total enviado</string>
+    <string name="line_received">Total recibido</string>
 </resources>

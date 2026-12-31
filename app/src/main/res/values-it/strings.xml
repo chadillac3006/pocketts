@@ -168,7 +168,16 @@
     <string name="camera_back">Posteriore</string>
     <string name="camera_both">Entrambe</string>
     <string name="share_both_desc">La fotocamera posteriore grande, quella anteriore piccola nell\'angolo. Il pulsante di scambio le inverte.</string>
-    <string name="share_quality">Qualità</string>
+    <string name="share_resolution">Risoluzione</string>
+    <string name="share_source">Originale</string>
+    <string name="share_source_screen">Originale invia lo schermo così com\'è. Un numero più basso lo riduce.</string>
+    <string name="share_source_camera">Originale usa l\'immagine più grande della fotocamera.</string>
+    <string name="share_frame_rate">Fotogrammi al secondo</string>
+    <string name="share_bitrate">Bitrate</string>
+    <string name="share_viewer_limit">Limite di spettatori</string>
+    <string name="share_no_limit">Nessuno</string>
+    <string name="share_more_viewers">Più spettatori</string>
+    <string name="share_fewer_viewers">Meno spettatori</string>
     <string name="share_quality_480">Risparmio dati: meno dati possibile, per le reti mobili.</string>
     <string name="share_quality_720">HD: nitido e abbastanza leggero per la maggior parte delle connessioni.</string>
     <string name="share_quality_1080">Full HD: il più nitido, serve una buona connessione da entrambe le parti.</string>
@@ -620,6 +629,7 @@
     <string name="end_server_stopped">Il server ha smesso di rispondere</string>
     <string name="end_lost">Connessione persa</string>
     <string name="end_handshake">Impossibile stabilire la connessione al server.</string>
+    <string name="end_flooding">Il server vuole una breve pausa: ci sono state troppe connessioni in poco tempo. Riprova tra mezzo minuto.</string>
     <string name="end_by_server">Disconnesso dal server</string>
     <string name="end_kicked_channel">Espulso dal canale</string>
     <string name="end_kicked_channel_reason">Espulso dal canale: %1$s</string>
@@ -849,4 +859,17 @@
     <string name="talk_button_radio">Il tasto PTT di una radio funziona anche a schermo spento o con un\'altra app in primo piano.</string>
     <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
     <string name="more">Altro</string>
+
+    <!-- Lines: ours to the server, and other people's as their apps report them -->
+    <string name="line_title">Connessione</string>
+    <string name="line_refresh">Aggiorna</string>
+    <string name="line_nothing">Il server non dice nulla al riguardo.</string>
+    <string name="line_ping">Ping</string>
+    <string name="line_loss">Pacchetti persi</string>
+    <string name="line_no_answer">Nessuna risposta</string>
+    <string name="line_connected">Connesso da</string>
+    <string name="line_sending">Invio</string>
+    <string name="line_receiving">Ricezione</string>
+    <string name="line_sent">Totale inviato</string>
+    <string name="line_received">Totale ricevuto</string>
 </resources>

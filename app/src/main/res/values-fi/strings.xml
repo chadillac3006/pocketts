@@ -164,7 +164,16 @@
     <string name="camera_back">Taka</string>
     <string name="camera_both">Molemmat</string>
     <string name="share_both_desc">Takakamera isona, etukamera pienenä kulmassa. Vaihda-painike vaihtaa ne päittäin.</string>
-    <string name="share_quality">Laatu</string>
+    <string name="share_resolution">Tarkkuus</string>
+    <string name="share_source">Alkuperäinen</string>
+    <string name="share_source_screen">Alkuperäinen lähettää näytön sellaisenaan. Pienempi luku pienentää sitä.</string>
+    <string name="share_source_camera">Alkuperäinen käyttää kameran suurinta kuvaa.</string>
+    <string name="share_frame_rate">Kuvataajuus</string>
+    <string name="share_bitrate">Bittinopeus</string>
+    <string name="share_viewer_limit">Katsojaraja</string>
+    <string name="share_no_limit">Ei mitään</string>
+    <string name="share_more_viewers">Enemmän katsojia</string>
+    <string name="share_fewer_viewers">Vähemmän katsojia</string>
     <string name="share_quality_480">Datansäästö: vähiten dataa, mobiiliverkkoihin.</string>
     <string name="share_quality_720">HD: tarkka ja riittävän kevyt useimmille yhteyksille.</string>
     <string name="share_quality_1080">Full HD: tarkin, vaatii hyvän yhteyden molemmissa päissä.</string>
@@ -601,6 +610,7 @@
     <string name="end_server_stopped">Palvelin lakkasi vastaamasta</string>
     <string name="end_lost">Yhteys katkesi</string>
     <string name="end_handshake">Yhteyttä palvelimeen ei voitu muodostaa.</string>
+    <string name="end_flooding">Palvelin haluaa lyhyen tauon: yhteyksiä oli liian monta lyhyessä ajassa. Yritä uudelleen puolen minuutin kuluttua.</string>
     <string name="end_by_server">Palvelin katkaisi yhteyden</string>
     <string name="end_kicked_channel">Potkaistu kanavalta</string>
     <string name="end_kicked_channel_reason">Potkaistu kanavalta: %1$s</string>
@@ -820,4 +830,17 @@
     <string name="talk_button_radio">Radion PTT-painike toimii myös näytön ollessa sammuksissa tai toisen sovelluksen ollessa edessä.</string>
     <!-- The button on a short screen (a phone turned sideways) that opens sharing, the favourites and the settings -->
     <string name="more">Lisää</string>
+
+    <!-- Lines: ours to the server, and other people's as their apps report them -->
+    <string name="line_title">Yhteys</string>
+    <string name="line_refresh">Päivitä</string>
+    <string name="line_nothing">Palvelin ei kerro siitä mitään.</string>
+    <string name="line_ping">Ping</string>
+    <string name="line_loss">Kadonneet paketit</string>
+    <string name="line_no_answer">Ei vastausta</string>
+    <string name="line_connected">Yhdistetty</string>
+    <string name="line_sending">Lähetys</string>
+    <string name="line_receiving">Vastaanotto</string>
+    <string name="line_sent">Lähetetty yhteensä</string>
+    <string name="line_received">Vastaanotettu yhteensä</string>
 </resources>

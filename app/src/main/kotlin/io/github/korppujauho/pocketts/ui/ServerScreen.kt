@@ -79,7 +79,8 @@ interface ServerActions {
     fun toggleMic()
     fun toggleSound()
     fun openSettings()
-    fun send(key: Chat.Key, text: String)
+    /** False: it wasn't sent, so what was typed should stay. */
+    fun send(key: Chat.Key, text: String): Boolean
     /** A conversation's unsent text, kept while connected so switching chats doesn't lose it or send it elsewhere. */
     fun draft(key: Chat.Key): String = ""
     fun setDraft(key: Chat.Key, text: String) {}
@@ -131,6 +132,8 @@ interface ServerActions {
     /** A channel (everyone in it) on the whisper list, or off it. */
     fun toggleWhisperChannel(channel: ServerModel.Channel) {}
     fun clearWhisper() {}
+    /** Asks how someone's line is doing; it comes into the state. */
+    fun askLine(person: ServerModel.Client) {}
     fun sendPictures(uris: List<android.net.Uri>, text: String)
     fun setAway(away: Boolean, message: String)
     /** Another server from the favourites (this one is left). */
@@ -138,14 +141,14 @@ interface ServerActions {
     fun addFavorite(f: io.github.korppujauho.pocketts.Favorite)
     fun watch(person: ServerModel.Client)
     fun stopWatching()
-    /** The camera at [quality]: the picture's height, 480, 720 or 1080. */
-    fun shareCamera(front: Boolean, quality: Int, sound: Boolean)
+    /** The camera, sent as chosen in [options]. */
+    fun shareCamera(front: Boolean, options: io.github.korppujauho.pocketts.ShareOptions, sound: Boolean)
     /** Asks Android for the screen, then shares it. */
-    fun shareScreen(sound: Boolean)
+    fun shareScreen(options: io.github.korppujauho.pocketts.ShareOptions, sound: Boolean)
     fun stopShare()
     fun flipCamera()
     /** Both cameras at once (asked for first if needed). */
-    fun shareBothCameras(quality: Int, sound: Boolean) {}
+    fun shareBothCameras(options: io.github.korppujauho.pocketts.ShareOptions, sound: Boolean) {}
     /** The warning on screen was closed. */
     fun dismissError() {}
     fun setRotateLock(on: Boolean) {}
@@ -184,6 +187,7 @@ fun ServerScreen(
     pip: Boolean = false, // the app is a small picture-in-picture window: the stream player is drawn there instead
     // Who is talking (Session.voices): passed as it is and read only where it's shown, so talking doesn't redraw the screen
     voices: androidx.compose.runtime.State<Session.Voices> = remember { mutableStateOf(Session.Voices()) },
+    line: androidx.compose.runtime.State<Session.Line> = remember { mutableStateOf(Session.Line()) }, // as the voices
 ) {
     var shareDialog by remember { mutableStateOf(false) }
     var serversMenu by remember { mutableStateOf(false) }
@@ -436,7 +440,12 @@ fun ServerScreen(
                     androidx.compose.material.icons.Icons.Filled.Dns, contentDescription = null, tint = Ts.accent, modifier = Modifier.size(18.dp),
                 )
                 androidx.compose.foundation.layout.Spacer(Modifier.size(8.dp))
-                ServerName(state.serverName.ifEmpty { stringResource(R.string.connecting_to, state.address) }) { serverInfo = true }
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.weight(1f)) {
+                        ServerName(state.serverName.ifEmpty { stringResource(R.string.connecting_to, state.address) }) { serverInfo = true }
+                    }
+                    if (state.phase == Session.Phase.CONNECTED) LineText(line)
+                }
             }) {
                 if (state.phase == Session.Phase.CONNECTING) {
                     Loading(
@@ -579,7 +588,10 @@ fun ServerScreen(
         // Under the header (at the top when the header is at the bottom), or at the top beside the side column on a short screen
         val notes = if (short) Modifier.padding(start = SIDE_COLUMN, top = 6.dp) else Modifier.padding(top = if (allBottom) 12.dp else 56.dp)
         PokeCards(state.pokes, actions::dismissPoke, Modifier.align(Alignment.TopCenter).then(notes))
-        (state.stream.message ?: state.error.takeIf { state.phase == Session.Phase.CONNECTED })?.let {
+        // Connected, but nothing comes from the server: said for as long as it lasts
+        if (state.lineDown) {
+            WarningBanner(stringResource(R.string.end_lost), null, Modifier.align(Alignment.TopCenter).then(if (short) notes else Modifier.padding(top = if (allBottom) 8.dp else 52.dp)))
+        } else (state.stream.message ?: state.error.takeIf { state.phase == Session.Phase.CONNECTED })?.let {
             WarningBanner(it, actions::dismissError, Modifier.align(Alignment.TopCenter).then(if (short) notes else Modifier.padding(top = if (allBottom) 8.dp else 52.dp)))
         }
     }
@@ -650,6 +662,8 @@ fun ServerScreen(
             onBan = { person = null; banTarget = p },
             // Only someone the server gave a lasting number (a query login has its own groups)
             onGroups = if (p.databaseId > 0) ({ person = null; actions.dismissError(); groupsTarget = p }) else null,
+            line = state.lines[p.id],
+            onLine = if (state.phase == Session.Phase.CONNECTED) ({ actions.askLine(p) }) else null,
             whispered = p.id in state.whisperTo.people,
             onWhisper = if (state.phase == Session.Phase.CONNECTED) ({ actions.toggleWhisperPerson(p) }) else null,
         )
@@ -770,13 +784,15 @@ fun ServerScreen(
     }
     if (shareDialog) {
         ShareDialog(
-            onCamera = { front, quality, sound -> shareDialog = false; actions.shareCamera(front, quality, sound) },
-            onBoth = { quality, sound -> shareDialog = false; actions.shareBothCameras(quality, sound) },
+            onCamera = { front, options, sound -> shareDialog = false; actions.shareCamera(front, options, sound) },
+            onBoth = { options, sound -> shareDialog = false; actions.shareBothCameras(options, sound) },
+            cameraOptions = state.voice.cameraShare,
+            screenOptions = state.voice.screenShare,
             sound = state.voice.cameraSound,
             canBoth = canBoth,
             screenSound = state.voice.screenSound,
             screenSoundBlocked = state.stream.phoneSoundBlocked,
-            onScreen = { sound -> shareDialog = false; actions.shareScreen(sound) },
+            onScreen = { options, sound -> shareDialog = false; actions.shareScreen(options, sound) },
             onDismiss = { shareDialog = false },
         )
     }

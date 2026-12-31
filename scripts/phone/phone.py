@@ -52,8 +52,16 @@ class Robin:
 class Phone:
     def __init__(self, serial, name):
         self.serial, self.name = serial, name
-        self.d = u2.connect(serial)
-        self.d.settings["wait_timeout"] = 5
+        for left in range(9, -1, -1):  # a phone that has just started may not be ready for it
+            try:
+                self.d = u2.connect(serial)
+                self.d.settings["wait_timeout"] = 5
+                self.d.window_size()
+                break
+            except Exception as e:
+                if not left: raise
+                print(f"{name} isn't ready: {str(e)[:120]}", flush=True)
+                time.sleep(12)
         self.shots = 0
 
     def sh(self, cmd, timeout=60):

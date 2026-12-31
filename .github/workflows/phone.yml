@@ -40,7 +40,14 @@ jobs:
             walk|streams|evening) echo "parts=[\"${PART#phone-}\"]" ;;
             *) echo 'parts=["walk","streams","evening"]' ;;
           esac >> "$GITHUB_OUTPUT"
+      # The same app as in an earlier run (only the test changed) isn't built again
+      - id: apk
+        uses: actions/cache@v6
+        with:
+          path: apk/teamsheep.apk
+          key: emulator-apk-${{ hashFiles('app/src/main/**', 'tsproto/src/main/**', '**/*.gradle.kts', 'gradle/libs.versions.toml', 'CHANGELOG-TEAMSHEEP.md') }}
       - uses: actions/cache/restore@v6
+        if: steps.apk.outputs.cache-hit != 'true'
         with:
           path: |
             ~/pocketts-cache/gradle/caches/modules-2
@@ -48,9 +55,11 @@ jobs:
             ~/pocketts-cache/m2
           key: build-${{ hashFiles('gradle/libs.versions.toml', 'gradle/wrapper/gradle-wrapper.properties', '**/*.gradle.kts') }}
           restore-keys: build-
-      - run: docker build -f docker/build.Dockerfile -t pocketts-build --build-arg ACCEPT_ANDROID_SDK_LICENSE=yes docker
+      - if: steps.apk.outputs.cache-hit != 'true'
+        run: docker build -f docker/build.Dockerfile -t pocketts-build --build-arg ACCEPT_ANDROID_SDK_LICENSE=yes docker
       # The release itself, shrunk and all, with this machine's kind of processor added and a key for this run alone
       - name: The release build for the emulator
+        if: steps.apk.outputs.cache-hit != 'true'
         run: |
           mkdir -p ~/pocketts-cache/gradle ~/pocketts-cache/m2 out keys
           openssl rand -hex 16 > keys/password
@@ -62,7 +71,7 @@ jobs:
             -e POCKETTS_BUILD_ROOT=/out -e TEAMSHEEP_EMULATOR=yes \
             -e POCKETTS_KEYSTORE_FILE=/keys/release.keystore -e POCKETTS_KEY_ALIAS=teamsheep -e POCKETTS_KEYSTORE_PASSWORD \
             pocketts-build ./gradlew --no-daemon --console=plain :app:assembleRelease
-          mkdir apk && cp out/app/outputs/apk/release/app-release.apk apk/teamsheep.apk
+          mkdir -p apk && cp out/app/outputs/apk/release/app-release.apk apk/teamsheep.apk
       - uses: actions/upload-artifact@v7
         with:
           name: emulator-apk
@@ -108,32 +117,40 @@ jobs:
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
           { echo "$ANDROID_HOME/platform-tools"; echo "$ANDROID_HOME/emulator"; } >> "$GITHUB_PATH"
           sdkmanager --list 2>/dev/null | grep -oE "system-images;android-3[5-9][^ ]*;google_apis;x86_64" | sort -uV | tee images
-          IMAGE=$(grep -E "android-37" images | grep -v ext | tail -1); IMAGE=${IMAGE:-$(tail -1 images)}
-          echo "Image: $IMAGE"
-          yes | sdkmanager --install emulator platform-tools "$IMAGE" > /dev/null
-          make() { # name, width, height, density, memory
-            echo no | avdmanager create avd -n "$1" -k "$IMAGE" --force > /dev/null
+          yes 2>/dev/null | sdkmanager --install emulator platform-tools > /dev/null || true
+          make() { # name, width, height, density, memory, image
+            echo no | avdmanager create avd -n "$1" -k "$6" --force > /dev/null
             printf '%s\n' "hw.lcd.width=$2" "hw.lcd.height=$3" "hw.lcd.density=$4" "hw.ramSize=$5" "hw.keyboard=yes" "hw.mainKeys=no" \
               "hw.camera.front=emulated" "hw.camera.back=emulated" "disk.dataPartition.size=4G" "hw.gpu.enabled=yes" >> "$ANDROID_AVD_HOME/$1.avd/config.ini"
           }
-          start() { # name, port, cores
+          start() { # name, port, cores, gpu
             nohup emulator -avd "$1" -port "$2" -cores "$3" -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics \
-              -gpu swiftshader_indirect -camera-back emulated -camera-front emulated > "$1.log" 2>&1 &
+              -gpu "$4" -camera-back emulated -camera-front emulated > "$1.log" 2>&1 &
           }
-          if [ "${{ matrix.part }}" = streams ]; then
-            # Two at once: smaller screens, or this machine would only be drawing
-            make one 720 1600 280 3072; make two 720 1600 280 3072
-            start one 5554 2; sleep 5; start two 5556 2; SERIALS="emulator-5554 emulator-5556"
-          else
-            make one 1344 2992 480 4096
-            start one 5554 4; SERIALS="emulator-5554"
-          fi
-          for s in $SERIALS; do
-            timeout 600 adb -s "$s" wait-for-device
-            for i in $(seq 1 150); do [ "$(adb -s "$s" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 4; done
-            echo "$s: Android $(adb -s "$s" shell getprop ro.build.version.release), $(adb -s "$s" shell wm size)"
+          up() { # serial: started, and its screen drawn without Android's own part of that crashing
+            timeout 240 adb -s "$1" wait-for-device || return 1
+            for i in $(seq 1 60); do [ "$(adb -s "$1" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 4; done
+            for i in $(seq 1 45); do adb -s "$1" shell wm size 2>/dev/null | grep -q Physical && adb -s "$1" shell pm path android > /dev/null 2>&1 && break; sleep 4; done
+            adb -s "$1" shell input keyevent HOME; sleep 45
+            adb -s "$1" shell "input keyevent APP_SWITCH; sleep 3; input keyevent HOME"; sleep 10
+            echo "$1: Android $(adb -s "$1" shell getprop ro.build.version.release), $(adb -s "$1" shell wm size)"
+            ! adb -s "$1" logcat -b crash -d | grep -qE "surfaceflinger|system_server"
+          }
+          two=$([ "${{ matrix.part }}" = streams ] && echo yes || true)
+          # Two at once get smaller screens, or this machine would only be drawing
+          size=$([ "$two" ] && echo "720 1600 280 3072" || echo "1344 2992 480 4096")
+          found=
+          for try in 37.2:swiftshader 37.0:swiftshader_indirect 37.2:swangle 36.1:swiftshader_indirect 36:swiftshader_indirect; do
+            IMAGE="system-images;android-${try%%:*};google_apis;x86_64"; GPU=${try##*:}
+            yes 2>/dev/null | sdkmanager --install "$IMAGE" > /dev/null || continue
+            make one $size "$IMAGE"
+            start one 5554 $([ "$two" ] && echo 2 || echo 4) "$GPU"
+            if up emulator-5554; then found=yes; echo "This one it is: $IMAGE, $GPU"; break; fi
+            echo "$IMAGE with $GPU doesn't hold"; adb -s emulator-5554 logcat -b crash -d | grep -m2 -E "Abort message|FATAL" || tail -3 one.log
+            adb -s emulator-5554 emu kill || true; sleep 8
           done
-          sleep 20
+          [ "$found" ] || exit 1
+          if [ "$two" ]; then make two $size "$IMAGE"; start two 5556 2 "$GPU"; up emulator-5556 || true; fi
       - name: Robin
         if: matrix.part != 'streams'
         env:

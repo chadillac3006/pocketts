@@ -28,6 +28,8 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
         fun onVoice(voice: Voice) {}
         /** The connection ended: [reason] is null when we left ourselves. */
         fun onDisconnected(reason: String?) {}
+        /** Nothing has come from the server for a few seconds ([down]), or it is heard again. The connection is still on. */
+        fun onLineDown(down: Boolean) {}
     }
 
     class Voice(val packetId: Int, val clientId: Int, val codec: Int, val data: ByteArray, val whisper: Boolean)
@@ -71,10 +73,41 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
 
         const val RESEND_AFTER_MS = 1000L
         const val GIVE_UP_MS = 30_000L
-        const val SILENCE_MS = 10_000L // pings go every second, and the server answers each
+        const val SILENCE_MS = 10_000L // while connecting; pings go every second, and the server answers each
+
+        /**
+         * Once connected. A TeamSpeak 6 server keeps someone it doesn't hear for about 25 seconds and goes on with them
+         * when they are back, also from another address (measured). A new connection before that is refused.
+         */
+        const val CONNECTED_SILENCE_MS = 24_000L
+        const val LINE_DOWN_MS = 4_000L
+
+        /** After so long without a word from one of the server's addresses the next one is tried. */
+        const val NEXT_ADDRESS_MS = 3_000L
+
+        /**
+         * How much of the time between two looks (they come ten times a second) was a pause of our own: the phone was
+         * busy, or working out the connection's keys. After a long one (the phone slept) things are taken as they are.
+         */
+        fun ownPause(sinceLast: Long): Long = if (sinceLast in 1000L until 20_000L) sinceLast else 0L
+
+        /**
+         * The addresses in the order they are tried: the one the phone likes best, then one of the other kind (IPv4 or
+         * IPv6), as it is mostly a whole kind that doesn't get through. No more than four.
+         */
+        fun <T : InetAddress> inOrder(all: List<T>): List<T> {
+            val left = all.distinct()
+            val first = left.firstOrNull() ?: return emptyList()
+            val other = left.firstOrNull { it.address.size != first.address.size }
+            val start = listOfNotNull(first, other)
+            return (start + left.filter { it !in start }).take(4)
+        }
 
         /** Nothing ever came back from the address: most likely a wrong address or port, or the server is down. */
         const val NO_ANSWER = "Couldn't connect: no answer from the server. Check the address and port."
+
+        /** "connection failed, you are banned": a real ban, or too many connections (see [refusedForFlooding]). */
+        const val FLOODED = "3329"
 
         // A client version the servers accept.
         const val VERSION = "3.?.? [Build: 5680278000]"
@@ -119,6 +152,16 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
     @Volatile var refusal: String? = null
         private set
 
+    /** What the server added to its refusal (for 519: the security level it wants). */
+    @Volatile var refusalExtra: String = ""
+        private set
+
+    /**
+     * Refused because there were many connections from here in a short time. The server says "you are banned", but that
+     * is over after half a minute without a try.
+     */
+    val refusedForFlooding: Boolean get() = refusal == FLOODED && refusalExtra.contains("flood", ignoreCase = true)
+
     /**
      * How a connection ends, so the app can say it in its user's language ([Listener.onDisconnected] says it in
      * English, for logs). [endDetail] goes with it: the server's message, the address, or the error.
@@ -153,11 +196,21 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
     private val nextIn = LongArray(9)
     private val early = Array(9) { HashMap<Long, Pair<ByteArray, Int>>() }
 
-    private class Pending(val raw: ByteArray, val first: Long, var last: Long)
+    private class Pending(val raw: ByteArray, var first: Long, var last: Long)
     private val pending = HashMap<Int, Pending>() // (type shl 16) or id -> packet waiting for its ack
     private var initPending: Pending? = null
     private var lastHeard = 0L
     private var heardAny = false // anything from the server since this connection started
+    private var saidDown = false
+    private var lastTick = 0L
+
+    // The server's other addresses, tried when nothing at all comes back from the one in use
+    private val addresses = ArrayDeque<InetAddress>()
+    private var addressSince = 0L
+
+    /** Nothing gets out or in, as in a tunnel, and how long the server may be silent (for the tests). */
+    @Volatile internal var tunnel = false
+    @Volatile internal var patienceMs: Long? = null
 
     // Crypto
     private var cryptoReady = false
@@ -199,7 +252,32 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
         }
     }
 
-    /** The phone's network went away or changed: the connection is lost now (not after the silence runs out). */
+    /**
+     * The phone has another network now (Wi-Fi to mobile data...), or one again after having none. A connection goes on
+     * over it: the server knows us by our keys, not by where we are. One that is only being made is lost ([reason]).
+     */
+    fun networkChanged(reason: String) {
+        exec.execute {
+            when (state) {
+                State.CONNECTED -> { log("Another network: going on over it"); newSocket() }
+                State.CONNECTING -> fail(reason, End.NETWORK_GONE, reason)
+                else -> {}
+            }
+        }
+    }
+
+    /** The phone has no network at the moment. A connection waits for one, as long as the server does. */
+    fun networkAway(reason: String) {
+        exec.execute {
+            when (state) {
+                State.CONNECTED -> { log("No network: waiting for one"); sayLineDown(true) }
+                State.CONNECTING -> fail(reason, End.NETWORK_GONE, reason)
+                else -> {}
+            }
+        }
+    }
+
+    /** The connection is over now, whatever the server thinks (not after the silence runs out). */
     fun networkGone(reason: String) {
         exec.execute { if (state == State.CONNECTING || state == State.CONNECTED) fail(reason, End.NETWORK_GONE, reason) }
     }
@@ -263,21 +341,24 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
         fragments = null
         disconnectReason = null
         heardAny = false
+        saidDown = false
+        refusal = null
+        refusalExtra = ""
         end = null
         endDetail = ""
+        addresses.clear()
 
         try {
-            val address = InetSocketAddress(InetAddress.getByName(options.host), options.port)
-            server = address
-            val s = DatagramSocket()
-            try {
-                s.receiveBufferSize = 1 shl 20
-                s.sendBufferSize = 1 shl 20
-            } catch (_: Exception) {
+            addresses.addAll(inOrder(InetAddress.getAllByName(options.host).toList()))
+            // An address whose kind this network doesn't have fails at once: the next one, then
+            while (true) {
+                try {
+                    openSocket(InetSocketAddress(addresses.removeFirst(), options.port))
+                    break
+                } catch (e: Exception) {
+                    if (addresses.isEmpty()) throw e
+                }
             }
-            s.connect(address)
-            socket = s
-            Thread({ receiveLoop(s) }, "ts-receive").apply { isDaemon = true }.start()
         } catch (e: Exception) {
             log("Can't reach ${LogPrivacy.server(options.host)}:${options.port}: ${LogPrivacy.text(e)}")
             state = State.DISCONNECTED
@@ -296,10 +377,86 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
         }
 
         lastHeard = now()
+        lastTick = lastHeard
+        addressSince = lastHeard
         ticker = exec.scheduleWithFixedDelay({ tick() }, 100, 100, TimeUnit.MILLISECONDS)
         // The first command (clientinitiv) travels inside the handshake, but still uses up command id 0.
         nextOutId(Type.COMMAND)
         sendInit(init0())
+    }
+
+    private fun openSocket(address: InetSocketAddress) {
+        val s = DatagramSocket()
+        try {
+            s.receiveBufferSize = 1 shl 20
+            s.sendBufferSize = 1 shl 20
+        } catch (_: Exception) {
+        }
+        try {
+            s.connect(address)
+        } catch (e: Exception) {
+            s.close()
+            throw e
+        }
+        server = address
+        socket = s
+        Thread({ receiveLoop(s) }, "ts-receive").apply { isDaemon = true }.start()
+    }
+
+    /** The same connection over a new socket. */
+    private fun newSocket() {
+        val address = server ?: return
+        socket?.close()
+        socket = null
+        try {
+            openSocket(address)
+            sendOutgoing(ByteArray(0), Type.PING)
+        } catch (e: Exception) {
+            log("No socket yet: ${LogPrivacy.text(e)}")
+            socketLater(null)
+        }
+    }
+
+    /** Another try at a socket in a moment, unless [broken] was replaced by then. */
+    private fun socketLater(broken: DatagramSocket?) {
+        exec.schedule({ if (state == State.CONNECTED && socket === broken) newSocket() }, 1, TimeUnit.SECONDS)
+    }
+
+    /** False: there is no other address, or the server has been heard already. */
+    private fun tryNextAddress(): Boolean {
+        while (state == State.CONNECTING && !heardAny && addresses.isNotEmpty()) {
+            log("Nothing came back: trying the server's next address")
+            socket?.close()
+            socket = null
+            try {
+                openSocket(InetSocketAddress(addresses.removeFirst(), opts.port))
+            } catch (_: Exception) {
+                continue
+            }
+            lastHeard = now()
+            addressSince = lastHeard
+            sendInit(init0())
+            return true
+        }
+        return false
+    }
+
+    private fun socketFailed(s: DatagramSocket, e: Exception) {
+        if (tryNextAddress()) return
+        // Nothing listens on that port (the computer said so before the server ever answered)
+        val noServer = e is java.net.PortUnreachableException
+        if (state == State.CONNECTED && !noServer) {
+            // The phone's network, not the server: tried again until the silence has lasted too long
+            log("The socket failed (${LogPrivacy.text(e)}): another one in a moment")
+            return socketLater(s)
+        }
+        if (noServer && !heardAny) fail(NO_ANSWER, End.NO_ANSWER) else fail("Network error: ${e.message}", End.NETWORK_ERROR, e.message.orEmpty())
+    }
+
+    private fun sayLineDown(down: Boolean) {
+        if (down == saidDown) return
+        saidDown = down
+        listener.onLineDown(down)
     }
 
     private fun receiveLoop(s: DatagramSocket) {
@@ -311,9 +468,7 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
                 val data = buf.copyOf(p.length)
                 exec.execute { if (socket === s) handlePacket(data) }
             } catch (e: Exception) {
-                // Nothing listens on that port (the computer said so before the server ever answered)
-                val noServer = e is java.net.PortUnreachableException
-                if (!s.isClosed) exec.execute { if (socket === s) if (noServer && !heardAny) fail(NO_ANSWER, End.NO_ANSWER) else fail("Network error: ${e.message}", End.NETWORK_ERROR, e.message.orEmpty()) }
+                if (!s.isClosed) exec.execute { if (socket === s) socketFailed(s, e) }
                 return
             }
         }
@@ -341,6 +496,16 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
 
     private fun tick() {
         val t = now()
+        // While we weren't looking, the server's answers waited: that isn't silence
+        val pause = ownPause(t - lastTick)
+        lastTick = t
+        if (pause > 0) {
+            lastHeard += pause
+            addressSince += pause
+            initPending?.let { it.first += pause }
+            pending.values.forEach { it.first += pause }
+        }
+        if (t - addressSince > NEXT_ADDRESS_MS && tryNextAddress()) return
         initPending?.let { p ->
             if (t - p.first > GIVE_UP_MS) return if (heardAny) fail("The server didn't answer", End.SERVER_SILENT) else fail(NO_ANSWER, End.NO_ANSWER)
             if (t - p.last > RESEND_AFTER_MS) { p.last = t; sendRaw(p.raw) }
@@ -350,7 +515,9 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
             if (t - p.last > RESEND_AFTER_MS) { p.last = t; sendRaw(p.raw) }
         }
         // Silence before the server ever answered isn't a lost connection: there never was one
-        if (t - lastHeard > SILENCE_MS) { if (heardAny) fail("Connection lost", End.LOST) else fail(NO_ANSWER, End.NO_ANSWER) }
+        if (state == State.CONNECTED) sayLineDown(t - lastHeard > LINE_DOWN_MS)
+        val patience = patienceMs ?: if (state == State.CONNECTED) CONNECTED_SILENCE_MS else SILENCE_MS
+        if (t - lastHeard > patience) { if (heardAny) fail("Connection lost", End.LOST) else fail(NO_ANSWER, End.NO_ANSWER) }
     }
 
     // ====== Sending ======
@@ -439,6 +606,7 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
 
     private fun sendRaw(raw: ByteArray) {
         val s = socket ?: return
+        if (tunnel) return
         // Every datagram that leaves counts, the resends too (they cost the same on the wire)
         stats.outgoing(raw[MAC + 4].toInt() and 0x0f, raw.size)
         try {
@@ -456,7 +624,7 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
     // ====== Receiving ======
 
     private fun handlePacket(raw: ByteArray) {
-        if (raw.size < MAC + S2C_HEADER) return
+        if (raw.size < MAC + S2C_HEADER || tunnel) return
         val id = ((raw[MAC].toInt() and 0xff) shl 8) or (raw[MAC + 1].toInt() and 0xff)
         val typeByte = raw[MAC + 2].toInt() and 0xff
         val type = typeByte and 0x0f
@@ -626,6 +794,7 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
             "error" -> if (state == State.CONNECTING && cmd["id"] != "0") {
                 // While connecting, an error answers clientinit: wrong password, banned, and so on.
                 refusal = cmd["id"]
+                refusalExtra = cmd["extra_msg"].orEmpty()
                 listener.onCommand(cmd)
                 return fail(cmd["msg"]?.ifEmpty { null } ?: "The server refused the connection (${cmd["id"]})", End.REFUSED, cmd["msg"].orEmpty(), network = false)
             }
@@ -637,7 +806,8 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
     // ====== Handshake ======
 
     private fun handleInit(data: ByteArray) {
-        if (data.isEmpty()) return
+        // Once the connection is encrypted this part is over: a straggler mustn't start it again
+        if (data.isEmpty() || state != State.CONNECTING || cryptoReady) return
         when (data[0].toInt() and 0xff) {
             1 -> {
                 if (data.size < 21) return
@@ -660,7 +830,9 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
                 repeat(level) { y = y.multiply(y).mod(nBig) }
                 val yBytes = toFixed(y, 64)
 
-                val a = ByteArray(10).also { random.nextBytes(it) }
+                // The puzzle can come twice, when we asked again because the first was slow. The connection's keys are
+                // made from the number in the answer the server took, and we can't tell which: so it is the same in all.
+                val a = alpha ?: ByteArray(10).also { random.nextBytes(it) }
                 alpha = a
                 val initiv = Commands.build(
                     "clientinitiv",
@@ -683,6 +855,7 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
     /** The older handshake: the secret comes from ECDH with the server's key. */
     private fun initIvExpand(cmd: Command) {
         val a = alpha ?: return
+        if (cryptoReady) return
         initPending = null
         val beta = Base64.getDecoder().decode(cmd["beta"] ?: return fail("Bad handshake", End.HANDSHAKE))
         val omega = Base64.getDecoder().decode(cmd["omega"] ?: return fail("Bad handshake", End.HANDSHAKE))

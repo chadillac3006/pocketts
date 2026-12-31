@@ -56,7 +56,7 @@ def _():
 def _():
     robin.do("poke Jamie|Look here")
     p.find("Look here", 10, part=True)
-    p.tap("Close", last=True)
+    p.tap("Dismiss")
     p.gone("Look here", 8, part=True)
 
 
@@ -105,9 +105,10 @@ def _():
 
 @step("Robin talks and Jamie's phone shows it", p)
 def _():
-    since = p.now()
-    robin.do("talk 4000")
-    p.logged("Voices play from", since, 15)
+    robin.do("talk 9000")
+    p.find("Talking", 9, part=True)
+    p.shot("robin-talks")
+    p.gone("Talking", 15, part=True)
 
 
 @step("push-to-talk: Robin hears Jamie", p)
@@ -238,7 +239,10 @@ def _():
     p.d.press("recent")
     time.sleep(2)
     w, h = p.d.window_size()
-    p.d.swipe(w // 2, int(h * 0.55), w // 2, int(h * 0.05), 0.15)
+    p.shot("recents")
+    p.sh(f"input swipe {w // 2} {int(h * 0.6)} {w // 2} {int(h * 0.02)} 180")
+    time.sleep(1.5)
+    p.shot("swiped")
     robin.hears("^left Jamie", 12)
 
 

@@ -24,9 +24,9 @@ class LineQuality {
         waiting = true
     }
 
-    /** A ping came back after [ms]. */
+    /** A ping came back after [ms]. What an outage held back comes in a heap afterwards: it says nothing about now. */
     fun answered(ms: Long) {
-        if (!waiting || ms !in 0..9_999) return
+        if (!waiting || ms !in 0..2_999) return
         waiting = false
         pingMs = ms.toInt()
         count(true)

@@ -33,6 +33,16 @@ class LineQualityTest {
     }
 
     @Test
+    fun whatAnOutageHeldBackIsLeftOut() {
+        val q = LineQuality()
+        repeat(6) { q.pinged() }
+        q.answered(4987)
+        assertNull(q.pingMs)
+        q.answered(23)
+        assertEquals(23, q.pingMs)
+    }
+
+    @Test
     fun someoneElsesLine() {
         val cmd = Commands.parse(
             "notifyconnectioninfo clid=7 connection_ping=23.6 connection_ping_deviation=1.2 connection_connected_time=754000 " +

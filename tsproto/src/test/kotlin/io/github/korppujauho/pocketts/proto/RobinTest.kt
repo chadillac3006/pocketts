@@ -42,6 +42,7 @@ class RobinTest {
         override fun onCommand(cmd: Command) {
             when (cmd.name) {
                 "channellistfinished" -> client.sendCommand("channelsubscribeall")
+                "notifychannelcreated" -> client.sendCommand(Commands.build("channelsubscribe", "cid" to cmd["cid"]))
                 "notifytextmessage" -> hear("text ${cmd["invokername"]}|${cmd["targetmode"]}|${cmd["msg"]}")
                 "notifyclientpoke" -> hear("poke ${cmd["invokername"]}|${cmd["msg"]}")
                 "notifyclientupdated" -> hear("updated ${name(cmd["clid"]?.toIntOrNull() ?: 0)} ${cmd.params.filterKeys { it != "clid" }}")

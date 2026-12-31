@@ -134,13 +134,20 @@ jobs:
             adb -s "$1" shell input keyevent HOME; sleep 45
             adb -s "$1" shell "input keyevent APP_SWITCH; sleep 3; input keyevent HOME"; sleep 10
             echo "$1: Android $(adb -s "$1" shell getprop ro.build.version.release), $(adb -s "$1" shell wm size)"
-            ! adb -s "$1" logcat -b crash -d | grep -qE "surfaceflinger|system_server"
+            adb -s "$1" logcat -b crash -d | grep -qE "surfaceflinger|system_server" || return 0
+            # Android's gesture bar looks at the colours under it, which these emulators crash on: three buttons instead
+            adb -s "$1" root; sleep 4; adb -s "$1" wait-for-device
+            adb -s "$1" shell "locksettings set-disabled true; cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton; settings put secure navigation_mode 0; stop; sleep 3; setprop sys.boot_completed 0; start"
+            for i in $(seq 1 60); do [ "$(adb -s "$1" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 4; done
+            sleep 25; adb -s "$1" logcat -b crash -c; adb -s "$1" shell input keyevent HOME; sleep 45
+            adb -s "$1" shell "input keyevent APP_SWITCH; sleep 3; input keyevent HOME"; sleep 10
+            ! adb -s "$1" logcat -b crash -d | grep -E "surfaceflinger|system_server" | head -2 | grep .
           }
           two=$([ "${{ matrix.part }}" = streams ] && echo yes || true)
           # Two at once get smaller screens, or this machine would only be drawing
           size=$([ "$two" ] && echo "720 1600 280 3072" || echo "1344 2992 480 4096")
           found=
-          for try in 37.2:swiftshader 37.0:swiftshader_indirect 37.2:swangle 36.1:swiftshader_indirect 36:swiftshader_indirect; do
+          for try in 37.2:swiftshader_indirect 37.0:swiftshader_indirect 36:swiftshader_indirect; do
             IMAGE="system-images;android-${try%%:*};google_apis;x86_64"; GPU=${try##*:}
             yes 2>/dev/null | sdkmanager --install "$IMAGE" > /dev/null || continue
             make one $size "$IMAGE"

@@ -239,8 +239,10 @@ def _():
     time.sleep(2)
     w, h = p.d.window_size()
     p.shot("recents")
-    p.sh(f"input swipe {w // 2} {int(h * 0.6)} {w // 2} {int(h * 0.02)} 180")
-    time.sleep(1.5)
+    for _ in range(3):  # the first may only close a hint of Android's
+        p.sh(f"input swipe {w // 2} {int(h * 0.6)} {w // 2} {int(h * 0.02)} 180")
+        time.sleep(1.5)
+        if not p.sees("Screenshot"): break
     p.shot("swiped")
     robin.hears("^left Jamie", 12)
 

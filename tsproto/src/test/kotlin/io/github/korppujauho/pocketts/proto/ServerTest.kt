@@ -70,6 +70,8 @@ class ServerTest {
             }
         }
         override fun onVoice(voice: TsClient.Voice) = update { voices.add(voice) }
+        val downs = CopyOnWriteArrayList<Boolean>()
+        override fun onLineDown(down: Boolean) { downs.add(down) }
         override fun onDisconnected(reason: String?) = update { connected = false; disconnected = reason }
 
         fun await(what: String, seconds: Long = 20, check: () -> Boolean) = lock.withLock {
@@ -90,19 +92,22 @@ class ServerTest {
         a.client.connect(TsClient.Options(server.substringBeforeLast(':'), server.substringAfterLast(':').toInt(), Identity.generate(8), "PocketTS test net"))
         a.await("connected") { a.connected }
         Thread.sleep(1000)
-        val from = System.nanoTime()
-        val slow = mutableListOf<String>()
-        for (n in 1..30) {
-            if (n == 1 || n == 4) a.client.networkChanged("changed") // to mobile data, and back to the Wi-Fi
+        a.client.networkChanged("changed") // to mobile data
+        val slow = mutableListOf<Long>()
+        // A few only: the server slows down whoever asks a lot
+        for (n in 1..6) {
+            Thread.sleep(2500)
+            if (n == 1) a.client.networkChanged("changed") // and back to the Wi-Fi
             val t = System.nanoTime()
-            a.client.sendCommand("channelsubscribeall return_code=net$n")
+            a.client.sendCommand("clientupdate client_away=0 return_code=net$n")
             a.await("answer $n", 15) { a.commands.any { it.name == "error" && it["return_code"] == "net$n" } }
             val took = (System.nanoTime() - t) / 1_000_000
-            if (took > 700) slow += "command $n, ${(t - from) / 1_000_000} ms after the change: $took ms"
-            Thread.sleep(500)
+            println("Answer $n after $took ms")
+            if (took > 1200) slow += took
         }
-        println("Slow answers: ${slow.ifEmpty { listOf("none") }}")
-        assertTrue(slow.size <= 1, "$slow")
+        println("Silences: ${a.downs}")
+        assertTrue(a.downs.isEmpty(), "the server wasn't heard for a while")
+        assertTrue(slow.isEmpty(), "$slow")
         a.client.disconnect()
         a.await("A left") { a.disconnected == null }
     }

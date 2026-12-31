@@ -56,7 +56,7 @@ class RobinTest {
             if (cmd.name == "notifyclientmoved") hear("moved ${name(cmd["clid"]?.toIntOrNull() ?: 0)} ${model.channels[cmd["ctid"]?.toIntOrNull()]?.name}")
         }
     }
-    private val client = TsClient(listener) { }
+    private val client: TsClient = TsClient(listener) { }
 
     private fun name(id: Int) = model.clients[id]?.nickname ?: "?$id"
     private fun person(name: String) = model.clients.values.firstOrNull { it.nickname == name }?.id

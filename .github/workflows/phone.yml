@@ -103,7 +103,8 @@ jobs:
           docker logs ts 2>&1 | sed -E 's/(token|password|apikey)[=: ]+[^ ,"]+/\1=.../g' | tail -15
       - name: The emulators
         run: |
-          mkdir -p "$OUT" "$TS_ROBIN_DIR"
+          mkdir -p "$OUT" "$TS_ROBIN_DIR" "$HOME/avd"
+          export ANDROID_AVD_HOME="$HOME/avd"
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
           { echo "$ANDROID_HOME/platform-tools"; echo "$ANDROID_HOME/emulator"; } >> "$GITHUB_PATH"
           sdkmanager --list 2>/dev/null | grep -oE "system-images;android-3[5-9][^ ]*;google_apis;x86_64" | sort -uV | tee images
@@ -113,7 +114,7 @@ jobs:
           make() { # name, width, height, density, memory
             echo no | avdmanager create avd -n "$1" -k "$IMAGE" --force > /dev/null
             printf '%s\n' "hw.lcd.width=$2" "hw.lcd.height=$3" "hw.lcd.density=$4" "hw.ramSize=$5" "hw.keyboard=yes" "hw.mainKeys=no" \
-              "hw.camera.front=emulated" "hw.camera.back=emulated" "disk.dataPartition.size=4G" "hw.gpu.enabled=yes" >> ~/.android/avd/"$1".avd/config.ini
+              "hw.camera.front=emulated" "hw.camera.back=emulated" "disk.dataPartition.size=4G" "hw.gpu.enabled=yes" >> "$ANDROID_AVD_HOME/$1.avd/config.ini"
           }
           start() { # name, port, cores
             nohup emulator -avd "$1" -port "$2" -cores "$3" -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics \

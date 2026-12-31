@@ -60,12 +60,14 @@ import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -467,6 +469,7 @@ private fun ThinSlider(value: Float, onChange: (Float) -> Unit, modifier: Modifi
 /**
  * The stream on the whole screen, the app turned the way the picture is; tap for the buttons: the sound (on, off and how
  * loud), leaving the full screen, and the talk buttons ([talk]) in the bottom corner, so push-to-talk works while watching.
+ * Pinch or double-tap to zoom in, drag to move about.
  */
 @Composable
 private fun FullScreenPlayer(
@@ -497,11 +500,33 @@ private fun FullScreenPlayer(
             }
             onDispose {}
         }
-        Box(Modifier.fillMaxSize().background(Color.Black).clickable(
-            interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, indication = null,
-            onClickLabel = stringResource(if (controls) R.string.a11y_hide_controls else R.string.a11y_show_controls),
-        ) { controls = !controls }) {
-            VideoView(video, egl, Modifier.fillMaxSize())
+        var zoomed by remember(aspect > 1f) { mutableStateOf(Zoomed()) }
+        val tapLabel = stringResource(if (controls) R.string.a11y_hide_controls else R.string.a11y_show_controls)
+        Box(
+            Modifier.fillMaxSize().background(Color.Black)
+                .semantics { onClick(tapLabel) { controls = !controls; true } }
+                .pointerInput(Unit) {
+                    detectTapGestures(
+                        onTap = { controls = !controls },
+                        onDoubleTap = { zoomed = zoomed.doubleTapped(it.x, it.y, size.width.toFloat(), size.height.toFloat()) },
+                    )
+                }
+                .pointerInput(Unit) {
+                    androidx.compose.foundation.gestures.detectTransformGestures { at, pan, zoom, _ ->
+                        zoomed = zoomed.moved(zoom, pan.x, pan.y, at.x, at.y, size.width.toFloat(), size.height.toFloat())
+                    }
+                },
+        ) {
+            // An ordinary view, which can be drawn larger and moved
+            PreviewVideo(
+                video, egl, Modifier.fillMaxSize().graphicsLayer {
+                    scaleX = zoomed.scale
+                    scaleY = zoomed.scale
+                    translationX = zoomed.x
+                    translationY = zoomed.y
+                },
+                turn = 0,
+            ) { w, h -> StreamSize.set(w, h) }
             if (controls) {
                 // Kept light over the picture: a fade at the top, small see-through buttons
                 Row(

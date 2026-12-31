@@ -65,6 +65,7 @@
     <string name="channel_not_joined">Kanavalle %1$s ei päästy: sellaista kanavaa ei ole tai sen salasana on väärä. Olet palvelimen oletuskanavalla.</string>
     <string name="update_title">Teamsheep %1$s on julkaistu</string>
     <string name="update_text">Tätä (%1$s) uudempi versio on GitHubissa.</string>
+    <string name="update_keeps">Asenna se tämän päälle: asetukset, palvelimet ja identiteetti säilyvät.</string>
     <string name="not_now">Ei nyt</string>
     <string name="download">Lataa</string>
 
@@ -222,7 +223,7 @@
     <string name="general_call_mute">Mykistä puhelun ajaksi</string>
     <string name="general_call_mute_desc">Mikrofoni ja ääni menevät pois päältä, kun puhelin soi tai puhelu on käynnissä, ja palaavat sen jälkeen. Jakamasi striimi tauotetaan.</string>
     <string name="general_updates">Tarkista päivitykset</string>
-    <string name="general_updates_desc">Kerran päivässä Teamsheep kysyy GitHubilta, onko uudempi versio julkaistu, ja kertoo siitä yhdistämisnäkymässä. Sinusta ei lähetetä mitään.</string>
+    <string name="general_updates_desc">Aina avautuessaan Teamsheep kysyy GitHubilta, onko uudempi versio julkaistu, ja kertoo siitä sinulle. Sinusta ei lähetetä mitään.</string>
     <string name="general_screen_on">Pidä näyttö päällä</string>
     <string name="general_screen_on_desc">Näyttö ei sammu, kun olet yhdistettynä ja sovellus on auki. Kun jaat tai katsot striimiä, se pysyy päällä joka tapauksessa.</string>
     <string name="general_spacers">Salli liittyminen välikappaleisiin</string>
@@ -282,6 +283,7 @@
     <string name="sound_event_connected">Yhdistit palvelimeen</string>
     <string name="sound_event_disconnected">Katkaisit yhteyden</string>
     <string name="sound_event_connection_lost">Yhteytesi katkesi</string>
+    <string name="sound_event_reconnected">Yhdistetty uudelleen</string>
     <string name="sound_event_kicked">Sinut potkittiin kanavalta</string>
     <string name="sound_event_kicked_server">Sinut potkittiin palvelimelta</string>
     <string name="sound_event_banned">Sinut bannattiin</string>
@@ -296,6 +298,7 @@
     <string name="sound_event_someone_kicked_server">Joku kanavallasi potkittiin palvelimelta</string>
     <string name="sound_event_someone_banned">Joku kanavallasi bannattiin</string>
     <string name="sound_event_message_in">Viesti saapui</string>
+    <string name="sound_event_message_private">Yksityisviesti</string>
     <string name="sound_event_message_out">Lähetit viestin</string>
     <string name="sound_event_poke">Sinua tökättiin</string>
     <string name="sound_event_whisper_received">Joku kuiskaa sinulle</string>
@@ -303,6 +306,8 @@
     <string name="sound_event_mic_on">Mikrofoni päälle</string>
     <string name="sound_event_sound_off">Ääni pois</string>
     <string name="sound_event_sound_on">Ääni päälle</string>
+    <string name="sound_event_whisper_on">Kuiskaus päälle</string>
+    <string name="sound_event_whisper_off">Kuiskaus pois</string>
     <string name="sound_event_away_on">Asetit itsesi poissaolevaksi</string>
     <string name="sound_event_away_off">Palasit takaisin</string>
     <string name="sound_event_stream_started">Striimi alkoi</string>

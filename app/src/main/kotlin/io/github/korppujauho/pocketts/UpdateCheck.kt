@@ -7,9 +7,9 @@ import kotlinx.coroutines.flow.StateFlow
 
 /**
  * Whether a newer Teamsheep is out on GitHub, for the version installed from there (Google Play updates apps by
- * itself). At most once a day it asks GitHub for the newest releases; nothing about the person is sent. The answer
- * shows as a card on the connect screen until it's dismissed or that version is installed. Off in
- * Settings > General > Check for updates.
+ * itself). Each time the app opens it asks GitHub for the newest releases; nothing about the person is sent. A newer
+ * one is told in a window ([told]), over whatever screen the app opens on, and stays as a card on the connect screen until
+ * it's dismissed or that version is installed. Off in Settings > General > Check for updates.
  */
 object UpdateCheck {
     data class Release(val version: String, val url: String)
@@ -18,10 +18,18 @@ object UpdateCheck {
     private const val NEWEST = "https://api.github.com/repos/chadillac3006/pocketts/releases?per_page=20"
     private const val RELEASES = "https://github.com/chadillac3006/pocketts/releases"
     private const val TAG = "teamsheep-v" // apart from PocketTS's own tags, which the fork has too
-    private const val DAY_MS = 24 * 3600 * 1000L
+    private const val PAUSE_MS = 10 * 60 * 1000L // opened again and again: GitHub answers sixty questions an hour from one address
 
     private val _available = MutableStateFlow<Release?>(null)
     val available: StateFlow<Release?> = _available
+
+    private val _told = MutableStateFlow(false)
+    /** The window about [available] was closed: not again until the app is opened anew. */
+    val told: StateFlow<Boolean> = _told
+
+    fun tell() {
+        _told.value = true
+    }
 
     /** Whether this build checks at all (the GitHub release does; test builds don't). */
     val enabled: Boolean get() = BuildConfig.UPDATE_CHECK
@@ -29,9 +37,9 @@ object UpdateCheck {
     fun start(context: Context) {
         if (!enabled || !VoiceSettings.load(context).checkUpdates) return
         val prefs = context.applicationContext.getSharedPreferences("updates", Context.MODE_PRIVATE)
-        // The last answer shows at once; GitHub is asked again only after a day
+        // The last answer shows at once, also without a network
         prefs.getString("version", null)?.let { offer(prefs, it, prefs.getString("url", null) ?: RELEASES) }
-        if (System.currentTimeMillis() - prefs.getLong("checked", 0) < DAY_MS) return
+        if (System.currentTimeMillis() - prefs.getLong("checked", 0) in 0 until PAUSE_MS) return
         Thread({
             try {
                 val c = java.net.URL(NEWEST).openConnection() as java.net.HttpURLConnection

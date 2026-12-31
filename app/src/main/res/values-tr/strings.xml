@@ -65,6 +65,7 @@
     <string name="channel_not_joined">%1$s kanalına katılınamadı: böyle bir kanal yok ya da şifresi yanlış. Sunucunun varsayılan kanalındasın.</string>
     <string name="update_title">Teamsheep %1$s çıktı</string>
     <string name="update_text">Bu sürümden (%1$s) daha yenisi GitHub üzerinde yayında.</string>
+    <string name="update_keeps">Bunun üzerine kur: ayarların, sunucuların ve kimliğin kalır.</string>
     <string name="not_now">Şimdi değil</string>
     <string name="download">İndir</string>
 
@@ -222,7 +223,7 @@
     <string name="general_call_mute">Telefon görüşmelerinde sessize al</string>
     <string name="general_call_mute_desc">Telefon çalarken ya da görüşme sürerken mikrofonun ve sesin kapanır, sonra yeniden açılır. Paylaştığın yayın duraklar.</string>
     <string name="general_updates">Güncellemeleri kontrol et</string>
-    <string name="general_updates_desc">Teamsheep günde bir kez GitHub üzerinden daha yeni bir sürüm çıkıp çıkmadığına bakar ve çıktıysa bağlanma ekranında söyler. Seninle ilgili hiçbir şey gönderilmez.</string>
+    <string name="general_updates_desc">Teamsheep her açıldığında GitHub üzerinden daha yeni bir sürüm çıkıp çıkmadığına bakar ve sana söyler. Seninle ilgili hiçbir şey gönderilmez.</string>
     <string name="general_screen_on">Ekranı açık tut</string>
     <string name="general_screen_on_desc">Bağlıyken ve uygulama açıkken ekran kararmaz. Yayın paylaşırken ya da izlerken ekran zaten açık kalır.</string>
     <string name="general_spacers">Ayırıcı kanallara katılmaya izin ver</string>
@@ -282,6 +283,7 @@
     <string name="sound_event_connected">Bağlandın</string>
     <string name="sound_event_disconnected">Bağlantını kestin</string>
     <string name="sound_event_connection_lost">Bağlantın koptu</string>
+    <string name="sound_event_reconnected">Yeniden bağlandı</string>
     <string name="sound_event_kicked">Kanaldan atıldın</string>
     <string name="sound_event_kicked_server">Sunucudan atıldın</string>
     <string name="sound_event_banned">Yasaklandın</string>
@@ -296,6 +298,7 @@
     <string name="sound_event_someone_kicked_server">Kanalındaki biri sunucudan atıldı</string>
     <string name="sound_event_someone_banned">Kanalındaki biri yasaklandı</string>
     <string name="sound_event_message_in">Bir mesaj geldi</string>
+    <string name="sound_event_message_private">Özel mesaj</string>
     <string name="sound_event_message_out">Bir mesaj gönderdin</string>
     <string name="sound_event_poke">Dürtüldün</string>
     <string name="sound_event_whisper_received">Biri sana fısıldıyor</string>
@@ -303,6 +306,8 @@
     <string name="sound_event_mic_on">Mikrofon açık</string>
     <string name="sound_event_sound_off">Ses kapalı</string>
     <string name="sound_event_sound_on">Ses açık</string>
+    <string name="sound_event_whisper_on">Fısıltı açık</string>
+    <string name="sound_event_whisper_off">Fısıltı kapalı</string>
     <string name="sound_event_away_on">Uzakta durumuna geçtin</string>
     <string name="sound_event_away_off">Uzakta durumundan döndün</string>
     <string name="sound_event_stream_started">Bir yayın başladı</string>

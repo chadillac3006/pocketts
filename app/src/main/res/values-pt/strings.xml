@@ -65,6 +65,7 @@
     <string name="channel_not_joined">Não foi possível entrar em %1$s: esse canal não existe ou a senha está errada. Você está no canal padrão do servidor.</string>
     <string name="update_title">Saiu o Teamsheep %1$s</string>
     <string name="update_text">Uma versão mais nova que esta (%1$s) está no GitHub.</string>
+    <string name="update_keeps">Instale por cima desta: suas configurações, servidores e identidade continuam.</string>
     <string name="not_now">Agora não</string>
     <string name="download">Baixar</string>
 
@@ -223,7 +224,7 @@
     <string name="general_call_mute">Silenciar durante chamadas</string>
     <string name="general_call_mute_desc">Seu microfone e o som desligam enquanto uma chamada toca ou acontece, e voltam depois. Uma transmissão que você compartilha é pausada.</string>
     <string name="general_updates">Procurar atualizações</string>
-    <string name="general_updates_desc">Uma vez por dia, o Teamsheep pergunta ao GitHub se saiu uma versão mais nova e avisa na tela de conexão. Nada sobre você é enviado.</string>
+    <string name="general_updates_desc">Toda vez que abre, o Teamsheep pergunta ao GitHub se saiu uma versão mais nova e avisa você. Nada sobre você é enviado.</string>
     <string name="general_screen_on">Manter a tela ligada</string>
     <string name="general_screen_on_desc">A tela não apaga enquanto você está conectado e o app está aberto. Enquanto você compartilha ou assiste a uma transmissão, ela fica ligada de qualquer forma.</string>
     <string name="general_spacers">Permitir entrar em espaçadores</string>
@@ -285,6 +286,7 @@
     <string name="sound_event_connected">Você se conectou</string>
     <string name="sound_event_disconnected">Você se desconectou</string>
     <string name="sound_event_connection_lost">Sua conexão caiu</string>
+    <string name="sound_event_reconnected">Reconectado</string>
     <string name="sound_event_kicked">Você foi expulso do canal</string>
     <string name="sound_event_kicked_server">Você foi expulso do servidor</string>
     <string name="sound_event_banned">Você foi banido</string>
@@ -299,6 +301,7 @@
     <string name="sound_event_someone_kicked_server">Alguém no seu canal foi expulso do servidor</string>
     <string name="sound_event_someone_banned">Alguém no seu canal foi banido</string>
     <string name="sound_event_message_in">Chegou uma mensagem</string>
+    <string name="sound_event_message_private">Mensagem privada</string>
     <string name="sound_event_message_out">Você enviou uma mensagem</string>
     <string name="sound_event_poke">Você foi cutucado</string>
     <string name="sound_event_whisper_received">Alguém está sussurrando para você</string>
@@ -306,6 +309,8 @@
     <string name="sound_event_mic_on">Microfone ligado</string>
     <string name="sound_event_sound_off">Som desligado</string>
     <string name="sound_event_sound_on">Som ligado</string>
+    <string name="sound_event_whisper_on">Sussurro ligado</string>
+    <string name="sound_event_whisper_off">Sussurro desligado</string>
     <string name="sound_event_away_on">Você ficou Ausente</string>
     <string name="sound_event_away_off">Você voltou de Ausente</string>
     <string name="sound_event_stream_started">Uma transmissão começou</string>

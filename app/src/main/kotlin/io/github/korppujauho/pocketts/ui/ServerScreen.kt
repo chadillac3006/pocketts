@@ -409,12 +409,16 @@ fun ServerScreen(
                 state.stream, who?.let { stringResource(R.string.stream_title, it) } ?: stringResource(R.string.stream_title_unknown), egl, actions::stopWatching, actions::setWatchMuted, actions::setWatchVolume,
                 actions::pictureInPicture,
                 // In the full screen, which covers the controls bar and the floating button
-                talk = if (!ptt && state.whisperTo.isEmpty) null else ({ m ->
+                talk = { m ->
                     Column(m, verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        ControlButton(
+                            if (state.inputMuted) androidx.compose.material.icons.Icons.Filled.MicOff else androidx.compose.material.icons.Icons.Filled.Mic,
+                            stringResource(R.string.microphone), off = state.inputMuted, onOff = true, onClick = actions::toggleMic,
+                        )
                         if (!state.whisperTo.isEmpty) WhisperButton(state.whisperHeld, onHold = actions::setWhisper)
                         if (ptt) FloatingPtt(state.pttHeld, actions::setPtt, small = true)
                     }
-                }),
+                },
             )
         }
     }

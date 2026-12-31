@@ -7,7 +7,9 @@ What Teamsheep changes on top of PocketTS. PocketTS's own changes are in [CHANGE
 - **Teamsheep for Android:** PocketTS 1.11.1 with what Teamsheep added on the iPhone. It has its own name and icon, and
   installs beside PocketTS.
 - **Its own version in the settings:** Settings › Advanced › About shows Teamsheep's version and build, and the PocketTS
-  version it's based on. The debug log says the same, and the check for a newer version looks at Teamsheep's releases.
+  version it's based on. The debug log says the same.
+- **Tells you about updates:** each time the app opens it looks for a newer Teamsheep, and a window tells you when there is
+  one, with a button to download it. Settings › General turns that off.
 - **Choose how your stream is sent:** the Share window has the resolution (480p, 720p, 1080p, 1440p or the source's own),
   the frame rate (5, 15, 30 or 60 pictures a second), the bitrate (500 to 10,000 kbit/s) and how many may watch. The camera
   and the screen each remember their own choices.
@@ -29,3 +31,11 @@ What Teamsheep changes on top of PocketTS. PocketTS's own changes are in [CHANGE
   reports it.
 - **Microphone and sound in Quick Settings:** two buttons to add to the panel you pull down from the top of the screen. They
   work over any app and on the lock screen.
+- **Zoom into a stream:** on the full screen, pinch or double-tap to zoom in up to five times, and drag to move about. The
+  microphone button is there too.
+- **Four more sounds:** connected again after a lost connection, a private message, and someone put on or taken off your
+  whisper list. Each has its own switch in Settings › Playback.
+- **Reading back in the chat isn't disturbed:** new lines scroll into view only while you're at the end.
+- **Voices catch up:** after the network stood still, people could be up to a second behind until they stopped talking. Now
+  the app skips ahead.
+- **Settings tabs open at their top:** not as far down as the last tab was scrolled.

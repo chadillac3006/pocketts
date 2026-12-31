@@ -82,10 +82,10 @@ class SoundNotificationsTest {
         // The category's box: all of Connection off, and on again
         compose.onNodeWithContentDescription("Connection").performClick()
         assertEquals(
-            setOf("SOMEONE_LEFT", "CONNECTED", "DISCONNECTED", "CONNECTION_LOST", "KICKED", "KICKED_SERVER", "BANNED"),
+            setOf("SOMEONE_LEFT", "CONNECTED", "DISCONNECTED", "CONNECTION_LOST", "RECONNECTED", "KICKED", "KICKED_SERVER", "BANNED"),
             saved.mutedSounds,
         )
-        compose.onNodeWithText("0 of 6 on").assertIsDisplayed()
+        compose.onNodeWithText("0 of 7 on").assertIsDisplayed()
         compose.onNodeWithContentDescription("Connection").performClick()
         assertEquals(setOf("SOMEONE_LEFT"), saved.mutedSounds)
     }
@@ -98,12 +98,12 @@ class SoundNotificationsTest {
             }
         }
         compose.onNodeWithContentDescription("Listen: You were poked").assertIsDisplayed()
-        // A message arrived, You sent a message, Someone whispers to you
-        assertEquals(3, compose.onAllNodesWithText("Not in this pack", substring = true).fetchSemanticsNodes().size)
+        // A message arrived, Private message, You sent a message, Someone whispers to you
+        assertEquals(4, compose.onAllNodesWithText("Not in this pack", substring = true).fetchSemanticsNodes().size)
         // Shown off, and can't be ticked while it has no sound
         compose.onNodeWithText("A message arrived").assertIsOff().assertIsNotEnabled()
         compose.onNodeWithText("You were poked").assertIsOn()
-        compose.onNodeWithText("1 of 4 on").assertIsDisplayed()
+        compose.onNodeWithText("1 of 5 on").assertIsDisplayed()
     }
 
     /** With a pack imported, Import says Replace; Remove asks first, and only Remove in that window removes it. */

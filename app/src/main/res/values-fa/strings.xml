@@ -66,6 +66,7 @@
     <string name="channel_not_joined">پیوستن به %1$s ممکن نشد: چنین کانالی نیست، یا رمزش اشتباه است. شما در کانال پیش‌فرض سرور هستید.</string>
     <string name="update_title">Teamsheep %1$s منتشر شد</string>
     <string name="update_text">نسخه‌ای جدیدتر از این نسخه (%1$s) در GitHub هست.</string>
+    <string name="update_keeps">آن را روی همین نسخه نصب کنید: تنظیمات، سرورها و هویت شما می‌ماند.</string>
     <string name="not_now">الان نه</string>
     <string name="download">دانلود</string>
 
@@ -235,7 +236,7 @@
     <string name="general_call_mute">بی‌صدا شدن هنگام تماس تلفنی</string>
     <string name="general_call_mute_desc">هنگام زنگ خوردن یا جریان تماس تلفنی، میکروفون و صدا خاموش می‌شوند و بعد از آن برمی‌گردند. استریمی که به اشتراک می‌گذارید متوقف می‌شود.</string>
     <string name="general_updates">بررسی به‌روزرسانی</string>
-    <string name="general_updates_desc">Teamsheep روزی یک بار از GitHub می‌پرسد که آیا نسخه جدیدتری آمده است، و در صفحه اتصال خبر می‌دهد. هیچ اطلاعاتی درباره شما فرستاده نمی‌شود.</string>
+    <string name="general_updates_desc">هر بار که Teamsheep باز می‌شود، از GitHub می‌پرسد که آیا نسخه جدیدتری آمده است و به شما خبر می‌دهد. هیچ اطلاعاتی درباره شما فرستاده نمی‌شود.</string>
     <string name="general_screen_on">روشن ماندن صفحه</string>
     <string name="general_screen_on_desc">تا وقتی وصل هستید و برنامه باز است، صفحه خاموش نمی‌شود. هنگام اشتراک‌گذاری یا تماشای استریم، صفحه در هر صورت روشن می‌ماند.</string>
     <string name="general_spacers">اجازه پیوستن به کانال‌های جداکننده</string>
@@ -296,6 +297,7 @@
     <string name="sound_event_connected">وصل شدید</string>
     <string name="sound_event_disconnected">اتصال را قطع کردید</string>
     <string name="sound_event_connection_lost">اتصال شما قطع شد</string>
+    <string name="sound_event_reconnected">دوباره متصل شد</string>
     <string name="sound_event_kicked">از کانال اخراج شدید</string>
     <string name="sound_event_kicked_server">از سرور اخراج شدید</string>
     <string name="sound_event_banned">مسدود شدید</string>
@@ -310,6 +312,7 @@
     <string name="sound_event_someone_kicked_server">کسی در کانال شما از سرور اخراج شد</string>
     <string name="sound_event_someone_banned">کسی در کانال شما مسدود شد</string>
     <string name="sound_event_message_in">پیامی رسید</string>
+    <string name="sound_event_message_private">پیام خصوصی</string>
     <string name="sound_event_message_out">پیامی فرستادید</string>
     <string name="sound_event_poke">پوک شدید</string>
     <string name="sound_event_whisper_received">کسی با شما نجوا می‌کند</string>
@@ -317,6 +320,8 @@
     <string name="sound_event_mic_on">میکروفون روشن</string>
     <string name="sound_event_sound_off">صدا خاموش</string>
     <string name="sound_event_sound_on">صدا روشن</string>
+    <string name="sound_event_whisper_on">نجوا روشن</string>
+    <string name="sound_event_whisper_off">نجوا خاموش</string>
     <string name="sound_event_away_on">وضعیت غایب را گذاشتید</string>
     <string name="sound_event_away_off">از وضعیت غایب برگشتید</string>
     <string name="sound_event_stream_started">استریمی شروع شد</string>

@@ -177,12 +177,17 @@ private fun ColumnScope.Messages(entries: List<Chat.Entry>, emptyText: String, s
     var viewing by remember { mutableStateOf<Viewing?>(null) }
     viewing?.let { PictureViewer(it.model, it.shown) { viewing = null } }
     val open = remember { { v: Viewing -> viewing = v } }
-    // Opened at the newest line straight away; only lines coming in while it's open scroll there
+    // Opened at the newest line straight away; lines coming in while it's open scroll there, unless someone is reading
+    // further up (our own line always does)
     val list = rememberLazyListState(initialFirstVisibleItemIndex = (entries.size - 1).coerceAtLeast(0))
     var opened by remember { mutableStateOf(false) }
+    val before = remember { intArrayOf(0) } // how many lines there were
     LaunchedEffect(entries.size) {
         if (entries.isEmpty()) return@LaunchedEffect
-        if (opened) list.animateScrollToItem(entries.size - 1) else list.scrollToItem(entries.size - 1)
+        val atEnd = (list.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) >= before[0] - 1
+        before[0] = entries.size
+        if (!opened) list.scrollToItem(entries.size - 1)
+        else if (atEnd || entries.last().outgoing) list.animateScrollToItem(entries.size - 1)
         opened = true
     }
     if (entries.isEmpty()) {

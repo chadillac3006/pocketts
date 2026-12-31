@@ -646,6 +646,7 @@ object Session : TsClient.Listener {
         val off = clientId in _state.value.whisperTo.people
         if (uid.isNotEmpty()) whisperWho.updateAndGet { it.copy(people = if (off) it.people - uid else (it.people + uid).distinct()) }
         changeWhisper { w -> w.copy(people = if (off) w.people - clientId else (w.people + clientId).distinct()) }
+        sound(if (off) Cue.WHISPER_OFF else Cue.WHISPER_ON)
     }
 
     /** A channel (everyone in it) on the whisper list, or off it. */
@@ -653,6 +654,7 @@ object Session : TsClient.Listener {
         val off = channelId in _state.value.whisperTo.channels
         whisperWho.updateAndGet { it.copy(channels = if (off) it.channels - channelId else (it.channels + channelId).distinct()) }
         changeWhisper { w -> w.copy(channels = if (off) w.channels - channelId else (w.channels + channelId).distinct()) }
+        sound(if (off) Cue.WHISPER_OFF else Cue.WHISPER_ON)
     }
 
     fun clearWhisper() {
@@ -1098,7 +1100,7 @@ object Session : TsClient.Listener {
         ConnectionService.start(app, app.getString(R.string.notification_connected, model.serverName.ifEmpty { _state.value.address }))
         kicked = false
         soundsFrom = System.currentTimeMillis() + 3000
-        UiSounds.play(Cue.CONNECTED, s.voice, s.outputMuted)
+        UiSounds.play(if (s.reconnecting > 0) Cue.RECONNECTED else Cue.CONNECTED, s.voice, s.outputMuted)
     }
 
     // ====== Sounds for events ======
@@ -1508,7 +1510,7 @@ object Session : TsClient.Listener {
         }
         cues.forEach { sound(it) }
         if (result.poke != null) sound(Cue.POKE)
-        if (message != null) sound(if (message.second.outgoing) Cue.MESSAGE_OUT else Cue.MESSAGE_IN)
+        if (message != null) sound(if (message.second.outgoing) Cue.MESSAGE_OUT else if (message.first is Chat.Key.Private) Cue.MESSAGE_PRIVATE else Cue.MESSAGE_IN)
         if (result.changed.isNotEmpty() || message != null) {
             val view = viewing
             // Unread: a message in a conversation not on screen (not our own, not join and leave lines)

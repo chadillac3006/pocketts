@@ -65,6 +65,7 @@
     <string name="channel_not_joined">无法加入 %1$s：没有这个频道，或其密码错误。你现在在服务器的默认频道。</string>
     <string name="update_title">Teamsheep %1$s 已发布</string>
     <string name="update_text">GitHub 上有比当前版本（%1$s）更新的版本。</string>
+    <string name="update_keeps">直接覆盖安装即可：你的设置、服务器和身份都会保留。</string>
     <string name="not_now">以后再说</string>
     <string name="download">下载</string>
 
@@ -221,7 +222,7 @@
     <string name="general_call_mute">通话时静音</string>
     <string name="general_call_mute_desc">来电响铃或通话期间，麦克风和声音会关闭，结束后恢复。你共享的直播会暂停。</string>
     <string name="general_updates">检查更新</string>
-    <string name="general_updates_desc">Teamsheep 每天会向 GitHub 询问一次是否有新版本，并在连接界面上提示。不会发送任何关于你的信息。</string>
+    <string name="general_updates_desc">Teamsheep 每次打开时都会向 GitHub 询问是否有新版本，并告诉你。不会发送任何关于你的信息。</string>
     <string name="general_screen_on">保持屏幕常亮</string>
     <string name="general_screen_on_desc">在你已连接且应用打开时，屏幕不会变暗。在你分享或观看直播时，屏幕总是保持常亮。</string>
     <string name="general_spacers">允许加入间隔频道</string>
@@ -279,6 +280,7 @@
     <string name="sound_event_connected">你已连接</string>
     <string name="sound_event_disconnected">你已断开连接</string>
     <string name="sound_event_connection_lost">你的连接已中断</string>
+    <string name="sound_event_reconnected">已重新连接</string>
     <string name="sound_event_kicked">你被踢出频道</string>
     <string name="sound_event_kicked_server">你被踢出服务器</string>
     <string name="sound_event_banned">你被封禁</string>
@@ -293,6 +295,7 @@
     <string name="sound_event_someone_kicked_server">你频道中有人被踢出服务器</string>
     <string name="sound_event_someone_banned">你频道中有人被封禁</string>
     <string name="sound_event_message_in">收到一条消息</string>
+    <string name="sound_event_message_private">私信</string>
     <string name="sound_event_message_out">你发送了一条消息</string>
     <string name="sound_event_poke">有人戳了你一下</string>
     <string name="sound_event_whisper_received">有人在对你说悄悄话</string>
@@ -300,6 +303,8 @@
     <string name="sound_event_mic_on">麦克风开启</string>
     <string name="sound_event_sound_off">声音关闭</string>
     <string name="sound_event_sound_on">声音开启</string>
+    <string name="sound_event_whisper_on">悄悄话已开启</string>
+    <string name="sound_event_whisper_off">悄悄话已关闭</string>
     <string name="sound_event_away_on">你设为离开</string>
     <string name="sound_event_away_off">你从离开状态回来</string>
     <string name="sound_event_stream_started">直播开始了</string>

@@ -31,6 +31,13 @@ class UpdateCheckTest {
     }
 
     @Test
+    fun toldOncePerStart() {
+        assertFalse(UpdateCheck.told.value)
+        UpdateCheck.tell()
+        assertTrue(UpdateCheck.told.value)
+    }
+
+    @Test
     fun theNewestTeamsheepInGitHubsList() {
         val page = "https://github.com/chadillac3006/pocketts/releases"
         // PocketTS's own versions, which a fork can have too, are higher but not ours

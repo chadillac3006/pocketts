@@ -68,6 +68,7 @@
     <string name="channel_not_joined">تعذّر الانضمام إلى %1$s: لا توجد قناة بهذا الاسم، أو كلمة مرورها خاطئة. أنت في القناة الافتراضية للخادم.</string>
     <string name="update_title">صدر Teamsheep %1$s</string>
     <string name="update_text">يتوفر على GitHub إصدار أحدث من هذا الإصدار (%1$s).</string>
+    <string name="update_keeps">ثبّته فوق هذا الإصدار: تبقى إعداداتك وخوادمك وهويتك.</string>
     <string name="not_now">ليس الآن</string>
     <string name="download">تنزيل</string>
 
@@ -241,7 +242,7 @@
     <string name="general_call_mute">الكتم أثناء المكالمات الهاتفية</string>
     <string name="general_call_mute_desc">يُغلق الميكروفون والصوت أثناء رنين المكالمة الهاتفية أو جريانها، ويعودان بعدها. يتوقف البث الذي تشاركه مؤقتًا.</string>
     <string name="general_updates">التحقق من التحديثات</string>
-    <string name="general_updates_desc">مرة يوميًا، يسأل Teamsheep موقع GitHub عن صدور إصدار أحدث، ويُظهر ذلك في شاشة الاتصال. لا يُرسل أي شيء عنك.</string>
+    <string name="general_updates_desc">في كل مرة يُفتح فيها، يسأل Teamsheep موقع GitHub عن صدور إصدار أحدث ويخبرك بذلك. لا يُرسل أي شيء عنك.</string>
     <string name="general_screen_on">إبقاء الشاشة مضاءة</string>
     <string name="general_screen_on_desc">لا تنطفئ الشاشة ما دمت متصلًا والتطبيق مفتوحًا. أثناء مشاركة بث أو مشاهدته، تبقى مضاءة على أي حال.</string>
     <string name="general_spacers">السماح بالانضمام إلى القنوات الفاصلة</string>
@@ -310,6 +311,7 @@
     <string name="sound_event_connected">اتصلت بالخادم</string>
     <string name="sound_event_disconnected">قطعت الاتصال</string>
     <string name="sound_event_connection_lost">انقطع اتصالك</string>
+    <string name="sound_event_reconnected">أُعيد الاتصال</string>
     <string name="sound_event_kicked">طُردت من القناة</string>
     <string name="sound_event_kicked_server">طُردت من الخادم</string>
     <string name="sound_event_banned">حُظرت</string>
@@ -324,6 +326,7 @@
     <string name="sound_event_someone_kicked_server">طُرد أحد في قناتك من الخادم</string>
     <string name="sound_event_someone_banned">حُظر أحد في قناتك</string>
     <string name="sound_event_message_in">وصلت رسالة</string>
+    <string name="sound_event_message_private">رسالة خاصة</string>
     <string name="sound_event_message_out">أرسلت رسالة</string>
     <string name="sound_event_poke">نكزك أحد</string>
     <string name="sound_event_whisper_received">أحد يهمس لك</string>
@@ -331,6 +334,8 @@
     <string name="sound_event_mic_on">الميكروفون مفتوح</string>
     <string name="sound_event_sound_off">الصوت مغلق</string>
     <string name="sound_event_sound_on">الصوت مفتوح</string>
+    <string name="sound_event_whisper_on">الهمس يعمل</string>
+    <string name="sound_event_whisper_off">الهمس متوقف</string>
     <string name="sound_event_away_on">ضبطت حالتك على غائب</string>
     <string name="sound_event_away_off">عدت من الغياب</string>
     <string name="sound_event_stream_started">بدأ بث</string>

@@ -326,7 +326,7 @@ fun SettingsContent(
             }
         }
         Column(
-            Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(horizontal = 14.dp, vertical = 10.dp),
+            Modifier.weight(1f).fillMaxHeight().verticalScroll(androidx.compose.runtime.key(tab) { rememberScrollState() }).padding(horizontal = 14.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             // The side column is too narrow for the field: it goes over the settings
@@ -363,7 +363,7 @@ fun SettingsContent(
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(Ts.card))
         Column(
-            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(androidx.compose.runtime.key(tab) { rememberScrollState() }).padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) { body() }
     }
@@ -1347,13 +1347,13 @@ private fun SoundNotifications(v: VoiceSettings, actions: SettingsActions, onCha
 
 /** The events by kind, in the order they're shown (every [Cue] once). */
 internal val SOUND_CATEGORIES: List<Pair<Int, List<Cue>>> = listOf(
-    R.string.sound_cat_connection to listOf(Cue.CONNECTED, Cue.DISCONNECTED, Cue.CONNECTION_LOST, Cue.KICKED, Cue.KICKED_SERVER, Cue.BANNED),
+    R.string.sound_cat_connection to listOf(Cue.CONNECTED, Cue.DISCONNECTED, Cue.CONNECTION_LOST, Cue.RECONNECTED, Cue.KICKED, Cue.KICKED_SERVER, Cue.BANNED),
     R.string.sound_cat_people to listOf(
         Cue.SOMEONE_JOINED, Cue.SOMEONE_CONNECTED, Cue.SOMEONE_LEFT, Cue.SOMEONE_DISCONNECTED, Cue.SOMEONE_LOST_CONNECTION,
         Cue.SOMEONE_KICKED_CHANNEL, Cue.SOMEONE_KICKED_SERVER, Cue.SOMEONE_BANNED,
     ),
-    R.string.sound_cat_chat to listOf(Cue.MESSAGE_IN, Cue.MESSAGE_OUT, Cue.POKE, Cue.WHISPER_RECEIVED),
-    R.string.sound_cat_status to listOf(Cue.MIC_OFF, Cue.MIC_ON, Cue.SOUND_OFF, Cue.SOUND_ON, Cue.AWAY_ON, Cue.AWAY_OFF),
+    R.string.sound_cat_chat to listOf(Cue.MESSAGE_IN, Cue.MESSAGE_PRIVATE, Cue.MESSAGE_OUT, Cue.POKE, Cue.WHISPER_RECEIVED),
+    R.string.sound_cat_status to listOf(Cue.MIC_OFF, Cue.MIC_ON, Cue.SOUND_OFF, Cue.SOUND_ON, Cue.WHISPER_ON, Cue.WHISPER_OFF, Cue.AWAY_ON, Cue.AWAY_OFF),
     R.string.sound_cat_channels to listOf(
         Cue.CHANNEL_SWITCHED, Cue.MOVED, Cue.TALK_POWER_GRANTED, Cue.TALK_POWER_REVOKED, Cue.SERVER_GROUP_ADDED,
         Cue.SERVER_GROUP_REMOVED, Cue.CHANNEL_GROUP_CHANGED, Cue.PERMISSION_REFUSED, Cue.CHANNEL_CREATED, Cue.CHANNEL_DELETED,
@@ -1482,6 +1482,7 @@ private fun cueName(cue: Cue): Int = when (cue) {
     Cue.CONNECTED -> R.string.sound_event_connected
     Cue.DISCONNECTED -> R.string.sound_event_disconnected
     Cue.CONNECTION_LOST -> R.string.sound_event_connection_lost
+    Cue.RECONNECTED -> R.string.sound_event_reconnected
     Cue.KICKED -> R.string.sound_event_kicked
     Cue.KICKED_SERVER -> R.string.sound_event_kicked_server
     Cue.BANNED -> R.string.sound_event_banned
@@ -1496,6 +1497,7 @@ private fun cueName(cue: Cue): Int = when (cue) {
     Cue.SOMEONE_KICKED_SERVER -> R.string.sound_event_someone_kicked_server
     Cue.SOMEONE_BANNED -> R.string.sound_event_someone_banned
     Cue.MESSAGE_IN -> R.string.sound_event_message_in
+    Cue.MESSAGE_PRIVATE -> R.string.sound_event_message_private
     Cue.MESSAGE_OUT -> R.string.sound_event_message_out
     Cue.POKE -> R.string.sound_event_poke
     Cue.WHISPER_RECEIVED -> R.string.sound_event_whisper_received
@@ -1503,6 +1505,8 @@ private fun cueName(cue: Cue): Int = when (cue) {
     Cue.MIC_ON -> R.string.sound_event_mic_on
     Cue.SOUND_OFF -> R.string.sound_event_sound_off
     Cue.SOUND_ON -> R.string.sound_event_sound_on
+    Cue.WHISPER_ON -> R.string.sound_event_whisper_on
+    Cue.WHISPER_OFF -> R.string.sound_event_whisper_off
     Cue.AWAY_ON -> R.string.sound_event_away_on
     Cue.AWAY_OFF -> R.string.sound_event_away_off
     Cue.STREAM_STARTED -> R.string.sound_event_stream_started

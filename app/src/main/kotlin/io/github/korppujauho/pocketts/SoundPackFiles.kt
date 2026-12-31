@@ -106,6 +106,11 @@ object SoundPackFiles {
         Cue.SOMEONE_KICKED_SERVER to Cue.SOMEONE_DISCONNECTED,
         Cue.SOMEONE_BANNED to Cue.SOMEONE_KICKED_SERVER,
         Cue.YOUR_CHANNEL_EDITED to Cue.CHANNEL_EDITED,
+        // Teamsheep's own events, which packs don't know
+        Cue.RECONNECTED to Cue.CONNECTED,
+        Cue.MESSAGE_PRIVATE to Cue.MESSAGE_IN,
+        Cue.WHISPER_ON to Cue.MIC_ON,
+        Cue.WHISPER_OFF to Cue.MIC_OFF,
     )
 
     /** A pack's name and settings from its settings.ini (TeamSpeak 3): the [info] name, and each key's file. */

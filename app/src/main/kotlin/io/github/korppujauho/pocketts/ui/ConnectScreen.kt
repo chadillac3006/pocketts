@@ -1,5 +1,6 @@
 package io.github.korppujauho.pocketts.ui
 
+import androidx.compose.material.icons.rounded.NewReleases
 import androidx.compose.runtime.collectAsState
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.foundation.background
@@ -768,7 +769,29 @@ private fun FolderChoice(folders: List<String>, folder: String, newFolder: Strin
     if (newFolder != null) TsField(newFolder, { onNew(it.take(40)) }, stringResource(R.string.folder_name))
 }
 
-/** A newer PocketTS on GitHub: Download opens its release page, Not now hides it until a later one. */
+/**
+ * A newer Teamsheep on GitHub, told once each time the app opens, over whatever screen that is: Download opens its release
+ * page. Closed, it stays as a card on the connect screen.
+ */
+@Composable
+fun UpdateDialog(version: String, url: String, onClose: () -> Unit) {
+    val uri = androidx.compose.ui.platform.LocalUriHandler.current
+    TsDialog(
+        onDismiss = onClose, title = stringResource(R.string.update_title, version), icon = androidx.compose.material.icons.Icons.Rounded.NewReleases,
+        buttons = {
+            PillButton(stringResource(R.string.not_now), onClick = onClose)
+            PillButton(stringResource(R.string.download), PillKind.PRIMARY) {
+                onClose()
+                uri.openUri(url)
+            }
+        },
+    ) {
+        Text(stringResource(R.string.update_text, io.github.korppujauho.pocketts.BuildConfig.VERSION_NAME), color = Ts.text, fontSize = 14.sp)
+        Text(stringResource(R.string.update_keeps), color = Ts.muted, fontSize = 13.sp)
+    }
+}
+
+/** A newer Teamsheep on GitHub: Download opens its release page, Not now hides it until a later one. */
 @Composable
 private fun UpdateCard() {
     val update by io.github.korppujauho.pocketts.UpdateCheck.available.collectAsState()

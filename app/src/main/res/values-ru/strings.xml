@@ -65,6 +65,7 @@
     <string name="channel_not_joined">Не удалось войти в %1$s: такого канала нет или его пароль неверен. Вы в канале сервера по умолчанию.</string>
     <string name="update_title">Вышел Teamsheep %1$s</string>
     <string name="update_text">На GitHub есть версия новее этой (%1$s).</string>
+    <string name="update_keeps">Установите её поверх этой: настройки, серверы и личность сохранятся.</string>
     <string name="not_now">Не сейчас</string>
     <string name="download">Скачать</string>
 
@@ -224,7 +225,7 @@
     <string name="general_call_mute">Отключать звук во время звонков</string>
     <string name="general_call_mute_desc">Микрофон и звук отключаются, пока звонит телефон или идёт звонок, и включаются после него. Ваша трансляция ставится на паузу.</string>
     <string name="general_updates">Проверять обновления</string>
-    <string name="general_updates_desc">Раз в день Teamsheep спрашивает у GitHub, не вышла ли новая версия, и сообщает об этом на экране подключения. О вас ничего не отправляется.</string>
+    <string name="general_updates_desc">При каждом открытии Teamsheep спрашивает у GitHub, не вышла ли новая версия, и сообщает вам. О вас ничего не отправляется.</string>
     <string name="general_screen_on">Не выключать экран</string>
     <string name="general_screen_on_desc">Экран не гаснет, пока вы подключены и приложение открыто. Пока вы ведёте или смотрите трансляцию, он и так остаётся включённым.</string>
     <string name="general_spacers">Разрешить вход в разделители</string>
@@ -288,6 +289,7 @@
     <string name="sound_event_connected">Подключение к серверу</string>
     <string name="sound_event_disconnected">Отключение от сервера</string>
     <string name="sound_event_connection_lost">Соединение потеряно</string>
+    <string name="sound_event_reconnected">Снова подключено</string>
     <string name="sound_event_kicked">Вас выгнали с канала</string>
     <string name="sound_event_kicked_server">Вас выгнали с сервера</string>
     <string name="sound_event_banned">Вас забанили</string>
@@ -302,6 +304,7 @@
     <string name="sound_event_someone_kicked_server">Кого-то с вашего канала выгнали с сервера</string>
     <string name="sound_event_someone_banned">Кого-то с вашего канала забанили</string>
     <string name="sound_event_message_in">Пришло сообщение</string>
+    <string name="sound_event_message_private">Личное сообщение</string>
     <string name="sound_event_message_out">Сообщение отправлено</string>
     <string name="sound_event_poke">Вас ткнули</string>
     <string name="sound_event_whisper_received">Вам шепчут</string>
@@ -309,6 +312,8 @@
     <string name="sound_event_mic_on">Микрофон включён</string>
     <string name="sound_event_sound_off">Звук выключен</string>
     <string name="sound_event_sound_on">Звук включён</string>
+    <string name="sound_event_whisper_on">Шёпот включён</string>
+    <string name="sound_event_whisper_off">Шёпот выключен</string>
     <string name="sound_event_away_on">Статус «Отошёл» включён</string>
     <string name="sound_event_away_off">Статус «Отошёл» снят</string>
     <string name="sound_event_stream_started">Трансляция началась</string>

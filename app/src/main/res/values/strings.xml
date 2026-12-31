@@ -70,6 +70,7 @@
     <string name="channel_not_joined">Couldn\'t join %1$s: there\'s no such channel, or its password is wrong. You\'re in the server\'s default channel.</string>
     <string name="update_title">Teamsheep %1$s is out</string>
     <string name="update_text">A newer version than this one (%1$s) is on GitHub.</string>
+    <string name="update_keeps">Install it over this one: your settings, servers and identity stay.</string>
     <string name="not_now">Not now</string>
     <string name="download">Download</string>
 
@@ -239,7 +240,7 @@
     <string name="general_call_mute">Mute during phone calls</string>
     <string name="general_call_mute_desc">Your microphone and sound go off while a phone call rings or goes on, and come back on after it. A stream you share pauses.</string>
     <string name="general_updates">Check for updates</string>
-    <string name="general_updates_desc">Once a day, Teamsheep asks GitHub whether a newer version is out, and says so on the connect screen. Nothing about you is sent.</string>
+    <string name="general_updates_desc">Each time it opens, Teamsheep asks GitHub whether a newer version is out, and tells you. Nothing about you is sent.</string>
     <string name="general_screen_on">Keep the screen on</string>
     <string name="general_screen_on_desc">The screen doesn\'t go dark while you\'re connected and the app is open. While you share or watch a stream, it stays on anyway.</string>
     <string name="general_spacers">Allow joining spacer channels</string>
@@ -300,6 +301,7 @@
     <string name="sound_event_connected">You connected</string>
     <string name="sound_event_disconnected">You disconnected</string>
     <string name="sound_event_connection_lost">Your connection was lost</string>
+    <string name="sound_event_reconnected">Reconnected</string>
     <string name="sound_event_kicked">You were kicked from the channel</string>
     <string name="sound_event_kicked_server">You were kicked from the server</string>
     <string name="sound_event_banned">You were banned</string>
@@ -314,6 +316,7 @@
     <string name="sound_event_someone_kicked_server">Someone in your channel was kicked from the server</string>
     <string name="sound_event_someone_banned">Someone in your channel was banned</string>
     <string name="sound_event_message_in">A message arrived</string>
+    <string name="sound_event_message_private">Private message</string>
     <string name="sound_event_message_out">You sent a message</string>
     <string name="sound_event_poke">You were poked</string>
     <string name="sound_event_whisper_received">Someone whispers to you</string>
@@ -321,6 +324,8 @@
     <string name="sound_event_mic_on">Microphone on</string>
     <string name="sound_event_sound_off">Sound off</string>
     <string name="sound_event_sound_on">Sound on</string>
+    <string name="sound_event_whisper_on">Whisper on</string>
+    <string name="sound_event_whisper_off">Whisper off</string>
     <string name="sound_event_away_on">You set Away</string>
     <string name="sound_event_away_off">You\'re back from Away</string>
     <string name="sound_event_stream_started">A stream started</string>

@@ -65,6 +65,7 @@
     <string name="channel_not_joined">Do kanálu %1$s se nepodařilo vstoupit: takový kanál neexistuje, nebo je jeho heslo špatné. Jste ve výchozím kanálu serveru.</string>
     <string name="update_title">Vyšla verze Teamsheep %1$s</string>
     <string name="update_text">Na GitHub je dostupná novější verze než tato (%1$s).</string>
+    <string name="update_keeps">Nainstalujte ji přes tuto: nastavení, servery i identita zůstanou.</string>
     <string name="not_now">Teď ne</string>
     <string name="download">Stáhnout</string>
 
@@ -236,7 +237,7 @@
     <string name="general_call_mute">Ztlumit během telefonních hovorů</string>
     <string name="general_call_mute_desc">Během vyzvánění a telefonního hovoru se vypne mikrofon i zvuk, po hovoru se znovu zapnou. Sdílený přenos se pozastaví.</string>
     <string name="general_updates">Kontrolovat aktualizace</string>
-    <string name="general_updates_desc">Teamsheep se jednou denně dotáže na GitHub, zda vyšla nová verze, a upozorní na ni na připojovací obrazovce. Žádné údaje o vás se neodesílají.</string>
+    <string name="general_updates_desc">Při každém otevření se Teamsheep dotáže na GitHub, zda vyšla nová verze, a upozorní vás. Žádné údaje o vás se neodesílají.</string>
     <string name="general_screen_on">Ponechat obrazovku zapnutou</string>
     <string name="general_screen_on_desc">Obrazovka nezhasne, dokud jste připojeni a aplikace je otevřená. Při sdílení nebo sledování přenosu zůstává zapnutá vždy.</string>
     <string name="general_spacers">Povolit vstup do oddělovacích kanálů</string>
@@ -301,6 +302,7 @@
     <string name="sound_event_connected">Připojení k serveru</string>
     <string name="sound_event_disconnected">Odpojení od serveru</string>
     <string name="sound_event_connection_lost">Ztráta připojení</string>
+    <string name="sound_event_reconnected">Znovu připojeno</string>
     <string name="sound_event_kicked">Vyhození z kanálu</string>
     <string name="sound_event_kicked_server">Vyhození ze serveru</string>
     <string name="sound_event_banned">Zákaz přístupu (ban)</string>
@@ -315,6 +317,7 @@
     <string name="sound_event_someone_kicked_server">Někoho z vašeho kanálu vyhodili ze serveru</string>
     <string name="sound_event_someone_banned">Někdo z vašeho kanálu dostal ban</string>
     <string name="sound_event_message_in">Přišla zpráva</string>
+    <string name="sound_event_message_private">Soukromá zpráva</string>
     <string name="sound_event_message_out">Odeslání zprávy</string>
     <string name="sound_event_poke">Šťouchnutí</string>
     <string name="sound_event_whisper_received">Někdo vám šeptá</string>
@@ -322,6 +325,8 @@
     <string name="sound_event_mic_on">Mikrofon zapnut</string>
     <string name="sound_event_sound_off">Zvuk vypnut</string>
     <string name="sound_event_sound_on">Zvuk zapnut</string>
+    <string name="sound_event_whisper_on">Šeptání zapnuto</string>
+    <string name="sound_event_whisper_off">Šeptání vypnuto</string>
     <string name="sound_event_away_on">Nastavení nepřítomnosti</string>
     <string name="sound_event_away_off">Návrat z nepřítomnosti</string>
     <string name="sound_event_stream_started">Přenos začal</string>

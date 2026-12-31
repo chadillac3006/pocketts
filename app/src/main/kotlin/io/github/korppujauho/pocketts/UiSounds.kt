@@ -20,10 +20,10 @@ object UiSounds {
      * Some have a sound only in a sound pack ([PACK_ONLY]), as TeamSpeak's packs have sounds for them.
      */
     enum class Cue {
-        CONNECTED, DISCONNECTED, CONNECTION_LOST, KICKED, KICKED_SERVER, BANNED,
+        CONNECTED, DISCONNECTED, CONNECTION_LOST, RECONNECTED, KICKED, KICKED_SERVER, BANNED,
         CHANNEL_SWITCHED, MOVED, SOMEONE_JOINED, SOMEONE_CONNECTED, SOMEONE_LEFT, SOMEONE_DISCONNECTED, SOMEONE_LOST_CONNECTION,
         SOMEONE_KICKED_CHANNEL, SOMEONE_KICKED_SERVER, SOMEONE_BANNED,
-        MESSAGE_IN, MESSAGE_OUT, POKE, WHISPER_RECEIVED,
+        MESSAGE_IN, MESSAGE_PRIVATE, MESSAGE_OUT, POKE, WHISPER_RECEIVED, WHISPER_ON, WHISPER_OFF,
         MIC_OFF, MIC_ON, SOUND_OFF, SOUND_ON, AWAY_ON, AWAY_OFF,
         STREAM_STARTED, STREAM_STOPPED,
         TALK_POWER_GRANTED, TALK_POWER_REVOKED, SERVER_GROUP_ADDED, SERVER_GROUP_REMOVED, CHANNEL_GROUP_CHANGED,
@@ -152,6 +152,8 @@ object UiSounds {
             Cue.DISCONNECTED -> listOf(Note(0, G4, ms = 380), Note(110, E4, ms = 380), Note(220, C4, ms = 520))
             // Slow and sinking
             Cue.CONNECTION_LOST -> listOf(Note(0, E4, ms = 320), Note(200, C4, ms = 320), Note(400, A3, A3 * 0.97, ms = 560))
+            // ... and back up: the connection is there again
+            Cue.RECONNECTED -> listOf(Note(0, A3, ms = 260), Note(140, C4, ms = 260), Note(280, G4, ms = 480))
             // Two low notes
             Cue.KICKED -> listOf(Note(0, A3, ms = 360, level = 0.6, decay = 3.0), Note(240, F3, ms = 560, level = 0.6, decay = 3.0))
             // Two soft notes up: you're in your new channel
@@ -166,6 +168,11 @@ object UiSounds {
             Cue.SOMEONE_LEFT -> listOf(Note(0, E4, ms = 140, level = 0.38, decay = 7.0), Note(100, A3, ms = 260, level = 0.36, decay = 6.0))
             // A soft two-note pluck for a message in, a quiet low tap for one sent
             Cue.MESSAGE_IN -> listOf(Note(0, E4, ms = 150, level = 0.36, decay = 8.0), Note(80, A4, ms = 240, level = 0.32, decay = 7.0))
+            // The same with a third note when it's to you alone
+            Cue.MESSAGE_PRIVATE -> listOf(
+                Note(0, E4, ms = 150, level = 0.36, decay = 8.0), Note(80, A4, ms = 200, level = 0.34, decay = 7.0),
+                Note(180, C5, ms = 260, level = 0.32, decay = 6.0),
+            )
             Cue.MESSAGE_OUT -> listOf(Note(0, D4, ms = 110, level = 0.24, decay = 10.0))
             // Two quick pairs: someone poked you
             Cue.POKE -> listOf(
@@ -177,6 +184,9 @@ object UiSounds {
             Cue.MIC_ON -> listOf(Note(0, D4, ms = 90, level = 0.45, decay = 9.0), Note(80, G4, ms = 140, level = 0.45, decay = 9.0))
             Cue.SOUND_OFF -> listOf(Note(0, E4, ms = 90, level = 0.45, decay = 9.0), Note(80, B3, ms = 150, level = 0.45, decay = 9.0))
             Cue.SOUND_ON -> listOf(Note(0, B3, ms = 90, level = 0.45, decay = 9.0), Note(80, E4, ms = 150, level = 0.45, decay = 9.0))
+            // The lowest thocks: someone on or off the whisper list
+            Cue.WHISPER_ON -> listOf(Note(0, G3, ms = 110, level = 0.4, decay = 8.0), Note(90, C4, ms = 160, level = 0.4, decay = 8.0))
+            Cue.WHISPER_OFF -> listOf(Note(0, C4, ms = 110, level = 0.4, decay = 8.0), Note(90, G3, ms = 160, level = 0.4, decay = 8.0))
             // Three notes rising when a stream starts, falling when it stops
             Cue.STREAM_STARTED -> listOf(
                 Note(0, G3, ms = 170, level = 0.36, decay = 6.0), Note(120, D4, ms = 170, level = 0.34, decay = 6.0),

@@ -69,7 +69,7 @@ class NoticesSolidTest {
 
     @Test
     fun theChatsPictureMenu() {
-        show { ChatPanel(Example.state(), Chat.Key.Channel(1), {}, {}, { _, _ -> }, { _, _ -> }) }
+        show { ChatPanel(Example.state(), Chat.Key.Channel(1), {}, {}, { _, _ -> true }, { _, _ -> }) }
         rule.onNodeWithContentDescription("Send a picture").performClick()
         rule.waitForIdle()
         assertTrue(rule.onNode(isPopup()).share(TsColors.Dark.card) > 0.3f)

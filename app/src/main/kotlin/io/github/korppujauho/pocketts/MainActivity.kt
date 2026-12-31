@@ -382,6 +382,10 @@ private fun App() {
             if (pip) io.github.korppujauho.pocketts.ui.PipPlayer(state.stream, egl)
         }
     }
+    // A newer version, told once each time the app opens
+    val update by UpdateCheck.available.collectAsState()
+    val told by UpdateCheck.told.collectAsState()
+    update?.takeIf { !told && !pip }?.let { io.github.korppujauho.pocketts.ui.UpdateDialog(it.version, it.url, UpdateCheck::tell) }
     pendingLink.value?.let { link ->
         val nickname = settings.nickname.ifBlank { link.nickname }.ifBlank { "Teamsheep user" }
         io.github.korppujauho.pocketts.ui.LinkDialog(

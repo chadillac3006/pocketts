@@ -147,7 +147,9 @@ jobs:
           # Two at once get smaller screens, or this machine would only be drawing
           size=$([ "$two" ] && echo "720 1600 280 3072" || echo "1344 2992 480 4096")
           found=
-          for try in 37.2:swiftshader_indirect 37.0:swiftshader_indirect 36:swiftshader_indirect; do
+          # Android 17's own drawing crashes on these emulators as soon as the app goes behind another ("hasReadColorBufferDma"),
+          # so 16 comes first
+          for try in 36:swiftshader_indirect 37.2:swiftshader_indirect 37.0:swiftshader_indirect; do
             IMAGE="system-images;android-${try%%:*};google_apis;x86_64"; GPU=${try##*:}
             yes 2>/dev/null | sdkmanager --install "$IMAGE" > /dev/null || continue
             make one $size "$IMAGE"

@@ -95,7 +95,8 @@ def _():
     since = riley.now()
     jamie.sh("settings put system accelerometer_rotation 0; settings put system user_rotation 1")
     line = jamie.logged(r"The screen is \d+x\d+ now", since, 15)
-    riley.logged(r"Video \d+x\d+", since, 20)
+    size = re.search(r"sharing (\d+x\d+)", line)[1]
+    riley.logged(f"(Video|Preview) {size}", since, 20)
     time.sleep(2)
     riley.shot("turned")
     jamie.sh("settings put system user_rotation 0")

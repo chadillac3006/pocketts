@@ -175,6 +175,7 @@ class Phone:
         run("adb", "-s", self.serial, "logcat", "-c")
         # Animations as on a phone; only the screen's sleep would get in the way
         self.sh("settings put system screen_off_timeout 1800000; svc power stayon true")
+        self.sh("settings put secure immersive_mode_confirmations confirmed")  # Android's one-time hint on a full screen
 
     def open(self):
         self.sh(f"am start -W -n {APP}/{CODE}.MainActivity")

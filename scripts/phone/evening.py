@@ -6,7 +6,7 @@ import hprof
 p, robin = Phone("emulator-5554", "phone"), Robin()
 APK = os.environ["APK"]
 ROUNDS = int(os.environ.get("ROUNDS", "12"))
-seen, counts, threads = [], [], []
+seen, counts, threads, files = [], [], [], []
 
 
 def heap(name):
@@ -90,6 +90,8 @@ for n in range(1, ROUNDS + 1):
         m = p.memory()
         seen.append(m)
         threads.append(p.threads())
+        links = p.sh(f"su 0 ls -l /proc/$(pidof {APP})/fd 2>/dev/null").split("\n")
+        files.append(Counter(re.sub(r"[\d\[\]]+", "", l.split(" -> ")[-1])[:60] for l in links if " -> " in l))
         if n in (3, ROUNDS): counts.append(heap(f"round{n}"))
         return json.dumps(m)
 
@@ -100,6 +102,7 @@ def _():
     more = {n: (threads[2][n], c) for n, c in threads[-1].items() if c > threads[2][n]}
     note = f"round 3: {first}; round {len(seen)}: {last}; more threads: {more}"
     open(f"{OUT}/threads.txt", "w").write("\n".join(f"{n}: " + " ".join(str(t[n]) for t in threads) for n in sorted(set().union(*threads))))
+    open(f"{OUT}/files.txt", "w").write("\n".join(f"{n}: " + " ".join(str(f[n]) for f in files) for n in sorted(set().union(*files))))
     assert last["activities"] <= 1, note
     assert last["windows"] <= first["windows"] + 1, note
     assert last["views"] <= first["views"] + 30, note

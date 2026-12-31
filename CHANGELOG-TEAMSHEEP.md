@@ -27,3 +27,5 @@ What Teamsheep changes on top of PocketTS. PocketTS's own changes are in [CHANGE
 - **Your ping in the channel list:** the time to the server in milliseconds and the packet loss, in green, amber or red.
 - **Other people's connection:** a person's window shows their ping, packet loss, time connected and data, as their app
   reports it.
+- **Microphone and sound in Quick Settings:** two buttons to add to the panel you pull down from the top of the screen. They
+  work over any app and on the lock screen.

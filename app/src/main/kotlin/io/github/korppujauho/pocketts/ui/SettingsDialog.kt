@@ -1207,8 +1207,8 @@ data class AboutApp(
 )
 
 // The changelog's page and not the releases: those offer the APK, which Google Play's version shouldn't lead to
-private const val CHANGELOG = "https://github.com/chadillac3006/pocketts/blob/teamsheep/CHANGELOG-TEAMSHEEP.md"
-private const val SOURCE_CODE = "https://github.com/chadillac3006/pocketts/tree/teamsheep"
+private const val CHANGELOG = "https://github.com/chadillac3006/pocketts/blob/main/CHANGELOG-TEAMSHEEP.md"
+private const val SOURCE_CODE = "https://github.com/chadillac3006/pocketts"
 
 /**
  * Which Teamsheep this is, which PocketTS it's built from, and where it's from (for a bug report), its license, what changed in it, and its source code.

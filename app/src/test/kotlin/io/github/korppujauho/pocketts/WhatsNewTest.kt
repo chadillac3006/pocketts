@@ -61,7 +61,7 @@ class WhatsNewTest {
         rule.onNodeWithText(WhatsNew.load(RuntimeEnvironment.getApplication()).first().title).assertExists()
         rule.onNodeWithText("Full changelog").performClick()
         // Not the releases page: Google Play's version doesn't lead to the APK
-        assertEquals(listOf("https://github.com/chadillac3006/pocketts/blob/teamsheep/CHANGELOG-TEAMSHEEP.md"), opened)
+        assertEquals(listOf("https://github.com/chadillac3006/pocketts/blob/main/CHANGELOG-TEAMSHEEP.md"), opened)
     }
 
     @Test

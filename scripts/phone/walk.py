@@ -1,0 +1,246 @@
+"""A walk through the app: connecting, talking, chat, people, settings, losing the network, coming back."""
+import re, time
+from phone import *
+
+p, robin = Phone("emulator-5554", "phone"), Robin()
+APK = os.environ["APK"]
+VERSION = os.environ["VERSION"]
+
+
+@step("opens for the first time", p)
+def _():
+    p.fresh(APK)
+    p.open()
+    p.find("Connect", 25)
+    p.find("Teamsheep")
+
+
+@step("connects and shows the channel and Robin", p)
+def _():
+    robin.mark()
+    p.connect("Jamie")
+    robin.hears("^came Jamie")
+    p.find("Robin", 15)
+
+
+@step("the ping is in the channel list", p)
+def _():
+    n = p.find(" ms", 10, part=True)
+    return n["text"]
+
+
+@step("a channel message arrives and one goes out", p)
+def _():
+    p.tap("Chat")
+    robin.do("text Hello Jamie, can you read this?")
+    p.find("can you read this?", 10, part=True)
+    robin.mark()
+    p.type(0, "Loud and clear")
+    p.tap("Send")
+    robin.hears(r"^text Jamie\|2\|Loud and clear")
+
+
+@step("a private message from Robin opens its own tab", p)
+def _():
+    robin.do("pm Jamie|Only for you")
+    p.tap("Robin", 10)
+    p.find("Only for you", 10, part=True)
+    robin.mark()
+    p.type(0, "Got it")
+    p.tap("Send")
+    robin.hears(r"^text Jamie\|1\|Got it")
+    p.tap("Channels")
+
+
+@step("a poke shows, and goes away", p)
+def _():
+    robin.do("poke Jamie|Look here")
+    p.find("Look here", 10, part=True)
+    p.tap("Close", last=True)
+    p.gone("Look here", 8, part=True)
+
+
+@step("Robin's window: volume, connection, poke", p)
+def _():
+    p.tap("Robin")
+    p.find("Connection", 10)
+    p.scroll_to("Ping")
+    robin.mark()
+    p.shot("person")
+    p.d.swipe_ext("down", 0.3) if not p.sees("Poke") else None
+    p.tap("Poke")
+    p.type(0, "Knock knock")
+    p.tap("Poke", last=True)
+    robin.hears(r"^poke Jamie\|Knock knock")
+
+
+@step("microphone and sound buttons reach the server", p)
+def _():
+    robin.mark()
+    p.tap("Microphone")
+    robin.hears("^updated Jamie .*client_input_muted=1")
+    p.tap("Sound")
+    robin.hears("^updated Jamie .*client_output_muted=1")
+    p.tap("Sound")
+    p.tap("Microphone")
+    robin.hears("^updated Jamie .*client_input_muted=0")
+
+
+@step("the Quick Settings buttons work over another app", p)
+def _():
+    p.sh(f"cmd statusbar add-tile {APP}/{CODE}.MicTile")
+    p.sh(f"cmd statusbar add-tile {APP}/{CODE}.SoundTile")
+    p.d.press("home")
+    p.sh("cmd statusbar expand-settings")
+    time.sleep(2)
+    robin.mark()
+    p.sh(f"cmd statusbar click-tile {APP}/{CODE}.MicTile")
+    robin.hears("^updated Jamie .*client_input_muted=1")
+    p.shot("quick-settings")
+    p.sh(f"cmd statusbar click-tile {APP}/{CODE}.MicTile")
+    robin.hears("^updated Jamie .*client_input_muted=0")
+    p.sh("cmd statusbar collapse")
+    p.open()
+
+
+@step("Robin talks and Jamie's phone shows it", p)
+def _():
+    since = p.now()
+    robin.do("talk 4000")
+    p.logged("Voices play from", since, 15)
+
+
+@step("push-to-talk: Robin hears Jamie", p)
+def _():
+    p.tap("Settings")
+    p.tap("Capture")
+    p.scroll_to("Push-to-talk", part=True)
+    p.tap("Push-to-talk", part=True)
+    p.shot("settings-capture")
+    p.back()
+    robin.mark()
+    n = p.find("Hold to talk", 8, part=True)
+    x, y = p.middle(n)
+    p.d.long_click(x, y, 2.0)
+    line = robin.hears("^voice Jamie", 10)
+    assert int(line.split()[-1]) > 40, line
+    return line
+
+
+@step("every settings tab opens", p)
+def _():
+    p.tap("Settings")
+    for tab in ("General", "Playback", "Capture", "UI", "Advanced"):
+        p.tap(tab)
+        p.shot("settings-" + tab.lower())
+
+
+@step("About shows this version", p)
+def _():
+    p.scroll_to(f"Teamsheep {VERSION}")
+    p.find("based on PocketTS", part=True)
+    p.scroll_to("What's new")
+    p.shot("about")
+    p.tap("What's new")
+    p.shot("whats-new")
+    p.back()
+
+
+@step("the debug log can be turned on", p)
+def _():
+    p.scroll_to("Keep a debug log")
+    p.tap("Keep a debug log")
+    p.back()
+    p.find("Robin", 5)
+
+
+@step("the share window has size, frame rate, bitrate and viewers", p)
+def _():
+    p.tap("Share")
+    p.tap("1080p")
+    p.tap("60 fps")
+    p.find("6750 kbit/s")
+    p.shot("share-camera")
+    p.tap("Screen")
+    p.shot("share-screen")
+    p.tap("Cancel")
+
+
+@step("sharing the camera starts and stops", p)
+def _():
+    robin.mark()
+    p.tap("Share")
+    p.tap("Start")
+    robin.hears("^stream-on Jamie", 25)
+    time.sleep(4)
+    p.shot("camera-live")
+    p.tap("Stop", part=True)
+    robin.hears("^stream-off", 15)
+
+
+@step("the phone sideways and back", p)
+def _():
+    p.sh("settings put system accelerometer_rotation 0; settings put system user_rotation 1")
+    time.sleep(2)
+    p.shot("sideways")
+    p.find("Robin", 5)
+    p.sh("settings put system user_rotation 0")
+    time.sleep(1.5)
+
+
+@step("a short outage: the same connection goes on", p)
+def _():
+    since = p.now()
+    robin.mark()
+    p.sh("cmd connectivity airplane-mode enable")
+    p.find("Connection lost", 12, part=True)
+    p.shot("line-down")
+    p.sh("cmd connectivity airplane-mode disable")
+    p.gone("Connection lost", 20, part=True)
+    p.find("Robin", 10)
+    assert "Reconnecting" not in "".join(l for l in p.log().splitlines() if l > since), "it made a new connection"
+    assert not any(l.startswith("left Jamie") for l in robin.lines()[robin.at:]), "the server saw Jamie leave"
+
+
+@step("a long outage: back in the same channel, with the same name", p)
+def _():
+    robin.do("create Den")
+    p.tap("Den", 10)
+    robin.hears("^moved Jamie Den", 10)
+    robin.mark()
+    p.sh("cmd connectivity airplane-mode enable")
+    time.sleep(32)
+    p.shot("reconnecting")
+    p.sh("cmd connectivity airplane-mode disable")
+    p.find("Disconnect", 60)
+    p.find(" ms", 60, part=True)
+    for _ in range(12):
+        where = robin.where()
+        if re.search(r"Jamie@Den", where) and "Jamie1" not in where:
+            return where
+        time.sleep(3)
+    raise AssertionError(where)
+
+
+@step("leaving tells the server", p)
+def _():
+    robin.mark()
+    p.tap("Disconnect")
+    robin.hears("^left Jamie 8", 10)
+    p.find("Connect", 10)
+
+
+@step("opened again and swiped away: the server is told", p)
+def _():
+    p.tap("Connect", last=True)
+    p.find("Disconnect", 40)
+    robin.mark()
+    p.d.press("recent")
+    time.sleep(2)
+    w, h = p.d.window_size()
+    p.d.swipe(w // 2, int(h * 0.55), w // 2, int(h * 0.05), 0.15)
+    robin.hears("^left Jamie", 12)
+
+
+robin.do("quit")
+finish(p)

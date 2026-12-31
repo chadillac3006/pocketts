@@ -1,0 +1,226 @@
+"""Tries the finished app out on an emulator, as a person would. See .github/workflows/phone.yml."""
+import os, re, subprocess, sys, time, traceback, xml.etree.ElementTree as ET
+import uiautomator2 as u2
+
+APP = "io.github.chadillac3006.teamsheep"
+CODE = "io.github.korppujauho.pocketts"
+SERVER = "10.0.2.2:9987"  # the machine the emulator runs on
+OUT = os.environ.get("OUT", "out")
+ROBIN = os.environ.get("TS_ROBIN_DIR", "robin")
+results = []
+
+
+def run(*cmd, timeout=60):
+    return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, errors="replace").stdout
+
+
+class Robin:
+    """The second person on the server."""
+
+    def __init__(self):
+        self.at = 0
+
+    def do(self, line):
+        with open(f"{ROBIN}/say", "a") as f:
+            f.write(line + "\n")
+
+    def lines(self):
+        try:
+            return open(f"{ROBIN}/heard", errors="replace").read().splitlines()
+        except FileNotFoundError:
+            return []
+
+    def mark(self):
+        self.at = len(self.lines())
+
+    def hears(self, what, seconds=15):
+        """Something matching [what] since the last mark."""
+        end = time.time() + seconds
+        while time.time() < end:
+            for line in self.lines()[self.at:]:
+                if re.search(what, line):
+                    return line
+            time.sleep(0.3)
+        raise AssertionError(f"Robin didn't hear {what!r}; heard: {self.lines()[self.at:][-6:]}")
+
+    def where(self):
+        self.mark()
+        self.do("where")
+        return self.hears("^where ")
+
+
+class Phone:
+    def __init__(self, serial, name):
+        self.serial, self.name = serial, name
+        self.d = u2.connect(serial)
+        self.d.settings["wait_timeout"] = 5
+        self.shots = 0
+
+    def sh(self, cmd, timeout=60):
+        return run("adb", "-s", self.serial, "shell", cmd, timeout=timeout)
+
+    def nodes(self):
+        for _ in range(3):
+            try:
+                root = ET.fromstring(self.d.dump_hierarchy(compressed=False))
+                return [n.attrib for n in root.iter("node")]
+            except Exception as e:  # the screen changed under it
+                last = e
+                time.sleep(0.5)
+        raise last
+
+    @staticmethod
+    def matches(n, label, part=False):
+        texts = (n.get("text", ""), n.get("content-desc", ""))
+        return any(label in t for t in texts) if part else label in texts
+
+    def find(self, label, seconds=10, part=False, last=False, app=None):
+        end = time.time() + seconds
+        while True:
+            found = [n for n in self.nodes() if self.matches(n, label, part) and (app is None or n.get("package") == app)]
+            if found:
+                return found[-1 if last else 0]
+            if time.time() > end:
+                seen = [t for n in self.nodes() for t in (n.get("text"), n.get("content-desc")) if t]
+                raise AssertionError(f"{self.name}: no {label!r} on the screen; there is: {seen[:40]}")
+            time.sleep(0.4)
+
+    def sees(self, label, seconds=0, part=False):
+        try:
+            self.find(label, seconds, part)
+            return True
+        except AssertionError:
+            return False
+
+    def gone(self, label, seconds=10, part=False):
+        end = time.time() + seconds
+        while time.time() < end:
+            if not any(self.matches(n, label, part) for n in self.nodes()):
+                return
+            time.sleep(0.4)
+        raise AssertionError(f"{self.name}: {label!r} is still there")
+
+    @staticmethod
+    def middle(n):
+        x1, y1, x2, y2 = map(int, re.findall(r"-?\d+", n["bounds"]))
+        return (x1 + x2) // 2, (y1 + y2) // 2
+
+    def tap(self, label, seconds=10, part=False, last=False):
+        x, y = self.middle(self.find(label, seconds, part, last))
+        self.d.click(x, y)
+        time.sleep(0.6)
+
+    def scroll_to(self, label, part=False, swipes=8):
+        w, h = self.d.window_size()
+        for _ in range(swipes):
+            if self.sees(label, part=part):
+                return self.find(label, 0, part)
+            self.d.swipe(w // 2, int(h * 0.72), w // 2, int(h * 0.42), 0.25)
+            time.sleep(0.4)
+        return self.find(label, 1, part)
+
+    def type(self, index, text):
+        self.d(className="android.widget.EditText")[index].set_text(text)
+        time.sleep(0.3)
+
+    def back(self):
+        self.d.press("back")
+        time.sleep(0.6)
+
+    def shot(self, name):
+        self.shots += 1
+        path = f"{OUT}/{self.name}-{self.shots:02d}-{name}.png"
+        try:
+            self.d.screenshot(path)
+        except Exception as e:
+            print("no picture:", e)
+
+    def log(self):
+        return run("adb", "-s", self.serial, "logcat", "-d", "-v", "time", "-s", "Teamsheep:I", timeout=60)
+
+    def logged(self, what, since="", seconds=15):
+        end = time.time() + seconds
+        while True:
+            lines = self.log().splitlines()
+            hit = [l for l in lines if re.search(what, l) and l > since]
+            if hit:
+                return hit[-1]
+            if time.time() > end:
+                raise AssertionError(f"{self.name}: the app didn't log {what!r}; last: {lines[-6:]}")
+            time.sleep(1)
+
+    def now(self):
+        return self.sh("date '+%m-%d %H:%M:%S.000'").strip()
+
+    def crashes(self):
+        """Crashes and hangs of the app, as Android recorded them."""
+        out = run("adb", "-s", self.serial, "logcat", "-b", "crash", "-d")
+        bad = [l for l in out.splitlines() if APP in l or "Fatal signal" in l and "teamsheep" in l]
+        events = run("adb", "-s", self.serial, "logcat", "-b", "events", "-d")
+        bad += [l for l in events.splitlines() if ("am_anr" in l or "am_crash" in l) and APP in l]
+        return bad, out
+
+    def fresh(self, apk):
+        run("adb", "-s", self.serial, "uninstall", APP)
+        out = run("adb", "-s", self.serial, "install", "-g", apk, timeout=300)
+        assert "Success" in out, out
+        run("adb", "-s", self.serial, "logcat", "-c")
+        # Animations as on a phone; only the screen's sleep would get in the way
+        self.sh("settings put system screen_off_timeout 1800000; svc power stayon true")
+
+    def open(self):
+        self.sh(f"am start -W -n {APP}/{CODE}.MainActivity")
+        time.sleep(1.5)
+
+    def connect(self, nickname):
+        self.find("Connect", 20)
+        self.type(0, nickname)
+        self.type(1, SERVER)
+        if self.d(className="android.widget.EditText").count > 2 and self.sees("Hide keyboard"):
+            self.back()
+        self.scroll_to("Connect")
+        self.tap("Connect", last=True)
+        self.find("Disconnect", 30)
+
+    def memory(self):
+        """What Android counts for the app, in MB, and its living screens."""
+        self.sh(f"am send-trim-memory {APP} RUNNING_CRITICAL")
+        run("adb", "-s", self.serial, "root")
+        out = self.sh(f"dumpsys meminfo {APP}", timeout=90)
+        num = lambda p: int(re.search(p, out).group(1)) if re.search(p, out) else -1
+        return {
+            "total": num(r"TOTAL PSS:\s+(\d+)") // 1024, "java": num(r"Java Heap:\s+(\d+)") // 1024, "native": num(r"Native Heap:\s+(\d+)") // 1024,
+            "graphics": num(r"Graphics:\s+(\d+)") // 1024, "views": num(r"Views:\s+(\d+)"), "activities": num(r"Activities:\s+(\d+)"), "windows": num(r"ViewRootImpl:\s+(\d+)"),
+            "threads": int(self.sh(f"ls /proc/$(pidof {APP})/task | wc -l").strip() or -1), "files": int(self.sh(f"su 0 ls /proc/$(pidof {APP})/fd 2>/dev/null | wc -l").strip() or -1),
+        }
+
+
+def step(name, phone=None):
+    """One thing tried out: a failure is written down with a picture, and the rest goes on."""
+    def wrap(f):
+        t = time.time()
+        try:
+            note = f()
+            results.append((True, name, note or ""))
+            print(f"ok    {name}  ({time.time() - t:.0f} s) {note or ''}", flush=True)
+            if phone: phone.shot(re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:40])
+        except Exception as e:
+            results.append((False, name, str(e)))
+            print(f"FAIL  {name}  ({time.time() - t:.0f} s): {e}", flush=True)
+            if not isinstance(e, AssertionError): traceback.print_exc()
+            if phone: phone.shot("FAIL-" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:40])
+        return f
+    return wrap
+
+
+def finish(*phones):
+    for p in phones:
+        bad, out = p.crashes()
+        results.append((not bad, f"{p.name}: no crash, no hang", "\n".join(bad[:5])))
+        open(f"{OUT}/{p.name}-log.txt", "w").write(p.log())
+        open(f"{OUT}/{p.name}-crash.txt", "w").write(out)
+    good = sum(r[0] for r in results)
+    lines = [f"{good} of {len(results)} passed"] + [f"{'ok  ' if ok else 'FAIL'} {name}{'  — ' + note if note else ''}" for ok, name, note in results]
+    open(f"{OUT}/report.txt", "w").write("\n".join(lines) + "\n")
+    print("\n" + "\n".join(lines))
+    sys.exit(0 if good == len(results) else 1)

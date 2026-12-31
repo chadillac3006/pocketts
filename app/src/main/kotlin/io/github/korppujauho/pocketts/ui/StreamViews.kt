@@ -54,6 +54,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
+import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
@@ -512,7 +513,7 @@ private fun FullScreenPlayer(
                     )
                 }
                 .pointerInput(Unit) {
-                    androidx.compose.foundation.gestures.detectTransformGestures { at, pan, zoom, _ ->
+                    detectTransformGestures { at, pan, zoom, _ ->
                         zoomed = zoomed.moved(zoom, pan.x, pan.y, at.x, at.y, size.width.toFloat(), size.height.toFloat())
                     }
                 },

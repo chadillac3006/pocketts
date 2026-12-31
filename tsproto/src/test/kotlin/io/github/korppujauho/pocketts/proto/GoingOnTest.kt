@@ -56,6 +56,58 @@ class GoingOnTest {
         }
     }
 
+    /** A TeamSpeak 6 server goes along to a new address only once in ten seconds (four here). */
+    @Test
+    fun theOldNetworkIsUsedUntilTheServerAnswersOverTheNew() {
+        PretendServer(followsAfterMs = 4_000).use { server ->
+            Person(server.port).use { jamie ->
+                assertTrue(wait(10) { jamie.on })
+                jamie.client.networkChanged("changed")
+                repeat(12) { n ->
+                    jamie.client.sendCommand("hello$n")
+                    assertTrue(wait(2) { server.commands.any { it.name == "hello$n" } }, "$n: the server didn't hear us")
+                    server.command("notifyhello$n")
+                    assertTrue(wait(2) { "notifyhello$n" in jamie.heard }, "$n: we didn't hear the server")
+                    Thread.sleep(500)
+                }
+                assertEquals(2, server.heardFrom.size, "the server came along to the new address")
+                assertTrue(jamie.down.isEmpty(), "${jamie.down}")
+                assertTrue(jamie.on)
+            }
+        }
+    }
+
+    @Test
+    fun leavingIsHeardWhileGoingOver() {
+        PretendServer(followsAfterMs = 60_000).use { server ->
+            val jamie = Person(server.port)
+            assertTrue(wait(10) { jamie.on })
+            jamie.client.networkChanged("changed")
+            Thread.sleep(200)
+            jamie.close()
+            assertTrue(wait(2) { server.commands.any { it.name == "clientdisconnect" } })
+        }
+    }
+
+    @Test
+    fun theNewNetworkIsTakenAtOnceWhenTheOldIsGone() {
+        PretendServer().use { server ->
+            Person(server.port).use { jamie ->
+                assertTrue(wait(10) { jamie.on })
+                server.silent = true // no answer yet over the new one
+                jamie.client.networkChanged("changed")
+                Thread.sleep(200)
+                jamie.client.dropNetwork()
+                jamie.client.sendCommand("hello")
+                Thread.sleep(200)
+                server.silent = false
+                assertTrue(wait(3) { server.commands.any { it.name == "hello" } })
+                assertEquals(2, server.heardFrom.size)
+                assertTrue(jamie.on)
+            }
+        }
+    }
+
     @Test
     fun aSilentServerIsWaitedForAndSaid() {
         PretendServer().use { server ->
@@ -97,7 +149,7 @@ class GoingOnTest {
                 Thread.sleep(2_000)
                 jamie.client.tunnel = false
                 jamie.client.networkChanged("changed")
-                assertTrue(wait(5) { jamie.down.lastOrNull() == false })
+                assertTrue(wait(5) { jamie.down.toList() == listOf(true, false) }, "${jamie.down}")
                 assertTrue(jamie.on)
             }
         }

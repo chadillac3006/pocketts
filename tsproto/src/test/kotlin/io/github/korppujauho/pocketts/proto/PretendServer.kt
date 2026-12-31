@@ -17,6 +17,8 @@ class PretendServer(
     private val puzzles: Int = 1,
     /** Answers the connection with this error instead of letting it in. */
     private val refuse: Pair<String, String>? = null,
+    /** Goes along to a client's new address only this long after the last time, and hears nothing from there till then. */
+    private val followsAfterMs: Long = 0,
 ) : AutoCloseable {
     val socket = DatagramSocket(0, InetAddress.getLoopbackAddress())
     val port: Int get() = socket.localPort
@@ -31,6 +33,9 @@ class PretendServer(
 
     /** Says nothing and hears nothing. */
     @Volatile var silent = false
+
+    private var at: InetSocketAddress? = null
+    private var followedAt = 0L
 
     private var iv: ByteArray? = null
     private var outId = 0
@@ -57,6 +62,12 @@ class PretendServer(
     fun sendOldPuzzle() = init(puzzle(), heardFrom.last())
 
     private fun handle(raw: ByteArray, from: InetSocketAddress) {
+        if (from != at) {
+            val now = System.nanoTime() / 1_000_000
+            if (at != null && now - followedAt < followsAfterMs) return
+            at = from
+            followedAt = now
+        }
         if (from !in heardFrom) heardFrom += from
         val id = ((raw[8].toInt() and 0xff) shl 8) or (raw[9].toInt() and 0xff)
         val type = raw[12].toInt() and 0x0f

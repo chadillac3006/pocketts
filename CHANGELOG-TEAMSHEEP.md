@@ -22,6 +22,7 @@ What Teamsheep changes on top of PocketTS. PocketTS's own changes are in [CHANGE
 - **A share goes on when the phone's video encoder gives up:** it continues in a format the app makes itself.
 - **Goes on over another network:** when the phone changes from Wi-Fi to mobile data, or loses the network for a few
   seconds, the same connection goes on. Before, it was lost and made again. "Connection lost" shows while nothing comes.
+  The old network is used until the server answers over the new one, so nothing is cut off in between.
 - **Comes back as you were:** a reconnect takes you to the channel you were in, gives you your name back when the server had
   called you "Jamie1", and keeps your whisper list. It waits as long as a TeamSpeak 6 server wants, which makes it quicker.
 - **Messages aren't lost with the connection:** what you type while the connection is away stays in the box until it can be

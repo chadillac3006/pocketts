@@ -1,5 +1,6 @@
 """Tries the finished app out on an emulator, as a person would. See .github/workflows/phone.yml."""
 import os, re, subprocess, sys, time, traceback, xml.etree.ElementTree as ET
+from collections import Counter
 import uiautomator2 as u2
 
 APP = "io.github.chadillac3006.teamsheep"
@@ -190,6 +191,21 @@ class Phone:
         self.scroll_to("Connect")
         self.tap("Connect", last=True)
         self.find("Disconnect", 30)
+
+    def talks(self, name, seconds):
+        """Waits for the green ring around the picture of someone who talks."""
+        end = time.time() + seconds
+        while time.time() < end:
+            im = self.d.screenshot()
+            x, y = self.middle(self.find(name, 5, last=True))
+            part = im.crop((int(im.width * 0.08), y - 60, int(im.width * 0.2), y + 60)).convert("RGB")
+            if sum(1 for r, g, b in part.getdata() if g - r > 60 and g - b > 40) > 80: return
+        raise AssertionError(f"no green ring at {name}")
+
+    def threads(self):
+        """The app's threads by name, numbers left out."""
+        names = self.sh(f"ps -T -o CMD -p $(pidof {APP})").split("\n")[1:]
+        return Counter(re.sub(r"[\d:_#-]+[A-F\d]*$", "", n.strip()) for n in names if n.strip())
 
     def memory(self):
         """What Android counts for the app, in MB, and its living screens."""

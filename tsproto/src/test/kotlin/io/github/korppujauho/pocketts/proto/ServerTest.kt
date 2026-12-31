@@ -82,6 +82,31 @@ class ServerTest {
         }
     }
 
+    /** The server goes along to a new address only once in ten seconds: meanwhile the old network has to do. */
+    @Test
+    fun anotherNetworkIsntNoticed() {
+        assumeTrue(server.isNotEmpty(), "TS_TEST_SERVER not set")
+        val a = Peer("a")
+        a.client.connect(TsClient.Options(server.substringBeforeLast(':'), server.substringAfterLast(':').toInt(), Identity.generate(8), "PocketTS test net"))
+        a.await("connected") { a.connected }
+        Thread.sleep(1000)
+        val from = System.nanoTime()
+        val slow = mutableListOf<String>()
+        for (n in 1..30) {
+            if (n == 1 || n == 4) a.client.networkChanged("changed") // to mobile data, and back to the Wi-Fi
+            val t = System.nanoTime()
+            a.client.sendCommand("channelsubscribeall return_code=net$n")
+            a.await("answer $n", 15) { a.commands.any { it.name == "error" && it["return_code"] == "net$n" } }
+            val took = (System.nanoTime() - t) / 1_000_000
+            if (took > 700) slow += "command $n, ${(t - from) / 1_000_000} ms after the change: $took ms"
+            Thread.sleep(500)
+        }
+        println("Slow answers: ${slow.ifEmpty { listOf("none") }}")
+        assertTrue(slow.size <= 1, "$slow")
+        a.client.disconnect()
+        a.await("A left") { a.disconnected == null }
+    }
+
     @Test
     fun twoClientsSeeAndHearEachOther() {
         assumeTrue(server.isNotEmpty(), "TS_TEST_SERVER not set")

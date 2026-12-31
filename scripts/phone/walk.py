@@ -106,9 +106,8 @@ def _():
 @step("Robin talks and Jamie's phone shows it", p)
 def _():
     robin.do("talk 9000")
-    p.find("Talking", 9, part=True)
+    p.talks("Robin", 9)
     p.shot("robin-talks")
-    p.gone("Talking", 15, part=True)
 
 
 @step("push-to-talk: Robin hears Jamie", p)

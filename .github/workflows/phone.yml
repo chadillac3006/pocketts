@@ -166,6 +166,10 @@ jobs:
           TS_TEST_SERVER: 127.0.0.1:9987
         run: |
           chmod +x gradlew
+          if [ "${{ matrix.part }}" = walk ]; then
+            ./gradlew --console=plain :tsproto:test --tests '*ServerTest.anotherNetworkIsntNoticed' -i > net.log 2>&1 || true
+            grep -E "Slow answers|On the new network|anotherNetwork|AssertionError|timed out" net.log | tee "$OUT/network.txt"
+          fi
           nohup ./gradlew --console=plain :tsproto:test --tests '*RobinTest*' --rerun -Dorg.gradle.jvmargs=-Xmx1g > robin.log 2>&1 &
           for i in $(seq 1 90); do grep -q "^connected" "$TS_ROBIN_DIR/heard" 2>/dev/null && break; sleep 4; done
           tail -5 robin.log

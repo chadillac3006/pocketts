@@ -5,8 +5,8 @@ import hprof
 
 p, robin = Phone("emulator-5554", "phone"), Robin()
 APK = os.environ["APK"]
-ROUNDS = int(os.environ.get("ROUNDS", "7"))
-seen, counts = [], []
+ROUNDS = int(os.environ.get("ROUNDS", "12"))
+seen, counts, threads = [], [], []
 
 
 def heap(name):
@@ -83,6 +83,7 @@ for n in range(1, ROUNDS + 1):
         time.sleep(3)
         m = p.memory()
         seen.append(m)
+        threads.append(p.threads())
         if n in (3, ROUNDS): counts.append(heap(f"round{n}"))
         return json.dumps(m)
 
@@ -90,7 +91,9 @@ for n in range(1, ROUNDS + 1):
 @step("nothing piles up: screens, windows, threads, files")
 def _():
     first, last = seen[2], seen[-1]
-    note = f"round 3: {first}; round {len(seen)}: {last}"
+    more = {n: (threads[2][n], c) for n, c in threads[-1].items() if c > threads[2][n]}
+    note = f"round 3: {first}; round {len(seen)}: {last}; more threads: {more}"
+    open(f"{OUT}/threads.txt", "w").write("\n".join(f"{n}: " + " ".join(str(t[n]) for t in threads) for n in sorted(set().union(*threads))))
     assert last["activities"] <= 1, note
     assert last["windows"] <= first["windows"] + 1, note
     assert last["views"] <= first["views"] + 30, note
@@ -113,13 +116,8 @@ def _():
     ours = lambda c: c.startswith(("io.github.korppujauho.pocketts", "org.webrtc")) and "$$" not in c
     # One more for each round is a leak; the chat's lines and the like may grow
     grew = {c: (a[c], b[c]) for c in b if ours(c) and b[c] - a[c] >= ROUNDS - 3 and "Chat$Entry" not in c}
-    rest = Counter_top(a, b)
     open(f"{OUT}/objects.txt", "w").write("\n".join(f"{a[c]} -> {b[c]} {c}" for c in sorted(b, key=lambda c: a[c] - b[c])[:80]))
     assert not grew, f"{grew}"
-    return rest
-
-
-def Counter_top(a, b):
     big = sorted(((b[c] - a[c], c) for c in b), reverse=True)[:4]
     return "most grown of all: " + ", ".join(f"{c.split('.')[-1]} +{n}" for n, c in big)
 

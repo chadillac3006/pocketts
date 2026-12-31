@@ -157,7 +157,7 @@ def _():
     time.sleep(6)
     riley.sh("cmd connectivity airplane-mode disable")
     time.sleep(20)
-    riley.find("Jamie", 10)
+    riley.find("Jamie's stream", 10)
     return picture(riley, "after-outage")
 
 

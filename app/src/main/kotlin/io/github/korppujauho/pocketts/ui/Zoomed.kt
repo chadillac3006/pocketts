@@ -15,7 +15,7 @@ internal data class Zoomed(val scale: Float = 1f, val x: Float = 0f, val y: Floa
         // The spot under the fingers stays under them
         fun shift(old: Float, at: Float, size: Float, drag: Float): Float {
             val most = (next - 1) * size / 2
-            return ((at - size / 2) * (1 - by) + old * by + drag).coerceIn(-most, most)
+            return ((at - size / 2) * (1 - by) + old * by + drag).coerceIn(-most, most) + 0f // no minus zero
         }
         return Zoomed(next, shift(x, atX, width, dx), shift(y, atY, height, dy))
     }

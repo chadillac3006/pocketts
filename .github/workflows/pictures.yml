@@ -1,0 +1,40 @@
+# The README's pictures of Teamsheep, drawn anew from example data: push the branch "pictures". They come back in the branch
+# pictures-results; the good ones are committed by hand to docs/screenshots/teamsheep/.
+name: Pictures
+
+on:
+  push:
+    branches: [pictures]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pictures
+  cancel-in-progress: true
+
+jobs:
+  pictures:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/pocketts-cache/gradle/caches/modules-2
+            ~/pocketts-cache/gradle/wrapper
+            ~/pocketts-cache/m2
+          key: build-${{ hashFiles('gradle/libs.versions.toml', 'gradle/wrapper/gradle-wrapper.properties', '**/*.gradle.kts') }}
+          restore-keys: build-
+      # (the owner of this repository agreed to the Android SDK license)
+      - run: docker build -f docker/build.Dockerfile -t pocketts-build --build-arg ACCEPT_ANDROID_SDK_LICENSE=yes docker
+      - run: |
+          mkdir -p ~/pocketts-cache/gradle ~/pocketts-cache/m2 out
+          docker run --rm -v "$PWD":/work -v "$PWD/out":/out -v ~/pocketts-cache/gradle:/gradle -v ~/pocketts-cache/m2:/root/.m2 -e POCKETTS_BUILD_ROOT=/out \
+            pocketts-build ./gradlew --no-daemon --console=plain -Proborazzi.test.record=true :app:testDebugUnitTest --tests '*TeamsheepPicturesTest*'
+      - run: |
+          sudo chown -R "$USER" docs && cd docs/screenshots/teamsheep && ls -la
+          git init -q -b results . && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Pictures of ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" HEAD:refs/heads/pictures-results

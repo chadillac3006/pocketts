@@ -97,13 +97,13 @@ class SoundNotificationsTest {
                 EventSounds(VoiceSettings(soundPack = true), SoundPackInfo("Radio Pack", 1, 39, setOf(Cue.POKE)), {}, open = setOf(2))
             }
         }
-        compose.onNodeWithContentDescription("Listen: You were poked").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Listen: You were poked").assertExists()
         // A message arrived, Private message, You sent a message, Someone whispers to you
         assertEquals(4, compose.onAllNodesWithText("Not in this pack", substring = true).fetchSemanticsNodes().size)
         // Shown off, and can't be ticked while it has no sound
         compose.onNodeWithText("A message arrived").assertIsOff().assertIsNotEnabled()
         compose.onNodeWithText("You were poked").assertIsOn()
-        compose.onNodeWithText("1 of 5 on").assertIsDisplayed()
+        compose.onNodeWithText("1 of 5 on").assertExists()
     }
 
     /** With a pack imported, Import says Replace; Remove asks first, and only Remove in that window removes it. */

@@ -39,7 +39,7 @@ class ShareDialogTest {
         tap("60 fps")
         compose.onNodeWithText("6750 kbit/s").assertExists()
         repeat(2) { compose.onNodeWithContentDescription("More viewers").performScrollTo().performClick() }
-        tap("Start")
+        compose.onNodeWithText("Start").performClick() // under the scrolling part
         assertEquals(ShareOptions(1080, 60, 6750, 2), camera)
     }
 
@@ -51,7 +51,7 @@ class ShareDialogTest {
         compose.onNodeWithText("4500 kbit/s").assertExists()
         tap("Source")
         tap("15 fps")
-        tap("Start")
+        compose.onNodeWithText("Start").performClick() // under the scrolling part
         assertEquals(ShareOptions(ShareOptions.SOURCE, 15, 3250, 0), screen)
         assertEquals(null, camera)
     }

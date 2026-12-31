@@ -48,19 +48,20 @@ class WhatsNewTest {
     @Test
     fun thisVersionIsInTheChangelog() {
         val changes = WhatsNew.load(RuntimeEnvironment.getApplication())
-        assertTrue("CHANGELOG.md has nothing for ${BuildConfig.VERSION_NAME}", changes.isNotEmpty())
+        assertTrue("CHANGELOG-TEAMSHEEP.md has nothing for ${BuildConfig.VERSION_NAME}", changes.isNotEmpty())
         assertTrue("every change has a title: $changes", changes.all { it.title.isNotEmpty() && it.text.isNotEmpty() })
     }
 
     @Test
     fun aboutShowsTheVersionAndItsChanges() {
         show()
-        rule.onNodeWithText("PocketTS ${BuildConfig.VERSION_NAME}").assertExists()
+        rule.onNodeWithText("Teamsheep ${BuildConfig.VERSION_NAME}").assertExists()
+        rule.onNodeWithText("Build ${BuildConfig.VERSION_CODE}, based on PocketTS ${BuildConfig.BASED_ON}").assertExists()
         rule.onNodeWithText("What's new").performScrollTo().performClick()
         rule.onNodeWithText(WhatsNew.load(RuntimeEnvironment.getApplication()).first().title).assertExists()
         rule.onNodeWithText("Full changelog").performClick()
         // Not the releases page: Google Play's version doesn't lead to the APK
-        assertEquals(listOf("https://github.com/KorppuJauho/pocketts/blob/main/CHANGELOG.md"), opened)
+        assertEquals(listOf("https://github.com/chadillac3006/pocketts/blob/teamsheep/CHANGELOG-TEAMSHEEP.md"), opened)
     }
 
     @Test

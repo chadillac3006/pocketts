@@ -93,13 +93,13 @@ class DebugLog(context: Context) {
             val dir = folder(context)
             val text = listOf(File(dir, BEFORE), File(dir, NOW)).filter { it.exists() }.joinToString("") { it.readText() }
             if (text.isBlank()) return null
-            val out = File(context.cacheDir, "shared").apply { mkdirs() }.let { File(it, "PocketTS-debug-log.txt") }
+            val out = File(context.cacheDir, "shared").apply { mkdirs() }.let { File(it, "Teamsheep-debug-log.txt") }
             out.writeText(header(context) + text)
             return FileProvider.getUriForFile(context, "${context.packageName}.files", out)
         }
 
         private fun header(context: Context) = """
-            |${context.getString(R.string.app_name)} ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}), ${AppVersion.from}
+            |${context.getString(R.string.app_name)} ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}), ${AppVersion.from}, based on PocketTS ${BuildConfig.BASED_ON}
             |${context.packageName}
             |${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}
             |

@@ -63,7 +63,7 @@
     <string name="favourite_channel_hint">Výchozí kanál serveru</string>
     <string name="favourite_channel_desc">Název kanálu tak, jak ho zobrazuje server. U kanálu uvnitř jiného zadejte cestu: Hry/Lobby.</string>
     <string name="channel_not_joined">Do kanálu %1$s se nepodařilo vstoupit: takový kanál neexistuje, nebo je jeho heslo špatné. Jste ve výchozím kanálu serveru.</string>
-    <string name="update_title">Vyšla verze PocketTS %1$s</string>
+    <string name="update_title">Vyšla verze Teamsheep %1$s</string>
     <string name="update_text">Na GitHub je dostupná novější verze než tato (%1$s).</string>
     <string name="not_now">Teď ne</string>
     <string name="download">Stáhnout</string>
@@ -135,7 +135,7 @@
 
     <!-- A picture on the whole screen -->
     <string name="picture_save">Uložit do galerie</string>
-    <!-- %1$s is the folder, Pictures/PocketTS -->
+    <!-- %1$s is the folder, Pictures/Teamsheep -->
     <string name="picture_saved">Uloženo do %1$s</string>
     <!-- %1$s is the reason, as the phone gives it -->
     <string name="picture_failed">Nepodařilo se to: %1$s</string>
@@ -219,15 +219,15 @@
     <string name="avatar_change">Změnit</string>
     <string name="avatar_desc">Ostatní ho uvidí na tomto serveru. Velikost se přizpůsobí na 320 × 320.</string>
     <string name="general_floating_ptt">Plovoucí tlačítko pro mluvení</string>
-    <string name="general_floating_ptt_desc">V režimu mluvení po stisku kulaté tlačítko dole na obrazovce PocketTS. Tlačítko nad ostatními aplikacemi je další nastavení.</string>
+    <string name="general_floating_ptt_desc">V režimu mluvení po stisku kulaté tlačítko dole na obrazovce Teamsheep. Tlačítko nad ostatními aplikacemi je další nastavení.</string>
     <string name="general_overlay_ptt">Mluvení po stisku nad ostatními aplikacemi</string>
-    <string name="general_overlay_ptt_desc">V režimu mluvení po stisku se po přepnutí do jiné aplikace zobrazí kulaté tlačítko (v samotném PocketTS se nezobrazuje). Podržením mluvíte, přetažením ho přesunete. Android si jednou vyžádá povolení zobrazovat PocketTS nad ostatními aplikacemi.</string>
+    <string name="general_overlay_ptt_desc">V režimu mluvení po stisku se po přepnutí do jiné aplikace zobrazí kulaté tlačítko (v samotném Teamsheep se nezobrazuje). Podržením mluvíte, přetažením ho přesunete. Android si jednou vyžádá povolení zobrazovat Teamsheep nad ostatními aplikacemi.</string>
     <string name="general_headset_ptt">Mluvení tlačítkem na sluchátkách</string>
     <string name="general_headset_ptt_desc">V režimu mluvení po stisku zahájíte mluvení stisknutím tlačítka na sluchátkách a dalším stisknutím ho ukončíte. Funguje i s vypnutou obrazovkou. Při zapnutí této volby tlačítko neovládá přehrávání hudby.</string>
     <string name="general_call_mute">Ztlumit během telefonních hovorů</string>
     <string name="general_call_mute_desc">Během vyzvánění a telefonního hovoru se vypne mikrofon i zvuk, po hovoru se znovu zapnou. Sdílený přenos se pozastaví.</string>
     <string name="general_updates">Kontrolovat aktualizace</string>
-    <string name="general_updates_desc">PocketTS se jednou denně dotáže na GitHub, zda vyšla nová verze, a upozorní na ni na připojovací obrazovce. Žádné údaje o vás se neodesílají.</string>
+    <string name="general_updates_desc">Teamsheep se jednou denně dotáže na GitHub, zda vyšla nová verze, a upozorní na ni na připojovací obrazovce. Žádné údaje o vás se neodesílají.</string>
     <string name="general_screen_on">Ponechat obrazovku zapnutou</string>
     <string name="general_screen_on_desc">Obrazovka nezhasne, dokud jste připojeni a aplikace je otevřená. Při sdílení nebo sledování přenosu zůstává zapnutá vždy.</string>
     <string name="general_spacers">Povolit vstup do oddělovacích kanálů</string>
@@ -427,6 +427,7 @@
 
     <!-- Settings › Advanced -->
     <string name="about_title">O aplikaci</string>
+    <string name="about_build">Sestavení %1$d, založeno na PocketTS %2$s</string>
     <string name="about_text">Neoficiální klient TeamSpeak. Svobodný software pod licencí GPL-3.0, bez záruky.</string>
     <string name="about_copyright">© KorppuJauho a přispěvatelé</string>
     <string name="about_license">Licence</string>
@@ -452,7 +453,7 @@
     <string name="identity_export_subtitle">Uchovejte ji v soukromí</string>
     <string name="identity_save_file">Uložit do souboru</string>
     <string name="identity_export_what">Soubor obsahuje vaši identitu: kdokoli ho má, může na všech serverech vystupovat jako vy, se všemi vašimi skupinami a oprávněními, například právy správce serveru. Nikdo vás od sebe nerozezná.</string>
-    <string name="identity_export_where">Uložte ho na místo, kam máte přístup jen vy, například do tohoto telefonu nebo na soukromý disk. Neposílejte ho v chatu ani e-mailem a nezveřejňujte ho. Otevře ho aplikace TeamSpeak i PocketTS na jiném telefonu.</string>
+    <string name="identity_export_where">Uložte ho na místo, kam máte přístup jen vy, například do tohoto telefonu nebo na soukromý disk. Neposílejte ho v chatu ani e-mailem a nezveřejňujte ho. Otevře ho aplikace TeamSpeak i Teamsheep na jiném telefonu.</string>
     <string name="identity_wipe_title">Smazat vaši identitu?</string>
     <string name="identity_wipe_what">Identita tohoto telefonu se smaže a při příštím připojení se vytvoří nová. Pro každý server pak budete někdo nový: vaše skupiny, oprávnění ani další práva přiřazená původní identitě (například práva správce) se nepřenesou.</string>
     <string name="identity_wipe_back">Obnovit ji lze pouze z exportované kopie. Pokud ji budete chtít znovu použít, zvolte Zrušit a nejprve ji exportujte.</string>

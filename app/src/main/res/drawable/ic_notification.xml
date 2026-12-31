@@ -1,17 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The notification icon: the app icon's headset and pocket in one colour (Android colours it), filling the canvas -->
+<!-- The notification icon: the app icon's bubble in one colour (Android colours it), filling the canvas -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp" android:viewportWidth="108" android:viewportHeight="108">
     <group android:translateX="54" android:translateY="54">
-        <group android:scaleX="1.45" android:scaleY="1.45">
-            <group android:translateX="-54" android:translateY="-62">
-                <path android:strokeColor="#FFFFFFFF" android:strokeWidth="6" android:strokeLineCap="round"
-                    android:pathData="M36,56v-8a18,18 0,0 1,36 0v8" />
-                <path android:fillColor="#FFFFFFFF"
-                    android:pathData="M34.5,45h2a4.5,4.5 0,0 1,4.5 4.5v7h-11v-7a4.5,4.5 0,0 1,4.5 -4.5zM71.5,45h2a4.5,4.5 0,0 1,4.5 4.5v7h-11v-7a4.5,4.5 0,0 1,4.5 -4.5z" />
-                <!-- The pocket as an outline (filled, it read as a padlock) -->
-                <path android:strokeColor="#FFFFFFFF" android:strokeWidth="6" android:strokeLineJoin="round"
-                    android:pathData="M29,63h50v10q0,11.5 -25,19q-25,-7.5 -25,-19z" />
+        <group android:scaleX="0.148" android:scaleY="0.148">
+            <group android:translateX="-512" android:translateY="-526">
+                <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+                    android:pathData="M340,230h345a140,140 0,0 1,140 140v181a140,140 0,0 1,-140 140h-197l-158,130v-130.4a140,140 0,0 1,-130 -139.6v-181a140,140 0,0 1,140 -140zM282,445.5a30.5,30.5 0,0 1,61 0v30a30.5,30.5 0,0 1,-61 0zM382,395.5a30.5,30.5 0,0 1,61 0v130a30.5,30.5 0,0 1,-61 0zM482,355.5a30.5,30.5 0,0 1,61 0v210a30.5,30.5 0,0 1,-61 0zM582,395.5a30.5,30.5 0,0 1,61 0v130a30.5,30.5 0,0 1,-61 0zM682,445.5a30.5,30.5 0,0 1,61 0v30a30.5,30.5 0,0 1,-61 0z" />
             </group>
         </group>
     </group>

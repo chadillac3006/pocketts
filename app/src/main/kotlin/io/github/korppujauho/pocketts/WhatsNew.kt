@@ -2,7 +2,7 @@ package io.github.korppujauho.pocketts
 
 import android.content.Context
 
-/** What changed in this version: its part of CHANGELOG.md, which the build puts in the app (app/build.gradle.kts). */
+/** What changed in this version: its part of CHANGELOG-TEAMSHEEP.md, which the build puts in the app (app/build.gradle.kts). */
 object WhatsNew {
     /** A change: what it's called, and what it does. */
     data class Change(val title: String, val text: String)

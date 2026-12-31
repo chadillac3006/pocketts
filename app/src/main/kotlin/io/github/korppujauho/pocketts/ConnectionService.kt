@@ -197,10 +197,10 @@ class ConnectionService : Service() {
         }
         if (wakeLock == null) {
             wakeLock = (getSystemService(POWER_SERVICE) as PowerManager)
-                .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "PocketTS:connection").apply { acquire() }
+                .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Teamsheep:connection").apply { acquire() }
             @Suppress("DEPRECATION")
             wifiLock = (applicationContext.getSystemService(WIFI_SERVICE) as WifiManager)
-                .createWifiLock(WifiManager.WIFI_MODE_FULL_LOW_LATENCY, "PocketTS:connection").apply { acquire() }
+                .createWifiLock(WifiManager.WIFI_MODE_FULL_LOW_LATENCY, "Teamsheep:connection").apply { acquire() }
         }
         return START_NOT_STICKY
     }

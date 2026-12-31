@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The app icon's background: the app's dark grey -->
+<!-- The app icon's background: Teamsheep's blue, as on the iPhone -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="#FF1B1D22" />
+    <gradient android:angle="315" android:startColor="#FF286EE5" android:endColor="#FF45A9C8" />
 </shape>

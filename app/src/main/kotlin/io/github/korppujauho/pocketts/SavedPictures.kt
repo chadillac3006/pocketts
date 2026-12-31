@@ -15,9 +15,9 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 
-/** A chat picture out of the app: into the phone's gallery (Pictures/PocketTS), or to another app. */
+/** A chat picture out of the app: into the phone's gallery (Pictures/Teamsheep), or to another app. */
 object SavedPictures {
-    const val FOLDER = "PocketTS"
+    const val FOLDER = "Teamsheep"
 
     class Picture(val bytes: ByteArray, val type: Pictures.Type, val name: String)
 
@@ -59,7 +59,7 @@ object SavedPictures {
         }
     }
 
-    /** Into the gallery, under Pictures/PocketTS (no permission needed for the app's own pictures there). */
+    /** Into the gallery, under Pictures/Teamsheep (no permission needed for the app's own pictures there). */
     fun saveToGallery(context: Context, p: Picture) {
         val resolver = context.contentResolver
         val values = ContentValues().apply {

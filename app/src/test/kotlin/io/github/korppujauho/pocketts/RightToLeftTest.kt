@@ -25,7 +25,7 @@ class RightToLeftTest {
         assertEquals(name, AppLanguage.choices.single { it.first == tag }.second)
         assertEquals(View.LAYOUT_DIRECTION_RTL, context.resources.configuration.layoutDirection)
         assertNotEquals("Settings", context.getString(R.string.settings))
-        assertEquals("PocketTS", context.getString(R.string.app_name))
+        assertEquals("Teamsheep", context.getString(R.string.app_name))
         assertEquals("Opus Voice", context.getString(R.string.channel_codec_voice))
         val locale = context.resources.configuration.locales[0]
         for (count in listOf(0, 1, 2, 5, 22, 100)) {

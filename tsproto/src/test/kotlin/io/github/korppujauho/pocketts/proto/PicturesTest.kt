@@ -10,7 +10,7 @@ class PicturesTest {
     fun teamSpeakFileNotes() {
         val image = Pictures.teamSpeakFile("""{"msg_type":"ts.file.myts","file_name":"Screenshot 2026.png","size":12345}""")
         assertEquals(Pictures.TeamSpeakFile("Screenshot 2026.png", true), image)
-        assertEquals("TeamSpeak images aren't supported in PocketTS", image?.text)
+        assertEquals("TeamSpeak images aren't supported in Teamsheep", image?.text)
         assertEquals(false, Pictures.teamSpeakFile("""{"msg_type":"ts.file.myts","file_name":"notes.zip"}""")?.isImage)
         assertEquals(true, Pictures.teamSpeakFile("""{"msg_type":"ts.file.myts","body":"cat.JPG"}""")?.isImage)
         // Ordinary messages, even ones that look a little like it

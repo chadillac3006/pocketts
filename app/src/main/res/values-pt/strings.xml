@@ -63,7 +63,7 @@
     <string name="favourite_channel_hint">O canal padrão do servidor</string>
     <string name="favourite_channel_desc">O nome do canal, escrito como o servidor mostra. Para um canal dentro de outro, informe o caminho: Jogos/Lobby.</string>
     <string name="channel_not_joined">Não foi possível entrar em %1$s: esse canal não existe ou a senha está errada. Você está no canal padrão do servidor.</string>
-    <string name="update_title">Saiu o PocketTS %1$s</string>
+    <string name="update_title">Saiu o Teamsheep %1$s</string>
     <string name="update_text">Uma versão mais nova que esta (%1$s) está no GitHub.</string>
     <string name="not_now">Agora não</string>
     <string name="download">Baixar</string>
@@ -206,15 +206,15 @@
     <string name="avatar_change">Alterar</string>
     <string name="avatar_desc">Os outros a veem neste servidor. Ela é ajustada para 320 × 320.</string>
     <string name="general_floating_ptt">Botão flutuante para falar</string>
-    <string name="general_floating_ptt_desc">No modo pressionar para falar, um botão redondo na parte de baixo da tela do PocketTS. O botão sobre outros apps é a próxima configuração.</string>
+    <string name="general_floating_ptt_desc">No modo pressionar para falar, um botão redondo na parte de baixo da tela do Teamsheep. O botão sobre outros apps é a próxima configuração.</string>
     <string name="general_overlay_ptt">Pressionar para falar sobre outros apps</string>
-    <string name="general_overlay_ptt_desc">No modo pressionar para falar, um botão redondo aparece quando você vai para outros apps (não no próprio PocketTS). Segure para falar, arraste para mover. O Android pede uma vez para deixar o PocketTS aparecer sobre outros apps.</string>
+    <string name="general_overlay_ptt_desc">No modo pressionar para falar, um botão redondo aparece quando você vai para outros apps (não no próprio Teamsheep). Segure para falar, arraste para mover. O Android pede uma vez para deixar o Teamsheep aparecer sobre outros apps.</string>
     <string name="general_headset_ptt">Botão do fone para falar</string>
     <string name="general_headset_ptt_desc">No modo pressionar para falar, aperte o botão do seu fone de ouvido para começar a falar e aperte de novo para parar. Funciona também com a tela desligada. Enquanto isso estiver ligado, o botão não toca nem pausa música.</string>
     <string name="general_call_mute">Silenciar durante chamadas</string>
     <string name="general_call_mute_desc">Seu microfone e o som desligam enquanto uma chamada toca ou acontece, e voltam depois. Uma transmissão que você compartilha é pausada.</string>
     <string name="general_updates">Procurar atualizações</string>
-    <string name="general_updates_desc">Uma vez por dia, o PocketTS pergunta ao GitHub se saiu uma versão mais nova e avisa na tela de conexão. Nada sobre você é enviado.</string>
+    <string name="general_updates_desc">Uma vez por dia, o Teamsheep pergunta ao GitHub se saiu uma versão mais nova e avisa na tela de conexão. Nada sobre você é enviado.</string>
     <string name="general_screen_on">Manter a tela ligada</string>
     <string name="general_screen_on_desc">A tela não apaga enquanto você está conectado e o app está aberto. Enquanto você compartilha ou assiste a uma transmissão, ela fica ligada de qualquer forma.</string>
     <string name="general_spacers">Permitir entrar em espaçadores</string>
@@ -411,6 +411,7 @@
 
     <!-- Settings › Advanced -->
     <string name="about_title">Sobre</string>
+    <string name="about_build">Compilação %1$d, baseado no PocketTS %2$s</string>
     <string name="about_text">Cliente não oficial do TeamSpeak. Software livre sob a licença GPL-3.0, sem garantia.</string>
     <string name="about_copyright">© KorppuJauho e colaboradores</string>
     <string name="about_license">Licença</string>
@@ -436,7 +437,7 @@
     <string name="identity_export_subtitle">Mantenha em sigilo</string>
     <string name="identity_save_file">Salvar em um arquivo</string>
     <string name="identity_export_what">O arquivo é a sua própria identidade: quem tiver ele é você em todos os servidores, com seus grupos e permissões, como os de um administrador do servidor. Ninguém consegue perceber a diferença.</string>
-    <string name="identity_export_where">Salve em um lugar que só você acessa, como este celular ou um drive privado. Não mande em um chat ou por e-mail, e não publique. Um app do TeamSpeak pode abri-lo, assim como o PocketTS em outro celular.</string>
+    <string name="identity_export_where">Salve em um lugar que só você acessa, como este celular ou um drive privado. Não mande em um chat ou por e-mail, e não publique. Um app do TeamSpeak pode abri-lo, assim como o Teamsheep em outro celular.</string>
     <string name="identity_wipe_title">Apagar sua identidade?</string>
     <string name="identity_wipe_what">A identidade deste celular é excluída, e uma nova é criada na próxima vez que você se conectar. Para todos os servidores, você passa a ser outra pessoa: seus grupos, suas permissões e tudo o que foi dado à identidade antiga (como direitos de administrador) não vêm junto.</string>
     <string name="identity_wipe_back">A única volta é uma cópia exportada. Se talvez você a queira de novo, cancele e use Exportar antes.</string>

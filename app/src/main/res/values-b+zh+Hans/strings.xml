@@ -63,7 +63,7 @@
     <string name="favourite_channel_hint">服务器的默认频道</string>
     <string name="favourite_channel_desc">频道名称，需与服务器显示的完全一致。子频道请填写路径：游戏/大厅。</string>
     <string name="channel_not_joined">无法加入 %1$s：没有这个频道，或其密码错误。你现在在服务器的默认频道。</string>
-    <string name="update_title">PocketTS %1$s 已发布</string>
+    <string name="update_title">Teamsheep %1$s 已发布</string>
     <string name="update_text">GitHub 上有比当前版本（%1$s）更新的版本。</string>
     <string name="not_now">以后再说</string>
     <string name="download">下载</string>
@@ -204,15 +204,15 @@
     <string name="avatar_change">更换</string>
     <string name="avatar_desc">其他人会在此服务器上看到它。它会被裁剪为 320 × 320。</string>
     <string name="general_floating_ptt">悬浮按键说话按钮</string>
-    <string name="general_floating_ptt_desc">在按键说话模式下，PocketTS 屏幕底部的圆形按钮。显示在其他应用上方的按钮是下一项设置。</string>
+    <string name="general_floating_ptt_desc">在按键说话模式下，Teamsheep 屏幕底部的圆形按钮。显示在其他应用上方的按钮是下一项设置。</string>
     <string name="general_overlay_ptt">在其他应用上方按键说话</string>
-    <string name="general_overlay_ptt_desc">在按键说话模式下，当你切换到其他应用时（PocketTS 本身内不显示）会出现一个圆形按钮。按住它说话，拖动它可移动位置。Android 会询问一次是否允许 PocketTS 显示在其他应用上方。</string>
+    <string name="general_overlay_ptt_desc">在按键说话模式下，当你切换到其他应用时（Teamsheep 本身内不显示）会出现一个圆形按钮。按住它说话，拖动它可移动位置。Android 会询问一次是否允许 Teamsheep 显示在其他应用上方。</string>
     <string name="general_headset_ptt">耳机按钮用于按键说话</string>
     <string name="general_headset_ptt_desc">在按键说话模式下，按一下耳机上的按钮开始说话，再按一下停止。屏幕关闭时也有效。开启后，该按钮不会播放或暂停音乐。</string>
     <string name="general_call_mute">通话时静音</string>
     <string name="general_call_mute_desc">来电响铃或通话期间，麦克风和声音会关闭，结束后恢复。你共享的直播会暂停。</string>
     <string name="general_updates">检查更新</string>
-    <string name="general_updates_desc">PocketTS 每天会向 GitHub 询问一次是否有新版本，并在连接界面上提示。不会发送任何关于你的信息。</string>
+    <string name="general_updates_desc">Teamsheep 每天会向 GitHub 询问一次是否有新版本，并在连接界面上提示。不会发送任何关于你的信息。</string>
     <string name="general_screen_on">保持屏幕常亮</string>
     <string name="general_screen_on_desc">在你已连接且应用打开时，屏幕不会变暗。在你分享或观看直播时，屏幕总是保持常亮。</string>
     <string name="general_spacers">允许加入间隔频道</string>
@@ -405,6 +405,7 @@
 
     <!-- Settings › Advanced -->
     <string name="about_title">关于</string>
+    <string name="about_build">构建 %1$d，基于 PocketTS %2$s</string>
     <string name="about_text">非官方 TeamSpeak 客户端。以 GPL-3.0 许可证发布的自由软件，不提供担保。</string>
     <string name="about_copyright">© KorppuJauho 及贡献者</string>
     <string name="about_license">许可证</string>
@@ -430,7 +431,7 @@
     <string name="identity_export_subtitle">请妥善保密</string>
     <string name="identity_save_file">保存到文件</string>
     <string name="identity_export_what">该文件就是你的身份本身：任何拥有它的人在每个服务器上都会被当作你，拥有你的组和权限，例如服务器管理员的权限。没有人能分辨出区别。</string>
-    <string name="identity_export_where">请将它保存在只有你能访问的地方，例如这部手机或私人存储。不要通过聊天或电子邮件发送，也不要公开发布。TeamSpeak 应用可以打开它，另一部手机上的 PocketTS 也可以。</string>
+    <string name="identity_export_where">请将它保存在只有你能访问的地方，例如这部手机或私人存储。不要通过聊天或电子邮件发送，也不要公开发布。TeamSpeak 应用可以打开它，另一部手机上的 Teamsheep 也可以。</string>
     <string name="identity_wipe_title">清除你的身份？</string>
     <string name="identity_wipe_what">这部手机的身份将被删除，下次连接时会创建新身份。对于每个服务器来说，你将成为一个新用户：你的组、权限以及授予旧身份的一切（例如管理员权限）都不会保留。</string>
     <string name="identity_wipe_back">唯一的恢复方法是已导出的副本。如果你以后可能还需要它，请取消并先导出。</string>

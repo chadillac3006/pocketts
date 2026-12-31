@@ -66,7 +66,7 @@
     <string name="favourite_channel_hint">القناة الافتراضية للخادم</string>
     <string name="favourite_channel_desc">اسم القناة كما يعرضه الخادم. لقناة داخل قناة أخرى، اكتب مسارها: ألعاب/الردهة.</string>
     <string name="channel_not_joined">تعذّر الانضمام إلى %1$s: لا توجد قناة بهذا الاسم، أو كلمة مرورها خاطئة. أنت في القناة الافتراضية للخادم.</string>
-    <string name="update_title">صدر PocketTS %1$s</string>
+    <string name="update_title">صدر Teamsheep %1$s</string>
     <string name="update_text">يتوفر على GitHub إصدار أحدث من هذا الإصدار (%1$s).</string>
     <string name="not_now">ليس الآن</string>
     <string name="download">تنزيل</string>
@@ -140,7 +140,7 @@
 
     <!-- A picture on the whole screen -->
     <string name="picture_save">حفظ في المعرض</string>
-    <!-- %1$s is the folder, Pictures/PocketTS -->
+    <!-- %1$s is the folder, Pictures/Teamsheep -->
     <string name="picture_saved">حُفظت في %1$s</string>
     <!-- %1$s is the reason, as the phone gives it -->
     <string name="picture_failed">لم ينجح ذلك: %1$s</string>
@@ -224,15 +224,15 @@
     <string name="avatar_change">تغيير</string>
     <string name="avatar_desc">يراها الآخرون على هذا الخادم. مقاسها المناسب 320 × 320.</string>
     <string name="general_floating_ptt">زر «اضغط للتحدث» العائم</string>
-    <string name="general_floating_ptt_desc">في وضع «اضغط للتحدث»، زر دائري أسفل شاشة PocketTS. الزر فوق التطبيقات الأخرى هو الإعداد التالي.</string>
+    <string name="general_floating_ptt_desc">في وضع «اضغط للتحدث»، زر دائري أسفل شاشة Teamsheep. الزر فوق التطبيقات الأخرى هو الإعداد التالي.</string>
     <string name="general_overlay_ptt">«اضغط للتحدث» فوق التطبيقات الأخرى</string>
-    <string name="general_overlay_ptt_desc">في وضع «اضغط للتحدث»، يظهر زر دائري عند انتقالك إلى تطبيقات أخرى (وليس داخل PocketTS نفسه). اضغط عليه باستمرار للتحدث، واسحبه لنقله. يطلب Android مرة واحدة السماح لـ PocketTS بالظهور فوق التطبيقات الأخرى.</string>
+    <string name="general_overlay_ptt_desc">في وضع «اضغط للتحدث»، يظهر زر دائري عند انتقالك إلى تطبيقات أخرى (وليس داخل Teamsheep نفسه). اضغط عليه باستمرار للتحدث، واسحبه لنقله. يطلب Android مرة واحدة السماح لـ Teamsheep بالظهور فوق التطبيقات الأخرى.</string>
     <string name="general_headset_ptt">زر سماعة الرأس للتحدث</string>
     <string name="general_headset_ptt_desc">في وضع «اضغط للتحدث»، اضغط الزر على سماعتك لبدء التحدث واضغطه مرة أخرى للتوقف. يعمل والشاشة مطفأة أيضًا. أثناء تفعيله، لا يشغّل الزر الموسيقى ولا يوقفها مؤقتًا.</string>
     <string name="general_call_mute">الكتم أثناء المكالمات الهاتفية</string>
     <string name="general_call_mute_desc">يُغلق الميكروفون والصوت أثناء رنين المكالمة الهاتفية أو جريانها، ويعودان بعدها. يتوقف البث الذي تشاركه مؤقتًا.</string>
     <string name="general_updates">التحقق من التحديثات</string>
-    <string name="general_updates_desc">مرة يوميًا، يسأل PocketTS موقع GitHub عن صدور إصدار أحدث، ويُظهر ذلك في شاشة الاتصال. لا يُرسل أي شيء عنك.</string>
+    <string name="general_updates_desc">مرة يوميًا، يسأل Teamsheep موقع GitHub عن صدور إصدار أحدث، ويُظهر ذلك في شاشة الاتصال. لا يُرسل أي شيء عنك.</string>
     <string name="general_screen_on">إبقاء الشاشة مضاءة</string>
     <string name="general_screen_on_desc">لا تنطفئ الشاشة ما دمت متصلًا والتطبيق مفتوحًا. أثناء مشاركة بث أو مشاهدته، تبقى مضاءة على أي حال.</string>
     <string name="general_spacers">السماح بالانضمام إلى القنوات الفاصلة</string>
@@ -437,6 +437,7 @@
 
     <!-- Settings › Advanced -->
     <string name="about_title">حول التطبيق</string>
+    <string name="about_build">البنية %1$d، مبني على PocketTS %2$s</string>
     <string name="about_text">عميل TeamSpeak غير رسمي. برنامج حر بترخيص GPL-3.0، دون أي ضمان.</string>
     <string name="about_copyright">© KorppuJauho والمساهمون</string>
     <string name="about_license">الترخيص</string>
@@ -462,7 +463,7 @@
     <string name="identity_export_subtitle">أبقِها خاصة</string>
     <string name="identity_save_file">حفظ في ملف</string>
     <string name="identity_export_what">الملف هو هويتك نفسها: أي شخص يملكه يصبح أنت على كل خادم، بمجموعاتك وصلاحياتك، مثل صلاحيات مشرف الخادم. لا أحد يستطيع التمييز.</string>
-    <string name="identity_export_where">احفظه في مكان لا يصل إليه أحد سواك، مثل هذا الهاتف أو مساحة تخزين خاصة. لا ترسله في دردشة أو بريد إلكتروني، ولا تنشره. يمكن لتطبيق TeamSpeak فتحه، وكذلك PocketTS على هاتف آخر.</string>
+    <string name="identity_export_where">احفظه في مكان لا يصل إليه أحد سواك، مثل هذا الهاتف أو مساحة تخزين خاصة. لا ترسله في دردشة أو بريد إلكتروني، ولا تنشره. يمكن لتطبيق TeamSpeak فتحه، وكذلك Teamsheep على هاتف آخر.</string>
     <string name="identity_wipe_title">مسح هويتك؟</string>
     <string name="identity_wipe_what">تُحذف هوية هذا الهاتف، وتُنشأ هوية جديدة في المرة التالية التي تتصل فيها. ستصبح شخصًا جديدًا لدى كل خادم: مجموعاتك وصلاحياتك وأي شيء مُنح لهويتك القديمة (مثل صلاحيات المشرف) لن تنتقل معك.</string>
     <string name="identity_wipe_back">الطريقة الوحيدة للعودة هي نسخة مُصدَّرة. إذا كنت قد تحتاجها مجددًا، فألغِ وصدّرها أولًا.</string>

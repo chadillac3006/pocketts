@@ -63,7 +63,7 @@
     <string name="favourite_channel_hint">Der Standardkanal des Servers</string>
     <string name="favourite_channel_desc">Der Name des Kanals, so geschrieben, wie der Server ihn zeigt. Für einen Kanal in einem anderen den Pfad angeben: Spiele/Lobby.</string>
     <string name="channel_not_joined">%1$s konnte nicht betreten werden: Diesen Kanal gibt es nicht, oder sein Passwort ist falsch. Du bist im Standardkanal des Servers.</string>
-    <string name="update_title">PocketTS %1$s ist erschienen</string>
+    <string name="update_title">Teamsheep %1$s ist erschienen</string>
     <string name="update_text">Eine neuere Version als diese (%1$s) gibt es auf GitHub.</string>
     <string name="not_now">Nicht jetzt</string>
     <string name="download">Herunterladen</string>
@@ -205,15 +205,15 @@
     <string name="avatar_change">Ändern</string>
     <string name="avatar_desc">Andere sehen es auf diesem Server. Es wird auf 320 × 320 zugeschnitten.</string>
     <string name="general_floating_ptt">Schwebende Push-to-Talk-Taste</string>
-    <string name="general_floating_ptt_desc">Im Push-to-Talk-Modus eine runde Taste unten auf dem Bildschirm von PocketTS. Die Taste über anderen Apps ist die nächste Einstellung.</string>
+    <string name="general_floating_ptt_desc">Im Push-to-Talk-Modus eine runde Taste unten auf dem Bildschirm von Teamsheep. Die Taste über anderen Apps ist die nächste Einstellung.</string>
     <string name="general_overlay_ptt">Push-to-Talk über anderen Apps</string>
-    <string name="general_overlay_ptt_desc">Im Push-to-Talk-Modus erscheint eine runde Taste, wenn du zu anderen Apps wechselst (nicht in PocketTS selbst). Halte sie zum Sprechen, zieh sie zum Verschieben. Android fragt einmal, ob PocketTS über anderen Apps angezeigt werden darf.</string>
+    <string name="general_overlay_ptt_desc">Im Push-to-Talk-Modus erscheint eine runde Taste, wenn du zu anderen Apps wechselst (nicht in Teamsheep selbst). Halte sie zum Sprechen, zieh sie zum Verschieben. Android fragt einmal, ob Teamsheep über anderen Apps angezeigt werden darf.</string>
     <string name="general_headset_ptt">Headset-Taste ist Push-to-Talk</string>
     <string name="general_headset_ptt_desc">Im Push-to-Talk-Modus startet ein Druck auf die Taste deines Kopfhörers das Sprechen, ein weiterer beendet es. Funktioniert auch bei ausgeschaltetem Bildschirm. Solange das an ist, startet oder pausiert die Taste keine Musik.</string>
     <string name="general_call_mute">Bei Telefonanrufen stummschalten</string>
     <string name="general_call_mute_desc">Mikrofon und Ton gehen aus, solange ein Anruf klingelt oder läuft, und danach wieder an. Ein Stream, den du teilst, pausiert.</string>
     <string name="general_updates">Nach Updates suchen</string>
-    <string name="general_updates_desc">Einmal am Tag fragt PocketTS bei GitHub, ob eine neuere Version erschienen ist, und zeigt es auf dem Verbindungsbildschirm. Über dich wird nichts gesendet.</string>
+    <string name="general_updates_desc">Einmal am Tag fragt Teamsheep bei GitHub, ob eine neuere Version erschienen ist, und zeigt es auf dem Verbindungsbildschirm. Über dich wird nichts gesendet.</string>
     <string name="general_screen_on">Bildschirm anlassen</string>
     <string name="general_screen_on_desc">Der Bildschirm wird nicht dunkel, solange du verbunden bist und die App offen ist. Während du einen Stream teilst oder ansiehst, bleibt er ohnehin an.</string>
     <string name="general_spacers">Abstandshalter betreten erlauben</string>
@@ -408,6 +408,7 @@
 
     <!-- Settings › Advanced -->
     <string name="about_title">Über</string>
+    <string name="about_build">Build %1$d, basiert auf PocketTS %2$s</string>
     <string name="about_text">Inoffizieller TeamSpeak-Client. Freie Software unter der GPL-3.0, ohne Garantie.</string>
     <string name="about_copyright">© KorppuJauho und Mitwirkende</string>
     <string name="about_license">Lizenz</string>
@@ -433,7 +434,7 @@
     <string name="identity_export_subtitle">Halte sie geheim</string>
     <string name="identity_save_file">In einer Datei speichern</string>
     <string name="identity_export_what">Die Datei ist deine Identität selbst: Wer sie hat, ist auf jedem Server du, mit deinen Gruppen und Berechtigungen, etwa denen eines Server-Admins. Niemand kann den Unterschied erkennen.</string>
-    <string name="identity_export_where">Speichere sie dort, wo nur du hinkommst, etwa auf diesem Handy oder einem privaten Laufwerk. Schick sie nicht in einem Chat oder per E-Mail und veröffentliche sie nicht. Eine TeamSpeak-App kann sie öffnen, ebenso PocketTS auf einem anderen Handy.</string>
+    <string name="identity_export_where">Speichere sie dort, wo nur du hinkommst, etwa auf diesem Handy oder einem privaten Laufwerk. Schick sie nicht in einem Chat oder per E-Mail und veröffentliche sie nicht. Eine TeamSpeak-App kann sie öffnen, ebenso Teamsheep auf einem anderen Handy.</string>
     <string name="identity_wipe_title">Identität löschen?</string>
     <string name="identity_wipe_what">Die Identität dieses Handys wird gelöscht, und beim nächsten Verbinden wird eine neue erstellt. Für jeden Server bist du dann jemand Neues: Deine Gruppen, Berechtigungen und alles, was deiner alten Identität gegeben wurde (etwa Admin-Rechte), kommen nicht mit.</string>
     <string name="identity_wipe_back">Der einzige Weg zurück ist eine exportierte Kopie. Wenn du sie vielleicht noch brauchst, brich ab und exportiere sie zuerst.</string>

@@ -34,7 +34,7 @@ object HeadsetButton {
     }
 
     private fun open() {
-        val s = MediaSession(app, "PocketTS push-to-talk")
+        val s = MediaSession(app, "Teamsheep push-to-talk")
         s.setCallback(object : MediaSession.Callback() {
             override fun onMediaButtonEvent(intent: Intent): Boolean {
                 @Suppress("DEPRECATION")

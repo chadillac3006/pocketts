@@ -398,7 +398,7 @@ object Session : TsClient.Listener {
                     it.connect(
                         TsClient.Options(
                             host = target.host, port = target.port, identity = identity,
-                            nickname = nickname.ifBlank { "PocketTS user" }, serverPassword = serverPassword,
+                            nickname = nickname.ifBlank { "Teamsheep user" }, serverPassword = serverPassword,
                             defaultChannel = t.channel, defaultChannelPassword = t.channelPassword,
                         )
                     )

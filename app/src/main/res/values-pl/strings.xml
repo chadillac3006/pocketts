@@ -63,7 +63,7 @@
     <string name="favourite_channel_hint">Domyślny kanał serwera</string>
     <string name="favourite_channel_desc">Nazwa kanału zapisana tak, jak pokazuje ją serwer. Dla kanału wewnątrz innego podaj ścieżkę: Gry/Lobby.</string>
     <string name="channel_not_joined">Nie udało się dołączyć do %1$s: nie ma takiego kanału albo hasło jest błędne. Jesteś w domyślnym kanale serwera.</string>
-    <string name="update_title">PocketTS %1$s jest już dostępny</string>
+    <string name="update_title">Teamsheep %1$s jest już dostępny</string>
     <string name="update_text">W serwisie GitHub jest nowsza wersja niż ta (%1$s).</string>
     <string name="not_now">Nie teraz</string>
     <string name="download">Pobierz</string>
@@ -135,7 +135,7 @@
 
     <!-- A picture on the whole screen -->
     <string name="picture_save">Zapisz w galerii</string>
-    <!-- %1$s is the folder, Pictures/PocketTS -->
+    <!-- %1$s is the folder, Pictures/Teamsheep -->
     <string name="picture_saved">Zapisano w %1$s</string>
     <!-- %1$s is the reason, as the phone gives it -->
     <string name="picture_failed">Nie udało się: %1$s</string>
@@ -219,15 +219,15 @@
     <string name="avatar_change">Zmień</string>
     <string name="avatar_desc">Inni widzą je na tym serwerze. Jest dopasowywane do rozmiaru 320 × 320.</string>
     <string name="general_floating_ptt">Pływający przycisk push-to-talk</string>
-    <string name="general_floating_ptt_desc">W trybie push-to-talk okrągły przycisk na dole ekranu PocketTS. Przycisk nad innymi aplikacjami to następne ustawienie.</string>
+    <string name="general_floating_ptt_desc">W trybie push-to-talk okrągły przycisk na dole ekranu Teamsheep. Przycisk nad innymi aplikacjami to następne ustawienie.</string>
     <string name="general_overlay_ptt">Push-to-talk nad innymi aplikacjami</string>
-    <string name="general_overlay_ptt_desc">W trybie push-to-talk okrągły przycisk pojawia się, gdy przechodzisz do innych aplikacji (nie w samym PocketTS). Przytrzymaj go, aby mówić, przeciągnij, aby go przesunąć. Android raz poprosi o zgodę na wyświetlanie PocketTS nad innymi aplikacjami.</string>
+    <string name="general_overlay_ptt_desc">W trybie push-to-talk okrągły przycisk pojawia się, gdy przechodzisz do innych aplikacji (nie w samym Teamsheep). Przytrzymaj go, aby mówić, przeciągnij, aby go przesunąć. Android raz poprosi o zgodę na wyświetlanie Teamsheep nad innymi aplikacjami.</string>
     <string name="general_headset_ptt">Przycisk słuchawek jako push-to-talk</string>
     <string name="general_headset_ptt_desc">W trybie push-to-talk naciśnij przycisk na słuchawkach, aby zacząć mówić, i naciśnij go ponownie, aby skończyć. Działa też przy wyłączonym ekranie. Gdy ta opcja jest włączona, przycisk nie odtwarza ani nie wstrzymuje muzyki.</string>
     <string name="general_call_mute">Wyciszaj podczas rozmów telefonicznych</string>
     <string name="general_call_mute_desc">Mikrofon i dźwięk wyłączają się, gdy telefon dzwoni lub trwa rozmowa, i wracają po niej. Udostępniana transmisja zostaje wstrzymana.</string>
     <string name="general_updates">Sprawdzaj aktualizacje</string>
-    <string name="general_updates_desc">Raz dziennie PocketTS pyta serwis GitHub, czy jest nowsza wersja, i informuje o tym na ekranie połączenia. Żadne dane o tobie nie są wysyłane.</string>
+    <string name="general_updates_desc">Raz dziennie Teamsheep pyta serwis GitHub, czy jest nowsza wersja, i informuje o tym na ekranie połączenia. Żadne dane o tobie nie są wysyłane.</string>
     <string name="general_screen_on">Nie wyłączaj ekranu</string>
     <string name="general_screen_on_desc">Ekran nie gaśnie, gdy masz połączenie i aplikacja jest otwarta. Podczas udostępniania lub oglądania transmisji i tak pozostaje włączony.</string>
     <string name="general_spacers">Pozwól dołączać do separatorów</string>
@@ -427,6 +427,7 @@
 
     <!-- Settings › Advanced -->
     <string name="about_title">O aplikacji</string>
+    <string name="about_build">Kompilacja %1$d, na podstawie PocketTS %2$s</string>
     <string name="about_text">Nieoficjalny klient TeamSpeak. Wolne oprogramowanie na licencji GPL-3.0, bez gwarancji.</string>
     <string name="about_copyright">© KorppuJauho i współtwórcy</string>
     <string name="about_license">Licencja</string>
@@ -452,7 +453,7 @@
     <string name="identity_export_subtitle">Zachowaj ją dla siebie</string>
     <string name="identity_save_file">Zapisz do pliku</string>
     <string name="identity_export_what">Ten plik to sama twoja tożsamość: każdy, kto go ma, jest tobą na każdym serwerze, z twoimi grupami i uprawnieniami, np. administratora serwera. Nikt nie zauważy różnicy.</string>
-    <string name="identity_export_where">Zapisz go tam, gdzie tylko ty masz dostęp, np. na tym telefonie lub na prywatnym dysku. Nie wysyłaj go na czacie ani e-mailem i nigdzie go nie publikuj. Może go otworzyć aplikacja TeamSpeak, a także PocketTS na innym telefonie.</string>
+    <string name="identity_export_where">Zapisz go tam, gdzie tylko ty masz dostęp, np. na tym telefonie lub na prywatnym dysku. Nie wysyłaj go na czacie ani e-mailem i nigdzie go nie publikuj. Może go otworzyć aplikacja TeamSpeak, a także Teamsheep na innym telefonie.</string>
     <string name="identity_wipe_title">Wymazać tożsamość?</string>
     <string name="identity_wipe_what">Tożsamość tego telefonu zostanie usunięta, a nowa zostanie utworzona przy następnym połączeniu. Dla każdego serwera będziesz wtedy kimś nowym: twoje grupy, uprawnienia i wszystko, co nadano starej tożsamości (np. prawa administratora), nie przejdą na nową.</string>
     <string name="identity_wipe_back">Jedyną drogą powrotu jest wyeksportowana kopia. Jeśli może ci się jeszcze przydać, anuluj i najpierw ją wyeksportuj.</string>

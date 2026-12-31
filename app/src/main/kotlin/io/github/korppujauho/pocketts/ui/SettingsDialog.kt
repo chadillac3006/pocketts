@@ -1178,7 +1178,7 @@ private fun DebugLog(v: VoiceSettings, onChange: (VoiceSettings) -> Unit) {
                         android.widget.Toast.makeText(context, R.string.debug_log_empty, android.widget.Toast.LENGTH_SHORT).show()
                     } else {
                         val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain")
-                            .putExtra(android.content.Intent.EXTRA_STREAM, uri).putExtra(android.content.Intent.EXTRA_SUBJECT, "PocketTS debug log")
+                            .putExtra(android.content.Intent.EXTRA_STREAM, uri).putExtra(android.content.Intent.EXTRA_SUBJECT, "Teamsheep debug log")
                             .addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
                         context.startActivity(android.content.Intent.createChooser(send, null))
                     }
@@ -1202,14 +1202,16 @@ private fun DebugLog(v: VoiceSettings, onChange: (VoiceSettings) -> Unit) {
 data class AboutApp(
     val version: String = io.github.korppujauho.pocketts.BuildConfig.VERSION_NAME,
     val from: String = io.github.korppujauho.pocketts.AppVersion.from,
+    val build: Int = io.github.korppujauho.pocketts.BuildConfig.VERSION_CODE,
+    val basedOn: String = io.github.korppujauho.pocketts.BuildConfig.BASED_ON, // the PocketTS version
 )
 
 // The changelog's page and not the releases: those offer the APK, which Google Play's version shouldn't lead to
-private const val CHANGELOG = "https://github.com/KorppuJauho/pocketts/blob/main/CHANGELOG.md"
-private const val SOURCE_CODE = "https://github.com/KorppuJauho/pocketts"
+private const val CHANGELOG = "https://github.com/chadillac3006/pocketts/blob/teamsheep/CHANGELOG-TEAMSHEEP.md"
+private const val SOURCE_CODE = "https://github.com/chadillac3006/pocketts/tree/teamsheep"
 
 /**
- * Which PocketTS this is and where it's from (for a bug report), its license, what changed in it, and its source code.
+ * Which Teamsheep this is, which PocketTS it's built from, and where it's from (for a bug report), its license, what changed in it, and its source code.
  * The license lines are the notices the GPL asks a changed version to go on showing.
  */
 @Composable
@@ -1227,6 +1229,7 @@ private fun About(app: AboutApp) {
             )
             Text(app.from, color = Ts.muted, fontSize = 12.5.sp)
         }
+        Desc(stringResource(R.string.about_build, app.build, app.basedOn))
         Desc(stringResource(R.string.about_text))
         Desc(stringResource(R.string.about_copyright))
         Text(

@@ -132,7 +132,7 @@ class PlayStoreTest {
                 }
                 Spacer(Modifier.width(64.dp))
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text("PocketTS", color = Color.White, fontSize = 88.sp, fontWeight = FontWeight.Bold)
+                    Text("Teamsheep", color = Color.White, fontSize = 88.sp, fontWeight = FontWeight.Bold)
                     Text("Voice chat for TeamSpeak servers", color = Color(0xFFB8C4DA), fontSize = 34.sp)
                 }
             }
@@ -166,7 +166,7 @@ class PlayStoreTest {
                     Image(painterResource(R.drawable.ic_launcher_foreground), null, Modifier.requiredSize(150.dp * 108 / 72))
                 }
                 Spacer(Modifier.size(6.dp))
-                Text("PocketTS", color = Color.White, fontSize = 92.sp, fontWeight = FontWeight.Bold)
+                Text("Teamsheep", color = Color.White, fontSize = 92.sp, fontWeight = FontWeight.Bold)
                 Text("Voice chat for TeamSpeak servers", color = Color(0xFFB8C4DA), fontSize = 34.sp)
                 Text("Android · Free and open source", color = Color(0xFF7F8BA3), fontSize = 26.sp)
             }
@@ -180,6 +180,6 @@ class PlayStoreTest {
     }
 
     private companion object {
-        val IconBackground = Color(0xFF1B1D22) // the launcher icon's background
+        val IconBackground = Color(0xFF2D78EB) // the launcher icon's background
     }
 }

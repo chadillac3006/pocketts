@@ -26,7 +26,7 @@ import java.util.concurrent.TimeUnit
  * debug log off records nothing.
  */
 object AppLog {
-    private const val TAG = "PocketTS"
+    private const val TAG = "Teamsheep"
     private val queue = LinkedBlockingQueue<String>(5000)
     private val time = SimpleDateFormat("HH:mm:ss.SSS", Locale.ROOT)
     private val redactor = LogPrivacy.Redactor()

@@ -67,7 +67,7 @@
     <string name="favourite_channel_hint">Типовий канал сервера</string>
     <string name="favourite_channel_desc">Назва каналу так, як її показує сервер. Для каналу всередині іншого вкажіть шлях: Games/Lobby.</string>
     <string name="channel_not_joined">Не вдалося зайти в %1$s: такого каналу немає або пароль неправильний. Ви в типовому каналі сервера.</string>
-    <string name="update_title">Вийшов PocketTS %1$s</string>
+    <string name="update_title">Вийшов Teamsheep %1$s</string>
     <string name="update_text">На GitHub є новіша версія, ніж ця (%1$s).</string>
     <string name="not_now">Не зараз</string>
     <string name="download">Завантажити</string>
@@ -139,7 +139,7 @@
 
     <!-- A picture on the whole screen -->
     <string name="picture_save">Зберегти в галерею</string>
-    <!-- %1$s is the folder, Pictures/PocketTS -->
+    <!-- %1$s is the folder, Pictures/Teamsheep -->
     <string name="picture_saved">Збережено в %1$s</string>
     <!-- %1$s is the reason, as the phone gives it -->
     <string name="picture_failed">Не вийшло: %1$s</string>
@@ -223,15 +223,15 @@
     <string name="avatar_change">Змінити</string>
     <string name="avatar_desc">Його бачать інші на цьому сервері. Розмір підганяється під 320 × 320.</string>
     <string name="general_floating_ptt">Плаваюча кнопка push-to-talk</string>
-    <string name="general_floating_ptt_desc">У режимі push-to-talk — кругла кнопка внизу екрана PocketTS. Кнопка поверх інших застосунків — наступне налаштування.</string>
+    <string name="general_floating_ptt_desc">У режимі push-to-talk — кругла кнопка внизу екрана Teamsheep. Кнопка поверх інших застосунків — наступне налаштування.</string>
     <string name="general_overlay_ptt">Push-to-talk поверх інших застосунків</string>
-    <string name="general_overlay_ptt_desc">У режимі push-to-talk кругла кнопка зʼявляється, коли ви переходите в інші застосунки (не в самому PocketTS). Утримуйте її, щоб говорити, перетягуйте, щоб перемістити. Android один раз попросить дозволити PocketTS показуватися поверх інших застосунків.</string>
+    <string name="general_overlay_ptt_desc">У режимі push-to-talk кругла кнопка зʼявляється, коли ви переходите в інші застосунки (не в самому Teamsheep). Утримуйте її, щоб говорити, перетягуйте, щоб перемістити. Android один раз попросить дозволити Teamsheep показуватися поверх інших застосунків.</string>
     <string name="general_headset_ptt">Кнопка гарнітури як push-to-talk</string>
     <string name="general_headset_ptt_desc">У режимі push-to-talk натисніть кнопку на навушниках, щоб почати говорити, і ще раз, щоб зупинитися. Працює й з вимкненим екраном. Поки це ввімкнено, кнопка не запускає й не зупиняє музику.</string>
     <string name="general_call_mute">Вимикати звук під час дзвінків</string>
     <string name="general_call_mute_desc">Мікрофон і звук вимикаються, поки дзвонить телефон або триває дзвінок, і вмикаються після нього. Ваша трансляція ставиться на паузу.</string>
     <string name="general_updates">Перевіряти оновлення</string>
-    <string name="general_updates_desc">Раз на день PocketTS запитує в GitHub, чи вийшла новіша версія, і повідомляє про це на екрані підключення. Жодних даних про вас не надсилається.</string>
+    <string name="general_updates_desc">Раз на день Teamsheep запитує в GitHub, чи вийшла новіша версія, і повідомляє про це на екрані підключення. Жодних даних про вас не надсилається.</string>
     <string name="general_screen_on">Не вимикати екран</string>
     <string name="general_screen_on_desc">Екран не гасне, поки ви підключені й застосунок відкритий. Під час трансляції чи перегляду він і так не гасне.</string>
     <string name="general_spacers">Дозволити вхід у канали-розділювачі</string>
@@ -431,6 +431,7 @@
 
     <!-- Settings › Advanced -->
     <string name="about_title">Про застосунок</string>
+    <string name="about_build">Збірка %1$d, на основі PocketTS %2$s</string>
     <string name="about_text">Неофіційний клієнт TeamSpeak. Вільне ПЗ за ліцензією GPL-3.0, без гарантій.</string>
     <string name="about_copyright">© KorppuJauho та учасники проєкту</string>
     <string name="about_license">Ліцензія</string>
@@ -456,7 +457,7 @@
     <string name="identity_export_subtitle">Тримайте її в таємниці</string>
     <string name="identity_save_file">Зберегти у файл</string>
     <string name="identity_export_what">Цей файл і є вашою ідентичністю: хто його має, той і є вами на кожному сервері, з вашими групами й дозволами, як-от права адміністратора сервера. Різниці ніхто не помітить.</string>
-    <string name="identity_export_where">Збережіть його там, куди маєте доступ лише ви, наприклад на цьому телефоні чи на приватному диску. Не надсилайте його в чаті чи поштою і не публікуйте. Його може відкрити застосунок TeamSpeak, а також PocketTS на іншому телефоні.</string>
+    <string name="identity_export_where">Збережіть його там, куди маєте доступ лише ви, наприклад на цьому телефоні чи на приватному диску. Не надсилайте його в чаті чи поштою і не публікуйте. Його може відкрити застосунок TeamSpeak, а також Teamsheep на іншому телефоні.</string>
     <string name="identity_wipe_title">Стерти ідентичність?</string>
     <string name="identity_wipe_what">Ідентичність цього телефона буде видалено, а нову створено під час наступного підключення. Для кожного сервера ви тоді будете кимось новим: ваші групи, дозволи й усе, що мала стара ідентичність (як-от права адміністратора), не переходять.</string>
     <string name="identity_wipe_back">Повернути її можна лише з експортованої копії. Якщо вона може знадобитися, скасуйте й спершу зробіть експорт.</string>

@@ -75,7 +75,7 @@ class ShortScreenTest {
         }
         compose.setContent { PocketTsTheme { ServerScreen(ptt, actions, voices = Example.voices()) } }
         // No header, no floating talk button: one talk button, in the column
-        compose.onAllNodesWithText("PocketTS").assertCountEquals(0)
+        compose.onAllNodesWithText("Teamsheep").assertCountEquals(0)
         compose.onAllNodesWithContentDescription("Hold to talk").assertCountEquals(1)
         compose.onNodeWithContentDescription("Microphone").assertExists()
         compose.onNodeWithContentDescription("Sound").assertExists()
@@ -116,7 +116,7 @@ class TallScreenTest {
     fun noSideColumn() {
         compose.setContent { PocketTsTheme { ServerScreen(Example.state(), Example.noActions, voices = Example.voices()) } }
         compose.onAllNodesWithContentDescription("More").assertCountEquals(0)
-        compose.onNodeWithText("PocketTS").assertExists()
+        compose.onNodeWithText("Teamsheep").assertExists()
     }
 }
 
@@ -151,7 +151,7 @@ class ShortConnectAndSettingsTest {
     fun favouritesFirst() {
         connect()
         compose.onNodeWithText("Friends").assertExists()
-        compose.onAllNodesWithText("PocketTS").assertCountEquals(0) // no header
+        compose.onAllNodesWithText("Teamsheep").assertCountEquals(0) // no header
         picture("short-radio-connect")
     }
 

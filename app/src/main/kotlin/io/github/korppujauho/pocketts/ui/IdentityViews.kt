@@ -211,7 +211,7 @@ internal fun IdentityDialog(e: IdentityInfo, all: List<IdentityInfo>, actions: S
                 PillButton(stringResource(R.string.cancel)) { warning = false }
                 PillButton(stringResource(R.string.identity_save_file), PillKind.PRIMARY) {
                     warning = false
-                    saveFile.launch("pocketts-identity.ini")
+                    saveFile.launch("teamsheep-identity.ini")
                 }
             },
         ) {

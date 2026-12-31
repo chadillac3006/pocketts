@@ -63,7 +63,7 @@
     <string name="favourite_channel_hint">Le canal par défaut du serveur</string>
     <string name="favourite_channel_desc">Le nom du canal, écrit comme le serveur l\'affiche. Pour un canal dans un autre, indiquez le chemin : Jeux/Accueil.</string>
     <string name="channel_not_joined">Impossible de rejoindre %1$s : ce canal n\'existe pas, ou son mot de passe est faux. Vous êtes dans le canal par défaut du serveur.</string>
-    <string name="update_title">PocketTS %1$s est disponible</string>
+    <string name="update_title">Teamsheep %1$s est disponible</string>
     <string name="update_text">Une version plus récente que celle-ci (%1$s) est sur GitHub.</string>
     <string name="not_now">Pas maintenant</string>
     <string name="download">Télécharger</string>
@@ -206,15 +206,15 @@
     <string name="avatar_change">Changer</string>
     <string name="avatar_desc">Les autres la voient sur ce serveur. Elle est ajustée à 320 × 320.</string>
     <string name="general_floating_ptt">Bouton flottant appuyer pour parler</string>
-    <string name="general_floating_ptt_desc">En mode appuyer pour parler, un bouton rond en bas de l’écran de PocketTS. Le bouton par-dessus les autres apps est le réglage suivant.</string>
+    <string name="general_floating_ptt_desc">En mode appuyer pour parler, un bouton rond en bas de l’écran de Teamsheep. Le bouton par-dessus les autres apps est le réglage suivant.</string>
     <string name="general_overlay_ptt">Appuyer pour parler par-dessus les autres apps</string>
-    <string name="general_overlay_ptt_desc">En mode appuyer pour parler, un bouton rond apparaît quand vous allez dans d’autres apps (pas dans PocketTS lui-même). Maintenez-le pour parler, faites-le glisser pour le déplacer. Android demande une fois l’autorisation d’afficher PocketTS par-dessus les autres apps.</string>
+    <string name="general_overlay_ptt_desc">En mode appuyer pour parler, un bouton rond apparaît quand vous allez dans d’autres apps (pas dans Teamsheep lui-même). Maintenez-le pour parler, faites-le glisser pour le déplacer. Android demande une fois l’autorisation d’afficher Teamsheep par-dessus les autres apps.</string>
     <string name="general_headset_ptt">Le bouton du casque sert à parler</string>
     <string name="general_headset_ptt_desc">En mode appuyer pour parler, appuyez sur le bouton de votre casque pour commencer à parler et appuyez à nouveau pour arrêter. Fonctionne aussi écran éteint. Tant que c’est activé, le bouton ne lance ni ne met en pause la musique.</string>
     <string name="general_call_mute">Couper pendant les appels</string>
     <string name="general_call_mute_desc">Le micro et le son se coupent pendant qu’un appel sonne ou dure, puis reviennent. Le stream que vous partagez se met en pause.</string>
     <string name="general_updates">Rechercher les mises à jour</string>
-    <string name="general_updates_desc">Une fois par jour, PocketTS demande à GitHub si une version plus récente est sortie et l’indique sur l’écran de connexion. Rien vous concernant n’est envoyé.</string>
+    <string name="general_updates_desc">Une fois par jour, Teamsheep demande à GitHub si une version plus récente est sortie et l’indique sur l’écran de connexion. Rien vous concernant n’est envoyé.</string>
     <string name="general_screen_on">Garder l’écran allumé</string>
     <string name="general_screen_on_desc">L’écran ne s’éteint pas tant que vous êtes connecté et que l’app est ouverte. Quand vous partagez ou regardez une diffusion, il reste allumé de toute façon.</string>
     <string name="general_spacers">Autoriser à rejoindre les séparateurs</string>
@@ -411,6 +411,7 @@
 
     <!-- Settings › Advanced -->
     <string name="about_title">À propos</string>
+    <string name="about_build">Build %1$d, basé sur PocketTS %2$s</string>
     <string name="about_text">Client TeamSpeak non officiel. Logiciel libre sous licence GPL-3.0, sans garantie.</string>
     <string name="about_copyright">© KorppuJauho et contributeurs</string>
     <string name="about_license">Licence</string>
@@ -436,7 +437,7 @@
     <string name="identity_export_subtitle">Gardez-la privée</string>
     <string name="identity_save_file">Enregistrer dans un fichier</string>
     <string name="identity_export_what">Le fichier est votre identité elle-même : quiconque l’a est vous sur chaque serveur, avec vos groupes et permissions, comme ceux d’un administrateur du serveur. Personne ne peut faire la différence.</string>
-    <string name="identity_export_where">Enregistrez-le là où vous seul y avez accès, comme ce téléphone ou un espace de stockage privé. Ne l’envoyez pas dans un chat ou un e-mail, et ne le publiez pas. Une app TeamSpeak peut l’ouvrir, tout comme PocketTS sur un autre téléphone.</string>
+    <string name="identity_export_where">Enregistrez-le là où vous seul y avez accès, comme ce téléphone ou un espace de stockage privé. Ne l’envoyez pas dans un chat ou un e-mail, et ne le publiez pas. Une app TeamSpeak peut l’ouvrir, tout comme Teamsheep sur un autre téléphone.</string>
     <string name="identity_wipe_title">Effacer votre identité ?</string>
     <string name="identity_wipe_what">L’identité de ce téléphone est supprimée, et une nouvelle est créée à votre prochaine connexion. Pour chaque serveur, vous êtes alors quelqu’un de nouveau : vos groupes, vos permissions et tout ce qui a été donné à votre ancienne identité (comme des droits d’administrateur) ne suivent pas.</string>
     <string name="identity_wipe_back">Le seul moyen de revenir en arrière est une copie exportée. Si vous risquez d’en avoir besoin, annulez et exportez-la d’abord.</string>

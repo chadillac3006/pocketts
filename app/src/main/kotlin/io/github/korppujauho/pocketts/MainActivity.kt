@@ -383,7 +383,7 @@ private fun App() {
         }
     }
     pendingLink.value?.let { link ->
-        val nickname = settings.nickname.ifBlank { link.nickname }.ifBlank { "PocketTS user" }
+        val nickname = settings.nickname.ifBlank { link.nickname }.ifBlank { "Teamsheep user" }
         io.github.korppujauho.pocketts.ui.LinkDialog(
             link, nickname,
             leaving = if (state.phase != Session.Phase.IDLE) state.serverName.ifEmpty { state.address } else null,
@@ -695,7 +695,7 @@ private class AppSettingsActions(private val context: Context) : SettingsActions
         // Into the file the person chose, as TeamSpeak apps save it (so they can open it too); nowhere else
         val s = Settings(context)
         val e = s.identityEntry(key)
-        val ini = s.identity(e.key).exportIni(e.name.ifBlank { "PocketTS" }, e.nickname)
+        val ini = s.identity(e.key).exportIni(e.name.ifBlank { "Teamsheep" }, e.nickname)
         context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(ini.toByteArray(Charsets.UTF_8)) }
             ?: throw java.io.IOException("no file")
         AppLog.log("Identity saved to a file")

@@ -23,7 +23,7 @@ class CzechTest {
         assertEquals("Čeština", AppLanguage.choices.single { it.first == "cs" }.second)
         assertEquals("Nastavení", context.getString(R.string.settings))
         assertEquals("Výchozí kanál serveru", context.getString(R.string.favourite_channel_hint))
-        assertEquals("PocketTS", context.getString(R.string.app_name))
+        assertEquals("Teamsheep", context.getString(R.string.app_name))
         assertEquals("Opus Voice", context.getString(R.string.channel_codec_voice))
     }
 

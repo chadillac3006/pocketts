@@ -22,7 +22,7 @@ class NoPictureInPictureTest {
         activity.enterPip()
         assertFalse(activity.isInPictureInPictureMode)
         // The radio's log had "Small window: ... Device doesn't support picture-in-picture mode" each time
-        assertFalse(org.robolectric.shadows.ShadowLog.getLogsForTag("PocketTS").any { it.msg.startsWith("Small window") })
+        assertFalse(org.robolectric.shadows.ShadowLog.getLogsForTag("Teamsheep").any { it.msg.startsWith("Small window") })
     }
 }
 
@@ -39,6 +39,6 @@ class LowMemoryPictureInPictureTest {
         activity.updatePip()
         activity.enterPip()
         assertFalse(activity.isInPictureInPictureMode)
-        assertFalse(org.robolectric.shadows.ShadowLog.getLogsForTag("PocketTS").any { it.msg.startsWith("Small window") })
+        assertFalse(org.robolectric.shadows.ShadowLog.getLogsForTag("Teamsheep").any { it.msg.startsWith("Small window") })
     }
 }

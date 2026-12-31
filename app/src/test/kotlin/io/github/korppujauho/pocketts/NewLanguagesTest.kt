@@ -22,7 +22,7 @@ class NewLanguagesTest {
         assertEquals(name, AppLanguage.choices.single { it.first == tag }.second)
         assertNotEquals("Settings", context.getString(R.string.settings))
         assertNotEquals("Voices play as", context.getString(R.string.play_as))
-        assertEquals("PocketTS", context.getString(R.string.app_name))
+        assertEquals("Teamsheep", context.getString(R.string.app_name))
         assertEquals("Opus Voice", context.getString(R.string.channel_codec_voice))
         for (count in listOf(1, 2, 5, 22)) {
             assertTrue(context.resources.getQuantityString(R.plurals.channel_people, count, count).contains("$count"))

@@ -6,16 +6,18 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
 /**
- * Whether a newer PocketTS is out on GitHub, for the version installed from there (Google Play updates apps by
- * itself). At most once a day it asks GitHub for the latest release; nothing about the person is sent. The answer
+ * Whether a newer Teamsheep is out on GitHub, for the version installed from there (Google Play updates apps by
+ * itself). At most once a day it asks GitHub for the newest releases; nothing about the person is sent. The answer
  * shows as a card on the connect screen until it's dismissed or that version is installed. Off in
  * Settings > General > Check for updates.
  */
 object UpdateCheck {
     data class Release(val version: String, val url: String)
 
-    private const val LATEST = "https://api.github.com/repos/KorppuJauho/pocketts/releases/latest"
-    private const val RELEASES = "https://github.com/KorppuJauho/pocketts/releases"
+    // The list and not releases/latest, which leaves test versions out
+    private const val NEWEST = "https://api.github.com/repos/chadillac3006/pocketts/releases?per_page=20"
+    private const val RELEASES = "https://github.com/chadillac3006/pocketts/releases"
+    private const val TAG = "teamsheep-v" // apart from PocketTS's own tags, which the fork has too
     private const val DAY_MS = 24 * 3600 * 1000L
 
     private val _available = MutableStateFlow<Release?>(null)
@@ -32,19 +34,17 @@ object UpdateCheck {
         if (System.currentTimeMillis() - prefs.getLong("checked", 0) < DAY_MS) return
         Thread({
             try {
-                val c = java.net.URL(LATEST).openConnection() as java.net.HttpURLConnection
+                val c = java.net.URL(NEWEST).openConnection() as java.net.HttpURLConnection
                 c.connectTimeout = 10_000
                 c.readTimeout = 10_000
                 c.setRequestProperty("Accept", "application/vnd.github+json")
-                c.setRequestProperty("User-Agent", "PocketTS")
+                c.setRequestProperty("User-Agent", "Teamsheep")
                 val body = try {
                     if (c.responseCode != 200) null else c.inputStream.use { it.readBytes().toString(Charsets.UTF_8) }
                 } finally {
                     c.disconnect()
                 }
-                val release = body?.let { Json.parse(it) as? Map<*, *> } ?: return@Thread
-                val version = (release["tag_name"] as? String)?.removePrefix("v")?.trim()?.ifEmpty { null } ?: return@Thread
-                val url = (release["html_url"] as? String)?.takeIf { it.startsWith("https://github.com/") } ?: RELEASES
+                val (version, url) = body?.let { read(it) } ?: return@Thread
                 prefs.edit().putLong("checked", System.currentTimeMillis()).putString("version", version).putString("url", url).apply()
                 AppLog.log("Update check: latest is $version")
                 offer(prefs, version, url)
@@ -67,13 +67,27 @@ object UpdateCheck {
         }
     }
 
-    /** Whether version [a] is later than [b] ("0.10.0" > "0.9.2"; anything after a "-" is left out). */
+    /** The newest Teamsheep in GitHub's answer, a list of releases; null when it has none. */
+    internal fun read(body: String): Release? = (Json.parse(body) as? List<*>).orEmpty().mapNotNull { r ->
+        val release = r as? Map<*, *> ?: return@mapNotNull null
+        val version = (release["tag_name"] as? String)?.trim()?.takeIf { it.startsWith(TAG) }?.removePrefix(TAG)?.ifEmpty { null } ?: return@mapNotNull null
+        Release(version, (release["html_url"] as? String)?.takeIf { it.startsWith("$RELEASES/") } ?: RELEASES)
+    }.reduceOrNull { best, r -> if (newer(r.version, best.version)) r else best }
+
+    /**
+     * Whether version [a] is later than [b]: "0.10.0" after "0.9.2", "0.1.0-test10" after "0.1.0-test9", and "0.1.0"
+     * after its tests (anything else after a "-" is left out).
+     */
     fun newer(a: String, b: String): Boolean {
-        fun parts(v: String) = v.substringBefore('-').split('.').map { it.trim().toIntOrNull() ?: 0 }
+        fun parts(v: String): List<Int> {
+            val main = v.substringBefore('-').split('.').map { it.trim().toIntOrNull() ?: 0 }
+            val test = Regex("-test(\\d+)").find(v)?.groupValues?.get(1)?.toIntOrNull() ?: Int.MAX_VALUE
+            return main + List(maxOf(0, 3 - main.size)) { 0 } + test
+        }
         val x = parts(a)
         val y = parts(b)
         for (i in 0 until maxOf(x.size, y.size)) {
-            val d = x.getOrElse(i) { 0 } - y.getOrElse(i) { 0 }
+            val d = x.getOrElse(i) { 0 }.compareTo(y.getOrElse(i) { 0 })
             if (d != 0) return d > 0
         }
         return false

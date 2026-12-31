@@ -392,8 +392,8 @@ class ScreenshotTest {
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            IconTile(RoundedCornerShape(24), Color(0xFF1B1D22), R.drawable.ic_launcher_foreground)
-            IconTile(CircleShape, Color(0xFF1B1D22), R.drawable.ic_launcher_foreground)
+            IconTile(RoundedCornerShape(24), Color(0xFF2D78EB), R.drawable.ic_launcher_foreground)
+            IconTile(CircleShape, Color(0xFF2D78EB), R.drawable.ic_launcher_foreground)
             IconTile(CircleShape, Color(0xFFD7E3FF), R.drawable.ic_launcher_monochrome, tint = Color(0xFF1B3A7A))
             Image(painterResource(R.drawable.ic_notification), null, Modifier.size(32.dp), colorFilter = ColorFilter.tint(Color.White))
         }
@@ -513,7 +513,7 @@ class ScreenshotTest {
     }
 
     // An example version, so a release doesn't change the pictures
-    private val about = io.github.korppujauho.pocketts.ui.AboutApp("1.2.3", "Google Play")
+    private val about = io.github.korppujauho.pocketts.ui.AboutApp("1.2.3", "GitHub", 12, "1.2.0")
 
     @Test
     fun settingsAdvanced() = shot("settings-advanced") {

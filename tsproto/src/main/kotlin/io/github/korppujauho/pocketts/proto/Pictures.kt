@@ -113,7 +113,7 @@ object Pictures {
     /** A file sent from the TeamSpeak app through myTeamSpeak: its name, and whether it's a picture. */
     data class TeamSpeakFile(val name: String, val isImage: Boolean) {
         /** The one line shown instead of the note. */
-        val text: String get() = if (isImage) "TeamSpeak images aren't supported in PocketTS" else "TeamSpeak files aren't supported in PocketTS"
+        val text: String get() = if (isImage) "TeamSpeak images aren't supported in Teamsheep" else "TeamSpeak files aren't supported in Teamsheep"
     }
 
     /**

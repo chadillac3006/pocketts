@@ -17,7 +17,7 @@ import java.io.File
 class DebugLogHeaderTest {
     private val app = RuntimeEnvironment.getApplication()
 
-    private fun shared() = File(app.cacheDir, "shared/PocketTS-debug-log.txt").readLines()
+    private fun shared() = File(app.cacheDir, "shared/Teamsheep-debug-log.txt").readLines()
 
     @After
     fun off() = AppLog.setDebugLog(app, false, VoiceSettings())
@@ -29,7 +29,7 @@ class DebugLogHeaderTest {
         AppLog.log("Something happened")
         AppLog.shareDebugLog(app)
         val lines = shared()
-        assertEquals("PocketTS ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}), Test build", lines[0])
+        assertEquals("Teamsheep ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}), Test build, based on PocketTS ${BuildConfig.BASED_ON}", lines[0])
         assertEquals(app.packageName, lines[1])
         assertEquals("${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE}", lines[2])
         assertEquals("", lines[3])

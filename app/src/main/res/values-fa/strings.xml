@@ -64,7 +64,7 @@
     <string name="favourite_channel_hint">کانال پیش‌فرض سرور</string>
     <string name="favourite_channel_desc">نام کانال، همان‌طور که سرور نشان می‌دهد. برای کانالی داخل کانال دیگر، مسیرش را بنویسید: Games/Lobby.</string>
     <string name="channel_not_joined">پیوستن به %1$s ممکن نشد: چنین کانالی نیست، یا رمزش اشتباه است. شما در کانال پیش‌فرض سرور هستید.</string>
-    <string name="update_title">PocketTS %1$s منتشر شد</string>
+    <string name="update_title">Teamsheep %1$s منتشر شد</string>
     <string name="update_text">نسخه‌ای جدیدتر از این نسخه (%1$s) در GitHub هست.</string>
     <string name="not_now">الان نه</string>
     <string name="download">دانلود</string>
@@ -134,7 +134,7 @@
 
     <!-- A picture on the whole screen -->
     <string name="picture_save">ذخیره در گالری</string>
-    <!-- %1$s is the folder, Pictures/PocketTS -->
+    <!-- %1$s is the folder, Pictures/Teamsheep -->
     <string name="picture_saved">در %1$s ذخیره شد</string>
     <!-- %1$s is the reason, as the phone gives it -->
     <string name="picture_failed">انجام نشد: %1$s</string>
@@ -218,15 +218,15 @@
     <string name="avatar_change">تغییر</string>
     <string name="avatar_desc">دیگران آن را در این سرور می‌بینند. برای اندازه ۳۲۰ × ۳۲۰ مناسب است.</string>
     <string name="general_floating_ptt">دکمه شناور فشار برای صحبت</string>
-    <string name="general_floating_ptt_desc">در حالت فشار برای صحبت، یک دکمه گرد پایین صفحه PocketTS. دکمه روی برنامه‌های دیگر تنظیم بعدی است.</string>
+    <string name="general_floating_ptt_desc">در حالت فشار برای صحبت، یک دکمه گرد پایین صفحه Teamsheep. دکمه روی برنامه‌های دیگر تنظیم بعدی است.</string>
     <string name="general_overlay_ptt">فشار برای صحبت روی برنامه‌های دیگر</string>
-    <string name="general_overlay_ptt_desc">در حالت فشار برای صحبت، وقتی به برنامه‌های دیگر می‌روید (نه در خود PocketTS) یک دکمه گرد نمایش داده می‌شود. برای صحبت نگهش دارید، برای جابه‌جایی بکشیدش. اندروید یک بار اجازه نمایش PocketTS روی برنامه‌های دیگر را می‌پرسد.</string>
+    <string name="general_overlay_ptt_desc">در حالت فشار برای صحبت، وقتی به برنامه‌های دیگر می‌روید (نه در خود Teamsheep) یک دکمه گرد نمایش داده می‌شود. برای صحبت نگهش دارید، برای جابه‌جایی بکشیدش. اندروید یک بار اجازه نمایش Teamsheep روی برنامه‌های دیگر را می‌پرسد.</string>
     <string name="general_headset_ptt">فشار برای صحبت با دکمه هدست</string>
     <string name="general_headset_ptt_desc">در حالت فشار برای صحبت، دکمه هدفون را بزنید تا صحبت شروع شود و دوباره بزنید تا تمام شود. با صفحه خاموش هم کار می‌کند. تا وقتی این گزینه روشن است، این دکمه موسیقی را پخش یا متوقف نمی‌کند.</string>
     <string name="general_call_mute">بی‌صدا شدن هنگام تماس تلفنی</string>
     <string name="general_call_mute_desc">هنگام زنگ خوردن یا جریان تماس تلفنی، میکروفون و صدا خاموش می‌شوند و بعد از آن برمی‌گردند. استریمی که به اشتراک می‌گذارید متوقف می‌شود.</string>
     <string name="general_updates">بررسی به‌روزرسانی</string>
-    <string name="general_updates_desc">PocketTS روزی یک بار از GitHub می‌پرسد که آیا نسخه جدیدتری آمده است، و در صفحه اتصال خبر می‌دهد. هیچ اطلاعاتی درباره شما فرستاده نمی‌شود.</string>
+    <string name="general_updates_desc">Teamsheep روزی یک بار از GitHub می‌پرسد که آیا نسخه جدیدتری آمده است، و در صفحه اتصال خبر می‌دهد. هیچ اطلاعاتی درباره شما فرستاده نمی‌شود.</string>
     <string name="general_screen_on">روشن ماندن صفحه</string>
     <string name="general_screen_on_desc">تا وقتی وصل هستید و برنامه باز است، صفحه خاموش نمی‌شود. هنگام اشتراک‌گذاری یا تماشای استریم، صفحه در هر صورت روشن می‌ماند.</string>
     <string name="general_spacers">اجازه پیوستن به کانال‌های جداکننده</string>
@@ -422,6 +422,7 @@
 
     <!-- Settings › Advanced -->
     <string name="about_title">درباره</string>
+    <string name="about_build">ساخت %1$d، بر پایه PocketTS %2$s</string>
     <string name="about_text">کلاینت غیررسمی TeamSpeak. نرم‌افزار آزاد با مجوز GPL-3.0، بدون ضمانت.</string>
     <string name="about_copyright">© KorppuJauho و مشارکت‌کنندگان</string>
     <string name="about_license">مجوز</string>
@@ -447,7 +448,7 @@
     <string name="identity_export_subtitle">آن را خصوصی نگه دارید</string>
     <string name="identity_save_file">ذخیره در فایل</string>
     <string name="identity_export_what">این فایل خود هویت شماست: هر کس آن را داشته باشد، در همه سرورها همان شماست، با گروه‌ها و مجوزهایتان، مثل مجوزهای ادمین سرور. هیچ‌کس نمی‌تواند تفاوت را تشخیص دهد.</string>
-    <string name="identity_export_where">آن را جایی ذخیره کنید که فقط خودتان به آن دسترسی دارید، مثل همین گوشی یا یک فضای ذخیره‌سازی خصوصی. آن را در چت یا ایمیل نفرستید و جایی منتشر نکنید. برنامه‌های TeamSpeak می‌توانند آن را باز کنند، PocketTS روی گوشی دیگر هم.</string>
+    <string name="identity_export_where">آن را جایی ذخیره کنید که فقط خودتان به آن دسترسی دارید، مثل همین گوشی یا یک فضای ذخیره‌سازی خصوصی. آن را در چت یا ایمیل نفرستید و جایی منتشر نکنید. برنامه‌های TeamSpeak می‌توانند آن را باز کنند، Teamsheep روی گوشی دیگر هم.</string>
     <string name="identity_wipe_title">هویت پاک شود؟</string>
     <string name="identity_wipe_what">هویت این گوشی حذف می‌شود و دفعه بعد که وصل شوید، هویت جدیدی ساخته می‌شود. از آن پس برای همه سرورها فرد جدیدی هستید: گروه‌ها، مجوزها و هر چه به هویت قبلی‌تان داده شده بود (مثل دسترسی ادمین) منتقل نمی‌شود.</string>
     <string name="identity_wipe_back">تنها راه بازگشت، نسخه‌ای است که از آن خروجی گرفته‌اید. اگر شاید دوباره لازمش داشته باشید، لغو کنید و اول با «خروجی» از آن نسخه بگیرید.</string>

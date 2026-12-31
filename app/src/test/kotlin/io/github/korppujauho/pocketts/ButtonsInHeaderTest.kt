@@ -49,7 +49,7 @@ class ButtonsInHeaderTest {
         rule.onNodeWithContentDescription("Microphone").performClick()
         assertEquals(1, micTaps)
         // The app's name gives them its place
-        rule.onAllNodesWithText("PocketTS").assertCountEquals(0)
+        rule.onAllNodesWithText("Teamsheep").assertCountEquals(0)
     }
 
     /** Push-to-talk: a hold button in the header; the round floating one only when it's switched on. */
@@ -79,7 +79,7 @@ class ButtonsInHeaderTest {
     @Test
     fun underTheHeaderAsBefore() {
         show(VoiceSettings())
-        rule.onAllNodesWithText("PocketTS").assertCountEquals(1)
+        rule.onAllNodesWithText("Teamsheep").assertCountEquals(1)
         rule.onAllNodesWithContentDescription("Microphone").assertCountEquals(1)
     }
 

@@ -21,15 +21,18 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.korppujauho.pocketts"
+        // An app of its own, installed beside PocketTS. The code keeps PocketTS's package names, so its updates still merge
+        applicationId = "io.github.chadillac3006.teamsheep"
         minSdk = 29
         targetSdk = 36
-        versionCode = 15
-        versionName = "1.11.1"
+        // Teamsheep's own version, and the PocketTS version it's built from: both show in Settings › Advanced › About
+        versionCode = 1
+        versionName = "0.1.0-test1"
+        buildConfigField("String", "BASED_ON", "\"1.11.1\"")
         // Phones (WebRTC's native code is large; these two cover practically every phone)
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
-        // The name under the app's icon (test builds say so, apart from the real one; the app itself still says PocketTS)
-        manifestPlaceholders["appLabel"] = "PocketTS"
+        // The name under the app's icon (test builds say so, apart from the real one; the app itself still says Teamsheep)
+        manifestPlaceholders["appLabel"] = "Teamsheep"
     }
 
     // The release key: its file and passwords come from scripts/dev.sh release (asked each time), never from git
@@ -61,7 +64,7 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
-            manifestPlaceholders["appLabel"] = "PocketTStest"
+            manifestPlaceholders["appLabel"] = "Teamsheeptest"
             buildConfigField("String", "DEV_LOG_URL", "\"${devEnv["DEV_LOG_URL"].orEmpty()}\"")
             buildConfigField("boolean", "UPDATE_CHECK", "false")
         }
@@ -88,7 +91,7 @@ android {
             initWith(getByName("release"))
             applicationIdSuffix = ".shrunk"
             versionNameSuffix = "-shrunk"
-            manifestPlaceholders["appLabel"] = "PocketTSshrunk"
+            manifestPlaceholders["appLabel"] = "Teamsheepshrunk"
             signingConfig = signingConfigs.getByName("debug")
             matchingFallbacks += listOf("release")
             buildConfigField("String", "DEV_LOG_URL", "\"${devEnv["DEV_LOG_URL"].orEmpty()}\"")
@@ -152,7 +155,7 @@ abstract class AboutAssets : DefaultTask() {
 
 androidComponents.onVariants { variant ->
     val about = tasks.register<AboutAssets>("aboutAssets${variant.name.replaceFirstChar { it.uppercase() }}") {
-        changelog.set(rootProject.file("CHANGELOG.md"))
+        changelog.set(rootProject.file("CHANGELOG-TEAMSHEEP.md"))
         license.set(rootProject.file("LICENSE"))
         version.set(android.defaultConfig.versionName)
     }

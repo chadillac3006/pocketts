@@ -22,7 +22,13 @@ def heap(name):
         size = now
     run("adb", "-s", p.serial, "pull", "/data/local/tmp/h", f"/tmp/{name}.raw", timeout=300)
     run("hprof-conv", f"/tmp/{name}.raw", f"/tmp/{name}.hprof", timeout=120)
-    return hprof.count(f"/tmp/{name}.hprof")
+    # The release's classes have short names: their own ones again
+    own = {}
+    for line in open(os.path.join(os.path.dirname(APK), "mapping.txt")):
+        if line[0] not in " #" and " -> " in line:
+            real, short = line.strip().rstrip(":").split(" -> ")
+            own[short] = real
+    return Counter({own.get(c, c): n for c, n in hprof.count(f"/tmp/{name}.hprof").items()})
 
 
 def round_(n):

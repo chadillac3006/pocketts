@@ -8,9 +8,9 @@ import java.net.InetSocketAddress
 import java.nio.ByteBuffer
 import java.security.SecureRandom
 import java.util.Base64
-import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.ScheduledFuture
+import java.util.concurrent.ScheduledThreadPoolExecutor
 import java.util.concurrent.TimeUnit
 
 /**
@@ -137,8 +137,14 @@ class TsClient(private val listener: Listener, private val log: (String) -> Unit
         }
     }
 
-    private val exec: ScheduledExecutorService = Executors.newSingleThreadScheduledExecutor { r ->
+    // Each connection has a client of its own, so its thread goes a moment after the last of its work: otherwise every
+    // reconnect would leave one behind. (Not shut down with the connection: the app may still ask something of it.)
+    private val exec: ScheduledExecutorService = ScheduledThreadPoolExecutor(1) { r ->
         Thread(r, "ts-connection").apply { isDaemon = true }
+    }.apply {
+        setKeepAliveTime(3, TimeUnit.SECONDS)
+        allowCoreThreadTimeOut(true)
+        removeOnCancelPolicy = true
     }
     private val random = SecureRandom()
 

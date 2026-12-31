@@ -42,3 +42,4 @@ What Teamsheep changes on top of PocketTS. PocketTS's own changes are in [CHANGE
 - **Settings tabs open at their top:** not as far down as the last tab was scrolled.
 - **Streams don't wait for each other:** when one connection failed, nobody could start, stop or join a stream for 20 seconds.
 - **The debug log has its last lines:** the newest ones, a crash's own among them, could be missing when it was shared.
+- **Nothing piles up:** each new connection left a little of the old one in memory for as long as the app was open.

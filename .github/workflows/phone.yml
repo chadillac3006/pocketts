@@ -44,7 +44,7 @@ jobs:
       - id: apk
         uses: actions/cache@v6
         with:
-          path: apk/teamsheep.apk
+          path: apk
           key: emulator-apk-${{ hashFiles('app/src/main/**', 'tsproto/src/main/**', '**/*.gradle.kts', 'gradle/libs.versions.toml', 'CHANGELOG-TEAMSHEEP.md') }}
       - uses: actions/cache/restore@v6
         if: steps.apk.outputs.cache-hit != 'true'
@@ -72,6 +72,7 @@ jobs:
             -e POCKETTS_KEYSTORE_FILE=/keys/release.keystore -e POCKETTS_KEY_ALIAS=teamsheep -e POCKETTS_KEYSTORE_PASSWORD \
             pocketts-build ./gradlew --no-daemon --console=plain :app:assembleRelease
           mkdir -p apk && cp out/app/outputs/apk/release/app-release.apk apk/teamsheep.apk
+          cp out/app/outputs/mapping/release/mapping.txt apk/
       - uses: actions/upload-artifact@v7
         with:
           name: emulator-apk

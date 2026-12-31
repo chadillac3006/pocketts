@@ -109,6 +109,27 @@ class GoingOnTest {
     }
 
     @Test
+    fun aConnectionThatEndedLeavesNoThread() {
+        val before = Thread.getAllStackTraces().keys.toSet()
+        fun left() = Thread.getAllStackTraces().keys.filter { it !in before && it.isAlive && it.name.startsWith("ts-") }
+        val people = (1..3).map {
+            PretendServer().use { server ->
+                Person(server.port).also { jamie ->
+                    assertTrue(wait(10) { jamie.on })
+                    jamie.client.networkChanged("changed")
+                    jamie.close()
+                    assertTrue(wait(5) { jamie.ended })
+                }
+            }
+        }
+        assertTrue(wait(10) { left().isEmpty() }, "${left().map { it.name }}")
+        // Asked something afterwards, it still answers
+        val asked = java.util.concurrent.CountDownLatch(1)
+        people[0].client.post { asked.countDown() }
+        assertTrue(asked.await(2, java.util.concurrent.TimeUnit.SECONDS))
+    }
+
+    @Test
     fun aSilentServerIsWaitedForAndSaid() {
         PretendServer().use { server ->
             Person(server.port).use { jamie ->

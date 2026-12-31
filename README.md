@@ -90,10 +90,18 @@ iPhone it doesn't stop working after a week.
 With [Android's platform tools](https://developer.android.com/tools/releases/platform-tools) and USB debugging on, it's one
 line instead: `adb install -r Teamsheep-….apk`
 
+### From 2027 on
+
+Google is bringing in a check of who made an app, also for apps from outside the Play Store. It began in September 2026 in
+Brazil, Indonesia, Singapore and Thailand, and is to reach the rest of the world in 2027. Teamsheep isn't registered with
+Google at the moment. Where the check applies, such an app needs Android's *advanced flow* (set up once in the phone's
+settings) or a computer with `adb`. [What Google says about it](https://developer.android.com/developer-verification)
+
 ### The first start
 
 1. Type a nickname and the server's address, and tap **Connect**.
-2. **Allow the microphone**, or nobody hears you, and **notifications**, so the connection keeps going with the screen off.
+2. **Allow the microphone**, or nobody hears you, and **notifications**, for private messages and the buttons for
+   microphone, sound and disconnecting while another app is open.
 3. **To share the screen or the camera,** tap the button with the screen in the header, choose, and tap **Start**. For the
    screen, Android asks once more whether to share one app or the entire screen.
 4. **Buttons in Quick Settings:** pull down from the top of the screen twice, tap the pencil, and drag Teamsheep's

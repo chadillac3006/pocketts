@@ -239,12 +239,21 @@ def _():
     time.sleep(2)
     w, h = p.d.window_size()
     p.shot("recents")
-    for _ in range(3):  # the first may only close a hint of Android's
-        p.sh(f"input swipe {w // 2} {int(h * 0.6)} {w // 2} {int(h * 0.02)} 180")
-        time.sleep(1.5)
-        if not p.sees("Screenshot"): break
+    # Launchers differ in what they take for a swipe
+    how = None
+    for start, ms in ((0.6, 180), (0.7, 90), (0.5, 300), (0.75, 500), (0.45, 120)):
+        p.sh(f"input touchscreen swipe {w // 2} {int(h * start)} {w // 2} {int(h * 0.01)} {ms}")
+        time.sleep(2)
+        if not p.sees("Screenshot"):
+            how = f"from {start} in {ms} ms"
+            break
     p.shot("swiped")
+    if not how:  # the same as Android sees it: the app's task is gone from the list
+        task = re.search(rf"taskId=(\d+):.*{APP}", p.sh("am stack list") or "") or re.search(rf"#(\d+) .*{APP}", p.sh("dumpsys activity recents") or "")
+        p.sh(f"am stack remove {task[1]}; am task remove {task[1]}; cmd activity_task remove-task {task[1]}")
+        how = f"the task {task[1]} taken out of the list"
     robin.hears("^left Jamie", 12)
+    return how
 
 
 robin.do("quit")

@@ -1,4 +1,4 @@
-@file:OptIn(com.github.takahirom.roborazzi.ExperimentalRoborazziApi::class)
+@file:OptIn(com.github.takahirom.roborazzi.ExperimentalRoborazziApi::class, coil3.annotation.DelicateCoilApi::class)
 
 package io.github.korppujauho.pocketts
 
@@ -42,27 +42,40 @@ class TeamsheepPicturesTest {
         io.github.korppujauho.pocketts.ui.chatNow = { Example.T0 + 600_000 }
     }
 
+    // The people's and the chat's pictures, as if the server had sent them
+    @org.junit.Before
+    fun pictures() = coil3.SingletonImageLoader.setUnsafe(Squad.loader())
+
+    @org.junit.After
+    fun noPictures() = coil3.SingletonImageLoader.reset()
+
     @get:Rule
     val compose = androidx.compose.ui.test.junit4.createComposeRule()
 
     private val line = mutableStateOf(Session.Line(24, 0))
 
     private fun path(name: String) = "${roborazziSystemPropertyOutputDirectory()}/teamsheep/$name.png"
-    private fun shot(name: String, colors: TsColors = TsColors.Dark, content: @Composable () -> Unit) =
-        captureRoboImage(path(name)) { PocketTsTheme(colors) { content() } }
+    private fun shot(name: String, colors: TsColors = TsColors.Dark, content: @Composable () -> Unit) = window(name, colors = colors, content = content)
 
     // A window over the screen: the whole screen is captured
-    private fun window(name: String, act: () -> Unit = {}, content: @Composable () -> Unit) {
-        compose.setContent { PocketTsTheme { content() } }
-        compose.waitForIdle()
+    private fun window(name: String, act: () -> Unit = {}, colors: TsColors = TsColors.Dark, content: @Composable () -> Unit) {
+        compose.setContent { PocketTsTheme(colors) { content() } }
+        settle()
         act()
-        compose.waitForIdle()
+        settle()
         captureScreenRoboImage(path(name))
     }
 
+    // The pictures come from other threads
+    private fun settle() = repeat(10) {
+        compose.waitForIdle()
+        Thread.sleep(30)
+        org.robolectric.shadows.ShadowLooper.idleMainLooper()
+    }
+
     @Composable
-    private fun Server(state: Session.UiState = Example.state(), view: View = View.CHANNELS) =
-        ServerScreen(state, Example.noActions, voices = Example.voices(setOf(4)), startView = view, line = line)
+    private fun Server(state: Session.UiState = Squad.state(), view: View = View.CHANNELS) =
+        ServerScreen(state, Example.noActions, voices = Example.voices(setOf(Squad.NOVA, Squad.SAM)), startView = view, line = line)
 
     @Test
     fun server() = shot("server") { Server() }
@@ -71,16 +84,37 @@ class TeamsheepPicturesTest {
     fun light() = shot("light", TsColors.Light) { Server() }
 
     @Test
-    fun chat() = shot("chat") { Server(Example.chatState(), View.CHAT) }
+    fun chat() = shot("chat") { Server(Squad.chat(), View.CHAT) }
 
     @Test
     fun watching() = shot("stream") {
-        CompositionLocalProvider(LocalVideoStill provides StreamExample.game()) { Server(StreamExample.watching()) }
+        CompositionLocalProvider(LocalVideoStill provides Squad.pilot()) { Server(Squad.watching(Squad.NOVA)) }
+    }
+
+    @Test
+    fun watchingTheGround() = shot("stream-ground") {
+        CompositionLocalProvider(LocalVideoStill provides Squad.ground()) { Server(Squad.watching(Squad.SAM)) }
+    }
+
+    @Test
+    fun background() {
+        val picture = Squad.still("squad-background.jpg")
+        compose.setContent {
+            PocketTsTheme(TsColors.Dark.overPicture(), picture = picture, solid = TsColors.Dark) { Server() }
+        }
+        settle()
+        captureScreenRoboImage(path("background"))
+    }
+
+    @Test
+    fun whatsNew() = window("whats-new") {
+        SettingsContent(VoiceSettings(), Example.noSettings, {}, startTab = 4, modifier = Modifier.fillMaxSize())
+        io.github.korppujauho.pocketts.ui.WhatsNewDialog(BuildConfig.VERSION_NAME.removeSuffix("-debug"), WhatsNew.load(RuntimeEnvironment.getApplication()), updates = true) {}
     }
 
     @Test
     fun sharing() = shot("sharing") {
-        CompositionLocalProvider(LocalVideoStill provides StreamExample.camera()) { Server(StreamExample.sharing()) }
+        CompositionLocalProvider(LocalVideoStill provides Squad.ground()) { Server(Squad.sharing()) }
     }
 
     @Test
@@ -92,9 +126,10 @@ class TeamsheepPicturesTest {
     @Test
     fun connect() = shot("connect") {
         ConnectScreen(
-            "Jamie", "ts.example.com", "", listOf(
-                Favorite("ts.example.com", "Friends", auto = true),
-                Favorite("voice.example.org:9988"),
+            "Jamie", "nightfall.example.com", "", listOf(
+                Favorite("nightfall.example.com", "Nightfall Gaming", auto = true),
+                Favorite("ranked.example.com", "Ranked Nights", folder = "Gaming"),
+                Favorite("coop.example.org:9988", "Co-op Crew", folder = "Gaming"),
                 Favorite("192.0.2.10:9987", "Test server", folder = "Work"),
             ), null, Example.noConnect, settingsActions = Example.noSettings,
         )
@@ -102,11 +137,11 @@ class TeamsheepPicturesTest {
 
     @Test
     fun person() = window("person") {
-        val s = Example.state()
+        val s = Squad.state()
         Server(s)
         PersonSheet(
-            s.client(4)!!, s.serverKey, isSelf = false, volume = 1.2f, onVolume = {}, onPoke = {}, onChat = {}, onDismiss = {}, onWhisper = {},
-            line = ConnectionInfo(4, pingMs = 31.0, lossPercent = 0.2, connectedSeconds = 5_460, bytesSent = 12_400_000, bytesReceived = 48_900_000, sentPerSecond = 5_200, receivedPerSecond = 9_800),
+            s.client(Squad.NOVA)!!, s.serverKey, isSelf = false, volume = 1.2f, onVolume = {}, onPoke = {}, onChat = {}, onDismiss = {}, onWhisper = {},
+            line = ConnectionInfo(Squad.NOVA, pingMs = 31.0, lossPercent = 0.2, connectedSeconds = 5_460, bytesSent = 12_400_000, bytesReceived = 48_900_000, sentPerSecond = 5_200, receivedPerSecond = 9_800),
             onLine = {},
         )
     }
@@ -133,6 +168,14 @@ class TeamsheepPicturesTest {
     fun fullScreen() = window("fullscreen", act = {
         compose.onNodeWithContentDescription(RuntimeEnvironment.getApplication().getString(R.string.stream_full_screen)).performClick()
     }) {
-        CompositionLocalProvider(LocalVideoStill provides StreamExample.game()) { Server(StreamExample.watching()) }
+        CompositionLocalProvider(LocalVideoStill provides Squad.pilot()) { Server(Squad.watching(Squad.NOVA)) }
+    }
+
+    @Test
+    @Config(qualifiers = "w997dp-h448dp-land-xxhdpi")
+    fun fullScreenGround() = window("fullscreen-ground", act = {
+        compose.onNodeWithContentDescription(RuntimeEnvironment.getApplication().getString(R.string.stream_full_screen)).performClick()
+    }) {
+        CompositionLocalProvider(LocalVideoStill provides Squad.ground()) { Server(Squad.watching(Squad.SAM)) }
     }
 }

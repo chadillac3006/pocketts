@@ -14,19 +14,33 @@ calls, so expect bugs there first.
 
 ## Screenshots
 
-In the size of a Pixel 11 Pro XL. The server, the people and the stream are made up. Tap a picture to see it larger.
+A gaming community's evening: Nova flies cover while the rest of the squad fights on the ground, four of them stream, and
+you watch from your phone. In the size of a Pixel 11 Pro XL. The server, the people and the game are made up. Tap a picture to
+see it larger.
 
-| Channels | Watching a stream | Chat | Sharing your screen |
-|:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/teamsheep/server.png" width="200" alt="A server's channels with the people in them, and the ping at the top"> | <img src="docs/screenshots/teamsheep/stream.jpg" width="200" alt="A stream playing above the channels"> | <img src="docs/screenshots/teamsheep/chat.png" width="200" alt="The channel's chat"> | <img src="docs/screenshots/teamsheep/golive.png" width="200" alt="Choices before going live: resolution, frame rate, bitrate, viewer limit, phone sound"> |
+**Nova's stream, from the cockpit**
 
-| Connecting | You are live | One person | Settings |
-|:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/teamsheep/connect.png" width="200" alt="Favourites in folders and the fields to connect"> | <img src="docs/screenshots/teamsheep/sharing.jpg" width="200" alt="The camera is being shared, two are watching"> | <img src="docs/screenshots/teamsheep/person.png" width="200" alt="A person's volume, poke, chat, whisper and connection"> | <img src="docs/screenshots/teamsheep/settings.png" width="200" alt="Microphone settings: noise removal, voice activation, push-to-talk"> |
+<img src="docs/screenshots/teamsheep/fullscreen.jpg" width="820" alt="Nova's stream over the whole screen: a spaceship's cockpit, firing at a bunker to cover the squad below">
 
-| Light theme | Version and what's new | A newer version is out | Stream in full screen |
+**Sam's stream of the same moment, from the ground**
+
+<img src="docs/screenshots/teamsheep/fullscreen-ground.jpg" width="820" alt="Sam's stream over the whole screen: the squad in front of the bunker, and Nova's ship firing from above">
+
+| The squad, four of them live | Watching the pilot | Watching the ground team | Chat |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/teamsheep/light.png" width="200" alt="The channels in the light theme"> | <img src="docs/screenshots/teamsheep/about.png" width="200" alt="About: Teamsheep's version, its build, and the PocketTS version it is based on"> | <img src="docs/screenshots/teamsheep/update.png" width="200" alt="A window telling that a newer version is out"> | <img src="docs/screenshots/teamsheep/fullscreen.jpg" width="400" alt="A stream over the whole screen, the phone held sideways"> |
+| <img src="docs/screenshots/teamsheep/server.png" width="200" alt="A gaming community's channels: seven people in one of them, four with a Watch button, two talking, and the ping at the top"> | <img src="docs/screenshots/teamsheep/stream.jpg" width="200" alt="The pilot's stream playing above the channels"> | <img src="docs/screenshots/teamsheep/stream-ground.jpg" width="200" alt="The stream from the ground playing above the channels"> | <img src="docs/screenshots/teamsheep/chat.jpg" width="200" alt="The channel's chat with a picture in it"> |
+
+| Going live | You are live | One person | Connecting |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/teamsheep/golive.png" width="200" alt="Choices before going live: resolution, frame rate, bitrate, viewer limit, phone sound"> | <img src="docs/screenshots/teamsheep/sharing.jpg" width="200" alt="The screen is being shared, four are watching"> | <img src="docs/screenshots/teamsheep/person.png" width="200" alt="A person's volume, poke, chat, whisper and connection"> | <img src="docs/screenshots/teamsheep/connect.png" width="200" alt="Favourites in folders and the fields to connect"> |
+
+| Your own background | Light theme | Settings | A newer version is out |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/teamsheep/background.jpg" width="200" alt="The channels over a background picture"> | <img src="docs/screenshots/teamsheep/light.png" width="200" alt="The channels in the light theme"> | <img src="docs/screenshots/teamsheep/settings.png" width="200" alt="Microphone settings: noise removal, voice activation, push-to-talk"> | <img src="docs/screenshots/teamsheep/update.png" width="200" alt="A window telling that a newer version is out"> |
+
+| Version and source | What's new, and looking for updates |
+|:---:|:---:|
+| <img src="docs/screenshots/teamsheep/about.png" width="200" alt="About: Teamsheep's version, its build, and the PocketTS version it is based on"> | <img src="docs/screenshots/teamsheep/whats-new.png" width="200" alt="What's new in this version, with a button that checks for updates now"> |
 
 ## Features
 

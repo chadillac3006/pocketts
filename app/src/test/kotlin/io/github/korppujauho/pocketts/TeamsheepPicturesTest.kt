@@ -100,7 +100,7 @@ class TeamsheepPicturesTest {
     fun background() {
         val picture = Squad.still("squad-background.jpg")
         compose.setContent {
-            PocketTsTheme(TsColors.Dark.overPicture(), picture = picture, solid = TsColors.Dark) { Server() }
+            PocketTsTheme(TsColors.Dark.overPicture(0.45f), picture = picture, solid = TsColors.Dark) { Server() }
         }
         settle()
         captureScreenRoboImage(path("background"))
@@ -108,7 +108,7 @@ class TeamsheepPicturesTest {
 
     @Test
     fun whatsNew() = window("whats-new") {
-        SettingsContent(VoiceSettings(), Example.noSettings, {}, startTab = 4, modifier = Modifier.fillMaxSize())
+        SettingsContent(VoiceSettings(), Example.noSettings, {}, startTab = 4, modifier = Modifier.fillMaxSize(), about = installed)
         io.github.korppujauho.pocketts.ui.WhatsNewDialog(BuildConfig.VERSION_NAME.removeSuffix("-debug"), WhatsNew.load(RuntimeEnvironment.getApplication()), updates = true) {}
     }
 
@@ -146,11 +146,13 @@ class TeamsheepPicturesTest {
         )
     }
 
+    // As the version from GitHub says it, and not this test build
+    private val installed = io.github.korppujauho.pocketts.ui.AboutApp(BuildConfig.VERSION_NAME.removeSuffix("-debug"), "GitHub")
+
     @Test
     fun about() {
-        val example = io.github.korppujauho.pocketts.ui.AboutApp(BuildConfig.VERSION_NAME.removeSuffix("-debug"), "GitHub")
         window("about", act = { compose.onNodeWithText("Source code").performScrollTo() }) {
-            SettingsContent(VoiceSettings(), Example.noSettings, {}, startTab = 4, modifier = Modifier.fillMaxSize(), about = example)
+            SettingsContent(VoiceSettings(), Example.noSettings, {}, startTab = 4, modifier = Modifier.fillMaxSize(), about = installed)
         }
     }
 

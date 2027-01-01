@@ -143,6 +143,10 @@ def _():
     p.shot("about")
     p.tap("What's new")
     p.shot("whats-new")
+    # This version isn't out yet when it's tried here, so the one on GitHub is older
+    p.tap("Check for updates now")
+    p.find("You have the newest version.", 20)
+    p.shot("whats-new-checked")
     p.back()
 
 

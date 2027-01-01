@@ -243,6 +243,10 @@
     <string name="general_call_mute_desc">Мікрофон і звук вимикаються, поки дзвонить телефон або триває дзвінок, і вмикаються після нього. Ваша трансляція ставиться на паузу.</string>
     <string name="general_updates">Перевіряти оновлення</string>
     <string name="general_updates_desc">Під час кожного відкриття Teamsheep запитує в GitHub, чи вийшла новіша версія, і повідомляє вам. Жодних даних про вас не надсилається.</string>
+    <string name="update_check_now">Перевірити оновлення</string>
+    <string name="update_checking">Перевірка…</string>
+    <string name="update_newest">У вас найновіша версія.</string>
+    <string name="update_check_failed">GitHub не відповів. Спробуйте пізніше.</string>
     <string name="general_screen_on">Не вимикати екран</string>
     <string name="general_screen_on_desc">Екран не гасне, поки ви підключені й застосунок відкритий. Під час трансляції чи перегляду він і так не гасне.</string>
     <string name="general_spacers">Дозволити вхід у канали-розділювачі</string>

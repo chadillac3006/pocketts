@@ -226,6 +226,10 @@
     <string name="general_call_mute_desc">Le micro et le son se coupent pendant qu’un appel sonne ou dure, puis reviennent. Le stream que vous partagez se met en pause.</string>
     <string name="general_updates">Rechercher les mises à jour</string>
     <string name="general_updates_desc">À chaque ouverture, Teamsheep demande à GitHub si une version plus récente est sortie et vous le dit. Rien vous concernant n’est envoyé.</string>
+    <string name="update_check_now">Rechercher maintenant</string>
+    <string name="update_checking">Recherche…</string>
+    <string name="update_newest">Vous avez la version la plus récente.</string>
+    <string name="update_check_failed">GitHub n’a pas répondu. Réessayez plus tard.</string>
     <string name="general_screen_on">Garder l’écran allumé</string>
     <string name="general_screen_on_desc">L’écran ne s’éteint pas tant que vous êtes connecté et que l’app est ouverte. Quand vous partagez ou regardez une diffusion, il reste allumé de toute façon.</string>
     <string name="general_spacers">Autoriser à rejoindre les séparateurs</string>

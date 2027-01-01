@@ -224,6 +224,10 @@
     <string name="general_call_mute_desc">来电响铃或通话期间，麦克风和声音会关闭，结束后恢复。你共享的直播会暂停。</string>
     <string name="general_updates">检查更新</string>
     <string name="general_updates_desc">Teamsheep 每次打开时都会向 GitHub 询问是否有新版本，并告诉你。不会发送任何关于你的信息。</string>
+    <string name="update_check_now">立即检查更新</string>
+    <string name="update_checking">正在检查…</string>
+    <string name="update_newest">已是最新版本。</string>
+    <string name="update_check_failed">GitHub 没有响应。请稍后再试。</string>
     <string name="general_screen_on">保持屏幕常亮</string>
     <string name="general_screen_on_desc">在你已连接且应用打开时，屏幕不会变暗。在你分享或观看直播时，屏幕总是保持常亮。</string>
     <string name="general_spacers">允许加入间隔频道</string>

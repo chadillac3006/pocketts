@@ -36,7 +36,7 @@ Teamsheep also connects to:
   chat are loaded from where they're kept. Those sites see your IP address.
 - **A relay (TURN) server for streams**, only if you set one in the settings.
 - **GitHub:** each time the app opens (at most every ten minutes) it asks GitHub whether a newer release is out, unless
-  you turn that off (Settings › General). Nothing about you is sent. Like any website, GitHub sees your IP address.
+  you turn that off (Settings › General), and when you press **Check for updates now**. Nothing about you is sent. Like any website, GitHub sees your IP address.
 
 ## What stays on the phone
 

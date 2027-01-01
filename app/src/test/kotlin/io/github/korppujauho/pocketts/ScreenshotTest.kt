@@ -528,7 +528,7 @@ class ScreenshotTest {
             |- **Movable talk button:** the floating push-to-talk button can be dragged to either side and any height, and
             |  stays there. Holding it talks as before.
         """.trimMargin())
-        io.github.korppujauho.pocketts.ui.WhatsNewDialog(about.version, changes) {}
+        io.github.korppujauho.pocketts.ui.WhatsNewDialog(about.version, changes, updates = true) {}
     }
 
     @Test

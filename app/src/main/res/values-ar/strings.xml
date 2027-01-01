@@ -244,6 +244,10 @@
     <string name="general_call_mute_desc">يُغلق الميكروفون والصوت أثناء رنين المكالمة الهاتفية أو جريانها، ويعودان بعدها. يتوقف البث الذي تشاركه مؤقتًا.</string>
     <string name="general_updates">التحقق من التحديثات</string>
     <string name="general_updates_desc">في كل مرة يُفتح فيها، يسأل Teamsheep موقع GitHub عن صدور إصدار أحدث ويخبرك بذلك. لا يُرسل أي شيء عنك.</string>
+    <string name="update_check_now">التحقق من التحديثات الآن</string>
+    <string name="update_checking">جارٍ التحقق…</string>
+    <string name="update_newest">لديك أحدث إصدار.</string>
+    <string name="update_check_failed">لم يستجب GitHub. حاول مرة أخرى لاحقًا.</string>
     <string name="general_screen_on">إبقاء الشاشة مضاءة</string>
     <string name="general_screen_on_desc">لا تنطفئ الشاشة ما دمت متصلًا والتطبيق مفتوحًا. أثناء مشاركة بث أو مشاهدته، تبقى مضاءة على أي حال.</string>
     <string name="general_spacers">السماح بالانضمام إلى القنوات الفاصلة</string>

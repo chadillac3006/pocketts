@@ -242,6 +242,10 @@
     <string name="general_call_mute_desc">Your microphone and sound go off while a phone call rings or goes on, and come back on after it. A stream you share pauses.</string>
     <string name="general_updates">Check for updates</string>
     <string name="general_updates_desc">Each time it opens, Teamsheep asks GitHub whether a newer version is out, and tells you. Nothing about you is sent.</string>
+    <string name="update_check_now">Check for updates now</string>
+    <string name="update_checking">Checking…</string>
+    <string name="update_newest">You have the newest version.</string>
+    <string name="update_check_failed">GitHub didn\'t answer. Try again later.</string>
     <string name="general_screen_on">Keep the screen on</string>
     <string name="general_screen_on_desc">The screen doesn\'t go dark while you\'re connected and the app is open. While you share or watch a stream, it stays on anyway.</string>
     <string name="general_spacers">Allow joining spacer channels</string>

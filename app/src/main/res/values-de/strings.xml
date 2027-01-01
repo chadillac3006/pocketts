@@ -225,6 +225,10 @@
     <string name="general_call_mute_desc">Mikrofon und Ton gehen aus, solange ein Anruf klingelt oder läuft, und danach wieder an. Ein Stream, den du teilst, pausiert.</string>
     <string name="general_updates">Nach Updates suchen</string>
     <string name="general_updates_desc">Bei jedem Öffnen fragt Teamsheep bei GitHub, ob eine neuere Version erschienen ist, und sagt es dir. Über dich wird nichts gesendet.</string>
+    <string name="update_check_now">Jetzt nach Updates suchen</string>
+    <string name="update_checking">Wird gesucht…</string>
+    <string name="update_newest">Du hast die neueste Version.</string>
+    <string name="update_check_failed">GitHub hat nicht geantwortet. Versuche es später noch einmal.</string>
     <string name="general_screen_on">Bildschirm anlassen</string>
     <string name="general_screen_on_desc">Der Bildschirm wird nicht dunkel, solange du verbunden bist und die App offen ist. Während du einen Stream teilst oder ansiehst, bleibt er ohnehin an.</string>
     <string name="general_spacers">Abstandshalter betreten erlauben</string>

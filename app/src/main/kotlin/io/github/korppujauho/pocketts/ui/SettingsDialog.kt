@@ -77,6 +77,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -854,6 +855,7 @@ private fun General(v: VoiceSettings, onChange: (VoiceSettings) -> Unit) {
         row {
             Toggle(stringResource(R.string.general_updates), v.checkUpdates, info = stringResource(R.string.general_updates_desc)) { onChange(v.copy(checkUpdates = it)) }
         }
+        row { CheckNow() }
     }
     // Here rather than with the looks: it changes what a person's menu offers, and server admins look for it here
     Section(stringResource(R.string.settings_section_admin), Icons.Rounded.AdminPanelSettings) {
@@ -1245,9 +1247,37 @@ private fun About(app: AboutApp) {
     if (news) WhatsNewDialog(app.version, changes) { news = false }
 }
 
+/** Asks GitHub for a newer version now. One that is out is told in the window ([UpdateDialog]), anything else under the button. */
+@Composable
+private fun CheckNow() {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val asked by io.github.korppujauho.pocketts.UpdateCheck.asked.collectAsState()
+    LaunchedEffect(Unit) { io.github.korppujauho.pocketts.UpdateCheck.forgetAsked() }
+    CheckNowButton(asked) { io.github.korppujauho.pocketts.UpdateCheck.checkNow(context) }
+}
+
+@Composable
+internal fun CheckNowButton(asked: io.github.korppujauho.pocketts.UpdateCheck.Asked, onCheck: () -> Unit) {
+    val asking = asked == io.github.korppujauho.pocketts.UpdateCheck.Asked.NOW
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        PillButton(
+            stringResource(if (asking) R.string.update_checking else R.string.update_check_now),
+            enabled = !asking, modifier = Modifier.fillMaxWidth(), onClick = onCheck,
+        )
+        when (asked) {
+            io.github.korppujauho.pocketts.UpdateCheck.Asked.NEWEST -> Desc(stringResource(R.string.update_newest))
+            io.github.korppujauho.pocketts.UpdateCheck.Asked.FAILED -> Desc(stringResource(R.string.update_check_failed))
+            else -> {}
+        }
+    }
+}
+
 /** What changed in this version (in English, as the changelog is), and the way to the whole changelog. */
 @Composable
-internal fun WhatsNewDialog(version: String, changes: List<io.github.korppujauho.pocketts.WhatsNew.Change>, onDismiss: () -> Unit) {
+internal fun WhatsNewDialog(
+    version: String, changes: List<io.github.korppujauho.pocketts.WhatsNew.Change>,
+    updates: Boolean = io.github.korppujauho.pocketts.UpdateCheck.enabled, onDismiss: () -> Unit,
+) {
     val uri = androidx.compose.ui.platform.LocalUriHandler.current
     TsDialog(
         onDismiss = onDismiss, title = stringResource(R.string.whats_new), icon = Icons.Rounded.NewReleases,
@@ -1257,6 +1287,7 @@ internal fun WhatsNewDialog(version: String, changes: List<io.github.korppujauho
             PillButton(stringResource(R.string.close), PillKind.PRIMARY, onClick = onDismiss)
         },
     ) {
+        if (updates) CheckNow()
         for (c in changes) Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             if (c.title.isNotEmpty()) Text(c.title, color = Ts.bright, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
             Text(c.text, color = Ts.muted, fontSize = 13.sp, lineHeight = 18.sp)

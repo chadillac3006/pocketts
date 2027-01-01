@@ -225,6 +225,10 @@
     <string name="general_call_mute_desc">Telefon çalarken ya da görüşme sürerken mikrofonun ve sesin kapanır, sonra yeniden açılır. Paylaştığın yayın duraklar.</string>
     <string name="general_updates">Güncellemeleri kontrol et</string>
     <string name="general_updates_desc">Teamsheep her açıldığında GitHub üzerinden daha yeni bir sürüm çıkıp çıkmadığına bakar ve sana söyler. Seninle ilgili hiçbir şey gönderilmez.</string>
+    <string name="update_check_now">Güncellemeleri şimdi kontrol et</string>
+    <string name="update_checking">Kontrol ediliyor…</string>
+    <string name="update_newest">En yeni sürüm sende.</string>
+    <string name="update_check_failed">GitHub yanıt vermedi. Daha sonra tekrar dene.</string>
     <string name="general_screen_on">Ekranı açık tut</string>
     <string name="general_screen_on_desc">Bağlıyken ve uygulama açıkken ekran kararmaz. Yayın paylaşırken ya da izlerken ekran zaten açık kalır.</string>
     <string name="general_spacers">Ayırıcı kanallara katılmaya izin ver</string>

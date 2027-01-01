@@ -109,7 +109,8 @@ settings) or a computer with `adb`. [What Google says about it](https://develope
 
 ### Updates
 
-The app tells you when a newer version is out. Tap **Download**, and install the new APK over the old one. **Don't uninstall
+The app tells you when a newer version is out. To look yourself, press **Check for updates now** in *Settings* → *General*, or in
+*What's new* (*Settings* → *Advanced*). Tap **Download**, and install the new APK over the old one. **Don't uninstall
 the old one first:** installed over it, your identity, servers and settings stay.
 
 ### If something doesn't work

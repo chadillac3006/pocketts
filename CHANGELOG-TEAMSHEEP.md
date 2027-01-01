@@ -2,6 +2,12 @@
 
 What Teamsheep changes on top of PocketTS. PocketTS's own changes are in [CHANGELOG.md](CHANGELOG.md).
 
+## 0.1.0-test2 (2026-12-31)
+
+- **Check for updates when you like:** a new button asks GitHub at once whether a newer Teamsheep is out. It's in the What's
+  new window and under Settings › General › Updates. It says so when you have the newest version, or when GitHub doesn't
+  answer. It works with the check at each opening turned off too, and tells you again about a version you said "Not now" to.
+
 ## 0.1.0-test1 (2026-12-31)
 
 - **Teamsheep for Android:** PocketTS 1.11.1 with what Teamsheep added on the iPhone. It has its own name and icon, and

@@ -238,6 +238,10 @@
     <string name="general_call_mute_desc">هنگام زنگ خوردن یا جریان تماس تلفنی، میکروفون و صدا خاموش می‌شوند و بعد از آن برمی‌گردند. استریمی که به اشتراک می‌گذارید متوقف می‌شود.</string>
     <string name="general_updates">بررسی به‌روزرسانی</string>
     <string name="general_updates_desc">هر بار که Teamsheep باز می‌شود، از GitHub می‌پرسد که آیا نسخه جدیدتری آمده است و به شما خبر می‌دهد. هیچ اطلاعاتی درباره شما فرستاده نمی‌شود.</string>
+    <string name="update_check_now">اکنون به‌روزرسانی را بررسی کن</string>
+    <string name="update_checking">در حال بررسی…</string>
+    <string name="update_newest">جدیدترین نسخه را دارید.</string>
+    <string name="update_check_failed">GitHub پاسخ نداد. بعداً دوباره امتحان کنید.</string>
     <string name="general_screen_on">روشن ماندن صفحه</string>
     <string name="general_screen_on_desc">تا وقتی وصل هستید و برنامه باز است، صفحه خاموش نمی‌شود. هنگام اشتراک‌گذاری یا تماشای استریم، صفحه در هر صورت روشن می‌ماند.</string>
     <string name="general_spacers">اجازه پیوستن به کانال‌های جداکننده</string>

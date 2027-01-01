@@ -239,6 +239,10 @@
     <string name="general_call_mute_desc">Během vyzvánění a telefonního hovoru se vypne mikrofon i zvuk, po hovoru se znovu zapnou. Sdílený přenos se pozastaví.</string>
     <string name="general_updates">Kontrolovat aktualizace</string>
     <string name="general_updates_desc">Při každém otevření se Teamsheep dotáže na GitHub, zda vyšla nová verze, a upozorní vás. Žádné údaje o vás se neodesílají.</string>
+    <string name="update_check_now">Zkontrolovat aktualizace</string>
+    <string name="update_checking">Kontroluje se…</string>
+    <string name="update_newest">Máte nejnovější verzi.</string>
+    <string name="update_check_failed">GitHub neodpověděl. Zkuste to později.</string>
     <string name="general_screen_on">Ponechat obrazovku zapnutou</string>
     <string name="general_screen_on_desc">Obrazovka nezhasne, dokud jste připojeni a aplikace je otevřená. Při sdílení nebo sledování přenosu zůstává zapnutá vždy.</string>
     <string name="general_spacers">Povolit vstup do oddělovacích kanálů</string>

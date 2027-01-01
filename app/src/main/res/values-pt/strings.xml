@@ -226,6 +226,10 @@
     <string name="general_call_mute_desc">Seu microfone e o som desligam enquanto uma chamada toca ou acontece, e voltam depois. Uma transmissão que você compartilha é pausada.</string>
     <string name="general_updates">Procurar atualizações</string>
     <string name="general_updates_desc">Toda vez que abre, o Teamsheep pergunta ao GitHub se saiu uma versão mais nova e avisa você. Nada sobre você é enviado.</string>
+    <string name="update_check_now">Procurar atualizações agora</string>
+    <string name="update_checking">Procurando…</string>
+    <string name="update_newest">Você tem a versão mais recente.</string>
+    <string name="update_check_failed">O GitHub não respondeu. Tente de novo mais tarde.</string>
     <string name="general_screen_on">Manter a tela ligada</string>
     <string name="general_screen_on_desc">A tela não apaga enquanto você está conectado e o app está aberto. Enquanto você compartilha ou assiste a uma transmissão, ela fica ligada de qualquer forma.</string>
     <string name="general_spacers">Permitir entrar em espaçadores</string>

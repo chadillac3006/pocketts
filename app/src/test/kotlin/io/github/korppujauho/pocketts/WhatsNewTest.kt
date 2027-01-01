@@ -65,6 +65,36 @@ class WhatsNewTest {
     }
 
     @Test
+    fun theWindowHasTheButtonForUpdates() {
+        rule.setContent { PocketTsTheme { io.github.korppujauho.pocketts.ui.WhatsNewDialog("1.2.3", emptyList(), updates = true) {} } }
+        rule.onNodeWithText("Check for updates now").assertExists()
+    }
+
+    /** Google Play's version is updated by Play. */
+    @Test
+    fun aBuildThatDoesNotCheckHasNoButton() {
+        rule.setContent { PocketTsTheme { io.github.korppujauho.pocketts.ui.WhatsNewDialog("1.2.3", emptyList(), updates = false) {} } }
+        rule.onNodeWithText("Check for updates now").assertDoesNotExist()
+    }
+
+    @Test
+    fun theButtonSaysHowItWent() {
+        var pressed = 0
+        val asked = androidx.compose.runtime.mutableStateOf(UpdateCheck.Asked.NOT)
+        rule.setContent { PocketTsTheme { io.github.korppujauho.pocketts.ui.CheckNowButton(asked.value) { pressed++ } } }
+        rule.onNodeWithText("Check for updates now").performClick()
+        asked.value = UpdateCheck.Asked.NOW
+        rule.onNodeWithText("Checking…").performClick()
+        assertEquals("not twice at once", 1, pressed)
+        asked.value = UpdateCheck.Asked.NEWEST
+        rule.onNodeWithText("You have the newest version.").assertExists()
+        asked.value = UpdateCheck.Asked.FAILED
+        rule.onNodeWithText("GitHub didn't answer. Try again later.").assertExists()
+        rule.onNodeWithText("Check for updates now").performClick()
+        assertEquals(2, pressed)
+    }
+
+    @Test
     fun theLicenseComesWithTheApp() {
         show()
         rule.onNodeWithText("License").performScrollTo().performClick()

@@ -229,6 +229,10 @@
     <string name="general_call_mute_desc">Microfono e audio si disattivano mentre una chiamata squilla o è in corso, e si riattivano dopo. Uno stream che condividi va in pausa.</string>
     <string name="general_updates">Controlla aggiornamenti</string>
     <string name="general_updates_desc">A ogni apertura, Teamsheep chiede a GitHub se è uscita una versione più recente e te lo dice. Non viene inviato nulla su di te.</string>
+    <string name="update_check_now">Controlla ora</string>
+    <string name="update_checking">Controllo…</string>
+    <string name="update_newest">Hai la versione più recente.</string>
+    <string name="update_check_failed">GitHub non ha risposto. Riprova più tardi.</string>
     <string name="general_screen_on">Mantieni lo schermo acceso</string>
     <string name="general_screen_on_desc">Lo schermo non si spegne mentre sei connesso e l\'app è aperta. Mentre condividi o guardi uno stream, resta comunque acceso.</string>
     <string name="general_spacers">Consenti di entrare nei canali spaziatori</string>

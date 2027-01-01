@@ -226,6 +226,10 @@
     <string name="general_call_mute_desc">El micrófono y el sonido se apagan mientras suena o dura una llamada, y vuelven después. La transmisión que compartes se pausa.</string>
     <string name="general_updates">Buscar actualizaciones</string>
     <string name="general_updates_desc">Cada vez que se abre, Teamsheep pregunta a GitHub si hay una versión más nueva y te avisa. No se envía nada sobre ti.</string>
+    <string name="update_check_now">Buscar actualizaciones ahora</string>
+    <string name="update_checking">Buscando…</string>
+    <string name="update_newest">Tienes la versión más reciente.</string>
+    <string name="update_check_failed">GitHub no respondió. Inténtalo más tarde.</string>
     <string name="general_screen_on">Mantener la pantalla encendida</string>
     <string name="general_screen_on_desc">La pantalla no se apaga mientras estás conectado y la app está abierta. Mientras compartes o ves una transmisión, se queda encendida de todos modos.</string>
     <string name="general_spacers">Permitir unirse a espaciadores</string>

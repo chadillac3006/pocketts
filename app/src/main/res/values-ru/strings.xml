@@ -227,6 +227,10 @@
     <string name="general_call_mute_desc">Микрофон и звук отключаются, пока звонит телефон или идёт звонок, и включаются после него. Ваша трансляция ставится на паузу.</string>
     <string name="general_updates">Проверять обновления</string>
     <string name="general_updates_desc">При каждом открытии Teamsheep спрашивает у GitHub, не вышла ли новая версия, и сообщает вам. О вас ничего не отправляется.</string>
+    <string name="update_check_now">Проверить обновления</string>
+    <string name="update_checking">Проверка…</string>
+    <string name="update_newest">У вас самая новая версия.</string>
+    <string name="update_check_failed">GitHub не ответил. Попробуйте позже.</string>
     <string name="general_screen_on">Не выключать экран</string>
     <string name="general_screen_on_desc">Экран не гаснет, пока вы подключены и приложение открыто. Пока вы ведёте или смотрите трансляцию, он и так остаётся включённым.</string>
     <string name="general_spacers">Разрешить вход в разделители</string>

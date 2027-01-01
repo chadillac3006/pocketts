@@ -239,6 +239,10 @@
     <string name="general_call_mute_desc">Mikrofon i dźwięk wyłączają się, gdy telefon dzwoni lub trwa rozmowa, i wracają po niej. Udostępniana transmisja zostaje wstrzymana.</string>
     <string name="general_updates">Sprawdzaj aktualizacje</string>
     <string name="general_updates_desc">Przy każdym otwarciu Teamsheep pyta serwis GitHub, czy jest nowsza wersja, i informuje cię o tym. Żadne dane o tobie nie są wysyłane.</string>
+    <string name="update_check_now">Sprawdź aktualizacje teraz</string>
+    <string name="update_checking">Sprawdzanie…</string>
+    <string name="update_newest">Masz najnowszą wersję.</string>
+    <string name="update_check_failed">GitHub nie odpowiedział. Spróbuj ponownie później.</string>
     <string name="general_screen_on">Nie wyłączaj ekranu</string>
     <string name="general_screen_on_desc">Ekran nie gaśnie, gdy masz połączenie i aplikacja jest otwarta. Podczas udostępniania lub oglądania transmisji i tak pozostaje włączony.</string>
     <string name="general_spacers">Pozwól dołączać do separatorów</string>

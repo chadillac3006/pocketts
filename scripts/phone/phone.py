@@ -230,12 +230,34 @@ class Phone:
                 f"cd $(mktemp -d) && javac --release 11 -d . {here}/Jack.java && $(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)d8 --output jack.zip *.class && "
                 f"adb -s {self.serial} push jack.zip /data/local/tmp/jack.zip", shell=True, capture_output=True, text=True).stderr or "ok"
             print("jack:", self.jack[-500:], flush=True)
-        said = self.sh(f"CLASSPATH=/data/local/tmp/jack.zip app_process / Jack {kind} {1 if come else 0}")
+        said = self.sh(f"su 1000 sh -c 'CLASSPATH=/data/local/tmp/jack.zip app_process / Jack {kind} {1 if come else 0}'")
         print("headset:", said.strip(), flush=True)
         return said
 
+    def socket(self):
+        """Gives the emulator a socket for a headset: its list of sound devices has none, so a longer one is laid over it."""
+        run("adb", "-s", self.serial, "root")
+        time.sleep(2)
+        at = "/vendor/etc/audio_policy_configuration.xml"
+        had = self.sh(f"cat {at}")
+        open(f"{OUT}/{self.name}-sound-before.xml", "w").write(had)
+        i = had.index('<module name="primary"')
+        now = had[i:]
+        now = now.replace("</devicePorts>", """<devicePort tagName="Wired Headset" type="AUDIO_DEVICE_OUT_WIRED_HEADSET" role="sink"/>
+<devicePort tagName="Wired Headset Mic" type="AUDIO_DEVICE_IN_WIRED_HEADSET" role="source"/>
+</devicePorts>""", 1)
+        plays = re.search(r'sink="Speaker"\s+sources="([^"]+)"', now)[1]
+        now = re.sub(r'(sources="[^"]*Built-In Mic)', r"\1,Wired Headset Mic", now)
+        now = now.replace("</routes>", f'<route type="mix" sink="Wired Headset" sources="{plays}"/>\n</routes>', 1)
+        open("socket.xml", "w").write(had[:i] + now)
+        run("adb", "-s", self.serial, "push", "socket.xml", "/data/local/tmp/socket.xml")
+        said = self.sh(f"setenforce 0; chmod 644 /data/local/tmp/socket.xml; chcon u:object_r:vendor_configs_file:s0 /data/local/tmp/socket.xml; mount -o bind /data/local/tmp/socket.xml {at} && setprop ctl.restart audioserver; grep -c 'Wired Headset' {at}")
+        print("socket:", said.strip(), flush=True)
+        time.sleep(8)
+
     def probe(self):
         """What this emulator has to play and record with."""
+        self.socket()
         said = [self.sh("dumpsys media.audio_policy", timeout=90), self.sh("cmd audio help"), self.headset(True), self.sh("dumpsys media.audio_policy | head -120", timeout=90), self.headset(False)]
         open(f"{OUT}/{self.name}-probe.txt", "w").write("\n=====\n".join(said))
 

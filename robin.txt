@@ -1,0 +1,52 @@
+connected
+came Robin Default Channel
+updated Robin {client_servergroups=6}
+updated Robin {client_talk_power=75}
+came Jamie Default Channel
+text Robin|2|Hello Jamie, can you read this?
+text Jamie|2|Loud and clear
+text Robin|1|Only for you
+text Jamie|1|Got it
+poke Jamie|Knock knock
+updated Jamie {client_input_muted=1}
+updated Jamie {client_output_muted=1}
+updated Jamie {client_output_muted=0}
+updated Jamie {client_input_muted=0}
+updated Jamie {client_input_muted=1}
+updated Jamie {client_input_muted=0}
+text Robin|1|Are you still there?
+voice Jamie 101
+voice Jamie 1169
+voice Jamie 100
+updated Jamie {client_is_streaming=1}
+stream-on Jamie {clid=2, name=Jamie, type=1, access=1, mode=1, bitrate=2500, viewer_limit=0, audio=0}
+updated Jamie {client_is_streaming=0}
+stream-off
+moved Jamie Den
+left Jamie 3
+came Jamie Den
+where Robin@Default Channel;Jamie@Den
+where Robin@Default Channel;Jamie@Den
+moved Jamie Default Channel
+left Jamie 8
+came Jamie Den
+left Jamie 8
+came Jamie Default Channel
+moved Jamie Den
+left Jamie 8
+came Jamie Den
+left Jamie 8
+came Jamie Default Channel
+moved Jamie Vault
+where Robin@Default Channel;Jamie@Vault
+left Jamie 8
+came Jamie Vault
+updated Jamie {client_servergroups=6}
+updated Jamie {client_talk_power=75}
+left Jamie 8
+came Jamie Arena
+left Jamie 8
+came Jamie Vault
+left Jamie 8
+left Robin 8
+gone left

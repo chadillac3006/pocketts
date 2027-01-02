@@ -3,11 +3,14 @@ package io.github.korppujauho.pocketts
 import android.app.NotificationManager
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import io.github.korppujauho.pocketts.ui.PocketTsTheme
 import io.github.korppujauho.pocketts.ui.ServerActions
 import io.github.korppujauho.pocketts.ui.ServerScreen
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -43,6 +46,8 @@ class MessageNotificationTest {
         assertEquals(0, notifications.activeNotifications.size)
     }
 
+    private fun settingsOpen() = compose.onAllNodesWithText("Playback").fetchSemanticsNodes().isNotEmpty()
+
     @Test
     fun theChatComesInPlaceOfTheSettings() {
         var shown = 0
@@ -50,12 +55,12 @@ class MessageNotificationTest {
             override fun chatShown() { shown++ }
         }
         val state = mutableStateOf(Example.chatState())
-        compose.setContent { PocketTsTheme { ServerScreen(state.value, actions, startSettings = 0, voices = Example.voices()) } }
+        compose.setContent { PocketTsTheme { ServerScreen(state.value, actions, startSettings = 0, settingsActions = Example.noSettings, voices = Example.voices()) } }
         compose.onNodeWithText("Psst", substring = true).assertDoesNotExist()
-        compose.onNodeWithText("Playback").assertExists()
+        assertTrue(settingsOpen())
         state.value = state.value.copy(chatWanted = "robin=")
         compose.onNodeWithText("Psst", substring = true).assertExists()
-        compose.onNodeWithText("Playback").assertDoesNotExist()
+        assertFalse(settingsOpen())
         assertEquals(1, shown)
     }
 }

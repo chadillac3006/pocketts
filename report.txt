@@ -1,0 +1,34 @@
+33 of 33 passed
+ok   opens for the first time
+ok   connects and shows the channel and Robin
+ok   the ping is in the channel list  — ⁦3 ms⁩
+ok   a channel message arrives and one goes out
+ok   a private message from Robin opens its own tab
+ok   a poke shows, and goes away
+ok   Robin's window: volume, connection, poke
+ok   microphone and sound buttons reach the server
+ok   the Quick Settings buttons work over another app
+ok   a private message while another app is open: a notification, and a tap on it opens the chat
+ok   Robin talks and Jamie's phone shows it
+ok   push-to-talk: Robin hears Jamie  — voice Jamie 100
+ok   another app in front, then the screen off: heard both ways  — voice Jamie 1292
+ok   the talk button over another app  — voice Jamie 100
+ok   every settings tab opens
+ok   About shows this version  — the newest version
+ok   the debug log can be turned on
+ok   the share window has size, frame rate, bitrate and viewers
+ok   sharing the camera starts and stops
+ok   the phone sideways and back
+ok   a short outage: the same connection goes on
+ok   a long outage: back in the same channel, with the same name  — where Robin@Default Channel;Jamie@Den
+ok   a channel chosen in the list is where connecting goes  — came Jamie Den
+ok   no longer chosen: the server's default channel; or the last one, if that's wanted  — came Jamie Den
+ok   a chosen channel that's gone is said, and nothing else happens  — came Jamie Default Channel
+ok   chosen with a password, and by a favourite  — came Jamie Vault
+ok   a channel's files: a guest is told that the server says no
+ok   a channel's files: a folder, a file sent there, and saved again
+ok   a TeamSpeak link: asked about, then straight into its channel  — came Jamie Arena
+ok   leaving tells the server
+ok   opened again and swiped away: the server is told  — from 0.7 in 90 ms
+ok   phone: no crash, no hang on Android 17 (API 37.2)
+ok   phone: Android 17's strict rules for sound held nothing back

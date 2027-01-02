@@ -1,0 +1,170 @@
+--------- beginning of main
+01-02 13:32:36.444 I/Teamsheep( 5639): Started 0.1.0-test4 on Google sdk_gphone64_x86_64, Android 17
+01-02 13:32:37.367 I/Teamsheep( 5639): Update check: latest is 0.1.0-test3
+01-02 13:32:37.395 I/Teamsheep( 5639): Made a new identity (security level 13)
+01-02 13:32:37.957 I/Teamsheep( 5639): Started in 1699 ms
+01-02 13:32:41.850 I/Teamsheep( 5639): Connecting to [server 1]:9987 (as typed)
+01-02 13:32:42.136 I/Teamsheep( 5639): Audio mode: call, call audio to type 2
+01-02 13:32:42.266 I/Teamsheep( 5639): Voices play from [person 1] (type 2, call)
+01-02 13:32:42.625 I/Teamsheep( 5639): Microphone on (echo true, noise true, gain false)
+01-02 13:32:42.756 I/Teamsheep( 5639): Connected, client id 3
+01-02 13:32:42.764 I/Teamsheep( 5639): Connected as client 3
+01-02 13:32:42.854 I/Teamsheep( 5639): Microphone: [person 1] (type 15)
+01-02 13:32:46.461 I/Teamsheep( 5639): Chat: a channel message arrived
+01-02 13:32:47.831 I/Teamsheep( 5639): Chat: a channel message sent
+01-02 13:32:48.866 I/Teamsheep( 5639): Chat: a private message arrived
+01-02 13:32:50.958 I/Teamsheep( 5639): Chat: a private message sent
+01-02 13:32:53.286 I/Teamsheep( 5639): Chat: a poke arrived
+01-02 13:33:04.930 I/Teamsheep( 5639): Microphone on (echo true, noise true, gain false)
+01-02 13:33:05.062 I/Teamsheep( 5639): Microphone: [person 1] (type 15)
+01-02 13:33:11.880 I/Teamsheep( 5639): Microphone on (echo true, noise true, gain false)
+01-02 13:33:12.007 I/Teamsheep( 5639): Microphone: [person 1] (type 15)
+01-02 13:33:18.625 I/Teamsheep( 5639): Chat: a private message arrived
+01-02 13:33:41.895 I/Teamsheep( 5639): Microphone in 30 s: loudest -72 dBFS, digital silence 29 %, voice sent 0 s
+01-02 13:34:11.959 I/Teamsheep( 5639): Microphone in 30 s: loudest -72 dBFS, digital silence 16 %, voice sent 22 s
+01-02 13:34:41.962 I/Teamsheep( 5639): Microphone in 30 s: loudest -72 dBFS, digital silence 26 %, voice sent 7 s
+01-02 13:34:58.721 I/Teamsheep( 5639): Update check: latest is 0.1.0-test3
+01-02 13:35:01.995 I/Teamsheep( 5639): Debug log on: 0.1.0-test4 on Google sdk_gphone64_x86_64, Android 17
+01-02 13:35:01.995 I/Teamsheep( 5639): Settings: activation PTT, echo cancellation true, call audio true, earpiece false, headphones true, loudspeaker refused false, noise removal true, AI noise removal false, gain control false, microphone 100 %, voice 0 dB, floating push-to-talk true, talk button off, headset button false, mute on calls true, relay false, relay only false, buttons UNDER_HEADER, theme auto, size 100 %
+01-02 13:35:11.965 I/Teamsheep( 5639): Microphone in 30 s: loudest -72 dBFS, digital silence 24 %, voice sent 0 s
+01-02 13:35:13.955 I/Teamsheep( 5639): [Streams] Camera 0 back 52° zoom 1.0-10.0
+01-02 13:35:13.962 I/Teamsheep( 5639): [Streams] Camera 1 front 66° zoom 1.0-12.9 (made of lens 4 front 66° zoom 1.0-8.0, lens 5 front 43° zoom 1.0-8.0)
+01-02 13:35:14.229 I/Teamsheep( 5639): [Streams] Share starting: CAMERA 1280x720, at most 720p, 30 fps, 2500 kbit/s
+01-02 13:35:14.244 I/Teamsheep( 5639): [Streams] Opening camera 1 (front, flash) at 1280x720, 7-30 fps
+01-02 13:35:14.270 I/Teamsheep( 5639): [Streams] Share live as [key]
+01-02 13:35:14.987 I/Teamsheep( 5639): Preview 720x1280
+01-02 13:35:25.957 I/Teamsheep( 5639): No network: waiting for one
+01-02 13:35:25.958 I/Teamsheep( 5639): Nothing heard from the server
+01-02 13:35:26.410 I/Teamsheep( 5639): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:27.411 I/Teamsheep( 5639): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:28.411 I/Teamsheep( 5639): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:28.845 I/Teamsheep( 5639): Another network: going on over it
+01-02 13:35:28.853 I/Teamsheep( 5639): On the new network after 8 ms
+01-02 13:35:28.885 I/Teamsheep( 5639): The server is heard again
+01-02 13:35:31.423 I/Teamsheep( 5639): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:31.461 I/Teamsheep( 5639): No network: waiting for one
+01-02 13:35:31.461 I/Teamsheep( 5639): Nothing heard from the server
+01-02 13:35:32.461 I/Teamsheep( 5639): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:33.462 I/Teamsheep( 5639): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:34.463 I/Teamsheep( 5639): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:35.464 I/Teamsheep( 5639): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:36.464 I/Teamsheep( 5639): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:37.465 I/Teamsheep( 5639): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:38.466 I/Teamsheep( 5639): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:39.466 I/Teamsheep( 5639): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:40.467 I/Teamsheep( 5639): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:41.468 I/Teamsheep( 5639): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:41.975 I/Teamsheep( 5639): Microphone in 30 s: loudest -72 dBFS, digital silence 9 %, voice sent 0 s
+01-02 13:35:42.468 I/Teamsheep( 5639): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:43.469 I/Teamsheep( 5639): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:44.470 I/Teamsheep( 5639): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:45.471 I/Teamsheep( 5639): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:46.472 I/Teamsheep( 5639): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:47.472 I/Teamsheep( 5639): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:48.473 I/Teamsheep( 5639): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:49.474 I/Teamsheep( 5639): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:50.474 I/Teamsheep( 5639): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:51.475 I/Teamsheep( 5639): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:52.476 I/Teamsheep( 5639): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:53.476 I/Teamsheep( 5639): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:54.477 I/Teamsheep( 5639): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:54.497 I/Teamsheep( 5639): Disconnected (LOST): Connection lost
+01-02 13:35:54.497 I/Teamsheep( 5639): Disconnected (LOST): [message]
+01-02 13:35:56.532 I/Teamsheep( 5639): Reconnecting (try 1)
+01-02 13:35:56.617 I/Teamsheep( 5639): Connecting to [server 1]:9987 (as typed)
+01-02 13:35:56.787 I/Teamsheep( 5639): Audio mode: call, call audio to type 2
+01-02 13:35:56.822 I/Teamsheep( 5639): Can't reach [server 1]:9987: java.net.ConnectException: failed to connect to /[address] (port 9987) from /[address] (port 33392): connect failed: ENETUNREACH (Network is unreachable)
+01-02 13:35:56.823 I/Teamsheep( 5639): Disconnected (CANT_CONNECT): [message]
+01-02 13:35:56.874 I/Teamsheep( 5639): Voices play from [person 1] (type 2, call)
+01-02 13:35:56.957 I/Teamsheep( 5639): Microphone on (echo true, noise true, gain false)
+01-02 13:36:01.303 I/Teamsheep( 5639): Reconnecting (try 2)
+01-02 13:36:01.363 I/Teamsheep( 5639): Connecting to [server 1]:9987 (as typed)
+01-02 13:36:01.501 I/Teamsheep( 5639): Audio mode: call, call audio to type 2
+01-02 13:36:01.511 I/Teamsheep( 5639): Can't reach [server 1]:9987: java.net.ConnectException: failed to connect to /[address] (port 9987) from /[address] (port 43201): connect failed: ENETUNREACH (Network is unreachable)
+01-02 13:36:01.512 I/Teamsheep( 5639): Disconnected (CANT_CONNECT): [message]
+01-02 13:36:01.576 I/Teamsheep( 5639): Voices play from [person 1] (type 2, call)
+01-02 13:36:01.638 I/Teamsheep( 5639): Microphone on (echo true, noise true, gain false)
+01-02 13:36:06.505 I/Teamsheep( 5639): Reconnecting (try 3)
+01-02 13:36:06.723 I/Teamsheep( 5639): Connecting to [server 1]:9987 (as typed)
+01-02 13:36:06.921 I/Teamsheep( 5639): Audio mode: call, call audio to type 2
+01-02 13:36:06.982 I/Teamsheep( 5639): Voices play from [person 1] (type 2, call)
+01-02 13:36:07.265 I/Teamsheep( 5639): Microphone on (echo true, noise true, gain false)
+01-02 13:36:07.480 I/Teamsheep( 5639): Microphone: [person 1] (type 15)
+01-02 13:36:08.060 I/Teamsheep( 5639): Connected, client id 4
+01-02 13:36:08.061 I/Teamsheep( 5639): Connected as client 4
+01-02 13:36:08.629 I/Teamsheep( 5639): Another network: going on over it
+01-02 13:36:13.630 I/Teamsheep( 5639): Chosen to join when connecting: [channel 1]
+01-02 13:36:17.459 I/Teamsheep( 5639): On the new network after 8829 ms
+01-02 13:36:18.123 I/Teamsheep( 5639): Disconnected (left)
+01-02 13:36:19.366 I/Teamsheep( 5639): Connecting to [server 1]:9987 (as typed)
+01-02 13:36:19.369 I/Teamsheep( 5639): Chat history: 5 lines from before
+01-02 13:36:19.701 I/Teamsheep( 5639): Audio mode: call, call audio to type 2
+01-02 13:36:19.765 I/Teamsheep( 5639): Voices play from [person 1] (type 2, call)
+01-02 13:36:19.801 I/Teamsheep( 5639): Microphone on (echo true, noise true, gain false)
+01-02 13:36:20.034 I/Teamsheep( 5639): Microphone: [person 1] (type 15)
+01-02 13:36:20.586 I/Teamsheep( 5639): Connected, client id 5
+01-02 13:36:20.587 I/Teamsheep( 5639): Connected as client 5
+01-02 13:36:26.578 I/Teamsheep( 5639): No channel chosen to join when connecting
+01-02 13:36:29.152 I/Teamsheep( 5639): Disconnected (left)
+01-02 13:36:30.369 I/Teamsheep( 5639): Connecting to [server 1]:9987 (as typed)
+01-02 13:36:30.377 I/Teamsheep( 5639): Chat history: 5 lines from before
+01-02 13:36:30.653 I/Teamsheep( 5639): Audio mode: call, call audio to type 2
+01-02 13:36:30.793 I/Teamsheep( 5639): Voices play from [person 1] (type 2, call)
+01-02 13:36:30.818 I/Teamsheep( 5639): Microphone on (echo true, noise true, gain false)
+01-02 13:36:31.025 I/Teamsheep( 5639): Microphone: [person 1] (type 15)
+01-02 13:36:31.479 I/Teamsheep( 5639): Connected, client id 6
+01-02 13:36:31.480 I/Teamsheep( 5639): Connected as client 6
+01-02 13:36:42.336 I/Teamsheep( 5639): Disconnected (left)
+01-02 13:36:43.593 I/Teamsheep( 5639): Connecting to [server 1]:9987 (as typed)
+01-02 13:36:43.607 I/Teamsheep( 5639): Chat history: 5 lines from before
+01-02 13:36:43.894 I/Teamsheep( 5639): Audio mode: call, call audio to type 2
+01-02 13:36:44.002 I/Teamsheep( 5639): Voices play from [person 1] (type 2, call)
+01-02 13:36:44.066 I/Teamsheep( 5639): Microphone on (echo true, noise true, gain false)
+01-02 13:36:44.332 I/Teamsheep( 5639): Microphone: [person 1] (type 15)
+01-02 13:36:44.644 I/Teamsheep( 5639): Connected, client id 7
+01-02 13:36:44.650 I/Teamsheep( 5639): Connected as client 7
+01-02 13:36:50.410 I/Teamsheep( 5639): Chosen to join when connecting: [channel 1]
+01-02 13:36:53.052 I/Teamsheep( 5639): Disconnected (left)
+01-02 13:36:56.166 I/Teamsheep( 5639): Connecting to [server 1]:9987 (as typed)
+01-02 13:36:56.176 I/Teamsheep( 5639): Chat history: 5 lines from before
+01-02 13:36:56.501 I/Teamsheep( 5639): Audio mode: call, call audio to type 2
+01-02 13:36:56.565 I/Teamsheep( 5639): Voices play from [person 1] (type 2, call)
+01-02 13:36:56.662 I/Teamsheep( 5639): Microphone on (echo true, noise true, gain false)
+01-02 13:36:56.845 I/Teamsheep( 5639): Microphone: [person 1] (type 15)
+01-02 13:36:57.132 I/Teamsheep( 5639): Connected, client id 8
+01-02 13:36:57.132 I/Teamsheep( 5639): Connected as client 8
+01-02 13:36:57.208 I/Teamsheep( 5639): The channel asked for wasn't joined
+01-02 13:37:10.275 I/Teamsheep( 5639): Chosen to join when connecting: [channel 2]
+01-02 13:37:17.170 I/Teamsheep( 5639): Disconnected (left)
+01-02 13:37:18.411 I/Teamsheep( 5639): Connecting to [server 1]:9987 (as typed)
+01-02 13:37:18.417 I/Teamsheep( 5639): Chat history: 5 lines from before
+01-02 13:37:18.566 I/Teamsheep( 5639): Audio mode: call, call audio to type 2
+01-02 13:37:18.624 I/Teamsheep( 5639): Voices play from [person 1] (type 2, call)
+01-02 13:37:18.911 I/Teamsheep( 5639): Microphone on (echo true, noise true, gain false)
+01-02 13:37:19.201 I/Teamsheep( 5639): Microphone: [person 1] (type 15)
+01-02 13:37:19.306 I/Teamsheep( 5639): Connected, client id 9
+01-02 13:37:19.307 I/Teamsheep( 5639): Connected as client 9
+01-02 13:37:28.249 I/Teamsheep( 5639): Making a folder: insufficient client permissions
+01-02 13:37:48.599 I/Teamsheep( 5639): Sent a file of 89 KB to the channel's files
+01-02 13:37:49.108 I/Teamsheep( 5639): Microphone in 30 s: loudest -72 dBFS, digital silence 13 %, voice sent 0 s
+01-02 13:37:57.634 I/Teamsheep( 5639): Saved a file of 89 KB from the channel's files
+01-02 13:38:02.476 I/Teamsheep( 5639): A TeamSpeak link was opened
+01-02 13:38:04.809 I/Teamsheep( 5639): Disconnected (left)
+01-02 13:38:05.387 I/Teamsheep( 5639): Connecting to [server 1]:9987 (as typed)
+01-02 13:38:05.391 I/Teamsheep( 5639): Chat history: 5 lines from before
+01-02 13:38:05.788 I/Teamsheep( 5639): Audio mode: call, call audio to type 2
+01-02 13:38:05.872 I/Teamsheep( 5639): Voices play from [person 1] (type 2, call)
+01-02 13:38:05.932 I/Teamsheep( 5639): Microphone on (echo true, noise true, gain false)
+01-02 13:38:06.100 I/Teamsheep( 5639): Microphone: [person 1] (type 15)
+01-02 13:38:06.633 I/Teamsheep( 5639): Connected, client id 10
+01-02 13:38:06.633 I/Teamsheep( 5639): Connected as client 10
+01-02 13:38:07.592 I/Teamsheep( 5639): Disconnected (left)
+01-02 13:38:08.762 I/Teamsheep( 5639): Connecting to [server 1]:9987 (as typed)
+01-02 13:38:08.784 I/Teamsheep( 5639): Chat history: 5 lines from before
+01-02 13:38:09.057 I/Teamsheep( 5639): Audio mode: call, call audio to type 2
+01-02 13:38:09.149 I/Teamsheep( 5639): Voices play from [person 1] (type 2, call)
+01-02 13:38:09.190 I/Teamsheep( 5639): Microphone on (echo true, noise true, gain false)
+01-02 13:38:09.360 I/Teamsheep( 5639): Microphone: [person 1] (type 15)
+01-02 13:38:09.760 I/Teamsheep( 5639): Connected, client id 11
+01-02 13:38:09.760 I/Teamsheep( 5639): Connected as client 11
+01-02 13:38:17.772 I/Teamsheep( 5639): Disconnected (left)

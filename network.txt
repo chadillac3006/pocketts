@@ -1,0 +1,9 @@
+ServerTest > anotherNetworkIsntNoticed() STANDARD_OUT
+    Answer 1 after 4 ms
+    Answer 2 after 2 ms
+    Answer 3 after 1 ms
+    [a] On the new network after 8095 ms
+    Answer 4 after 1 ms
+    Answer 5 after 2 ms
+    Answer 6 after 3 ms
+    Silences: []

@@ -1,0 +1,568 @@
+01-02 13:32:34.773   674   740 I sysui_multi_action: [757,1243,758,4,806,io.github.chadillac3006.teamsheep,1241,android.permission.POST_NOTIFICATIONS]
+01-02 13:32:34.773   674   740 I sysui_multi_action: [757,1243,758,4,806,io.github.chadillac3006.teamsheep,1241,android.permission.ACCESS_LOCAL_NETWORK]
+01-02 13:32:34.773   674   740 I sysui_multi_action: [757,1243,758,4,806,io.github.chadillac3006.teamsheep,1241,android.permission.CAMERA]
+01-02 13:32:34.773   674   740 I sysui_multi_action: [757,1243,758,4,806,io.github.chadillac3006.teamsheep,1241,android.permission.RECORD_AUDIO]
+01-02 13:32:34.813   674   674 I notification_cancel_all: [1000,674,io.github.chadillac3006.teamsheep,0,0,0,5,NULL]
+01-02 13:32:36.163   674  1380 I wm_create_activity: [0,220252649,9,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,NULL,NULL,NULL,268435456]
+01-02 13:32:36.189   674   707 I am_proc_start: [0,5639,10237,io.github.chadillac3006.teamsheep,next-top-activity,{io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity}]
+01-02 13:32:36.226   674  1158 I am_proc_bound: [0,5639,io.github.chadillac3006.teamsheep]
+01-02 13:32:36.312   674  1158 I wm_restart_activity: [0,220252649,9,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity]
+01-02 13:32:36.313   674  1158 I wm_set_resumed_activity: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,realStartActivityLocked - onActivityStateChanged]
+01-02 13:32:36.464  5639  5639 I wm_on_create_called: [220252649,io.github.korppujauho.pocketts.MainActivity,performCreate,35]
+01-02 13:32:36.464  5639  5639 I wm_on_start_called: [220252649,io.github.korppujauho.pocketts.MainActivity,handleStartActivity,0]
+01-02 13:32:36.474  5639  5639 I wm_on_resume_called: [220252649,io.github.korppujauho.pocketts.MainActivity,RESUME_ACTIVITY,9]
+01-02 13:32:37.196  5639  5639 I wm_on_top_resumed_gained_called: [220252649,io.github.korppujauho.pocketts.MainActivity,topStateChangedWhenResumed]
+01-02 13:32:37.427   674   701 I input_focus: [Focus request 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:32:37.958   674   697 I sysui_multi_action: [319,265,321,238,322,1799,325,206,757,761,758,7,759,1,806,io.github.chadillac3006.teamsheep,871,io.github.korppujauho.pocketts.MainActivity,904,com.android.shell,905,0,945,67,1320,4,1321,4]
+01-02 13:32:37.959   674   697 I wm_activity_launch_time: [0,220252649,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,1799]
+01-02 13:32:38.101   674   797 I input_focus: [Focus entering 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:32:38.103  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:32:40.262   674   700 I wm_set_resumed_activity: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,setFocusedTask-alreadyTop]
+01-02 13:32:40.705   674   700 I wm_set_resumed_activity: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,setFocusedTask-alreadyTop]
+01-02 13:32:41.708   674   797 I input_interaction: Interaction with: [6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:32:41.978   674  1380 I sysui_multi_action: [757,856,758,1,806,io.github.chadillac3006.teamsheep,857,connection,858,2]
+01-02 13:32:41.981   674  1158 I am_foreground_service_start: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.ConnectionService,1,PROC_STATE_TOP,36,36,0,0,0,1,UNKNOWN,130]
+01-02 13:32:41.985   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),0,1]
+01-02 13:32:42.252   674   674 I sysui_multi_action: [757,1501,758,1,793,268,794,0,795,268,796,1,806,io.github.chadillac3006.teamsheep,857,connection,858,2,947,0,1500,0,1688,1]
+01-02 13:32:42.252   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:32:42.978   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),1,1]
+01-02 13:32:43.229   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:32:47.118   674   700 I wm_set_resumed_activity: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,setFocusedTask-alreadyTop]
+01-02 13:32:50.304   674   700 I wm_set_resumed_activity: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,setFocusedTask-alreadyTop]
+01-02 13:32:55.228   674   701 I input_focus: [Focus request 178498c io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:32:55.273   674   797 I input_focus: [Focus leaving 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:32:55.555  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:32:55.628   674   797 I input_focus: [Focus entering 178498c io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:32:55.768  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:32:57.928   674   797 I input_interaction: Interaction with: [178498c io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:32:58.056   674   701 I input_focus: [Focus request 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:32:58.082   674   701 I input_focus: [Focus request c36478f io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:32:58.097   674   797 I input_focus: [Focus entering 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=setFocusedWindow]
+01-02 13:32:58.126   674   797 I input_focus: [Focus leaving 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:32:58.328  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:32:58.328  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:32:58.406   674   797 I input_focus: [Focus entering c36478f io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:32:58.406  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:32:58.892   674   700 I wm_set_resumed_activity: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,setFocusedTask-alreadyTop]
+01-02 13:32:59.744   674   797 I input_interaction: Interaction with: [c36478f io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:33:00.271   674   701 I input_focus: [Focus request 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:33:00.413   674   797 I input_focus: [Focus entering 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=setFocusedWindow]
+01-02 13:33:00.413  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:33:01.161   674   797 I input_interaction: Interaction with: [6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:33:01.298   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),1,1]
+01-02 13:33:01.564   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:33:02.440   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),1,1]
+01-02 13:33:02.725   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:33:03.657   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),1,1]
+01-02 13:33:03.914   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:33:04.840   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),1,1]
+01-02 13:33:05.093   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:33:06.186   674   698 I wm_pause_activity: [0,220252649,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,userLeaving=true,pauseBackTasks]
+01-02 13:33:06.188  5639  5639 I wm_on_top_resumed_lost_called: [220252649,io.github.korppujauho.pocketts.MainActivity,topStateChangedWhenResumed]
+01-02 13:33:06.188  5639  5639 I wm_on_paused_called: [220252649,io.github.korppujauho.pocketts.MainActivity,performPause,0]
+01-02 13:33:06.190   674  1198 I wm_add_to_stopping: [0,220252649,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,makeInvisible]
+01-02 13:33:06.223   674   797 I input_focus: [Focus leaving 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:33:06.223  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:33:08.644   674   700 I wm_stop_activity: [0,220252649,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity]
+01-02 13:33:08.749  5639  5639 I wm_on_stop_called: [220252649,io.github.korppujauho.pocketts.MainActivity,STOP_ACTIVITY_ITEM,0]
+01-02 13:33:10.609  1172  1172 I sysui_multi_action: [757,925,758,4,759,268,806,io.github.chadillac3006.teamsheep,871,io.github.korppujauho.pocketts.MicTile,927,1,928,1,1592,0]
+01-02 13:33:10.640   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),1,1]
+01-02 13:33:10.893   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:33:11.801  1172  1172 I sysui_multi_action: [757,925,758,4,759,268,806,io.github.chadillac3006.teamsheep,871,io.github.korppujauho.pocketts.MicTile,927,1,928,0,1592,0]
+01-02 13:33:11.856   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),1,1]
+01-02 13:33:12.111   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:33:12.179   674  1198 I wm_new_intent: [0,220252649,9,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,NULL,NULL,NULL,268435456]
+01-02 13:33:12.192   674  2288 I wm_set_resumed_activity: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,resumeTopActivity - onActivityStateChanged]
+01-02 13:33:12.202   674  2288 I wm_resume_activity: [0,220252649,9,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity]
+01-02 13:33:12.209  5639  5639 I wm_on_restart_called: [220252649,io.github.korppujauho.pocketts.MainActivity,performRestart,0]
+01-02 13:33:12.210  5639  5639 I wm_on_start_called: [220252649,io.github.korppujauho.pocketts.MainActivity,handleStartActivity,0]
+01-02 13:33:12.210  5639  5639 I wm_on_resume_called: [220252649,io.github.korppujauho.pocketts.MainActivity,RESUME_ACTIVITY,0]
+01-02 13:33:12.210  5639  5639 I wm_on_top_resumed_gained_called: [220252649,io.github.korppujauho.pocketts.MainActivity,topStateChangedWhenResumed]
+01-02 13:33:12.947   674   701 I input_focus: [Focus request 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:33:12.970   674   697 I sysui_multi_action: [319,49,321,35,322,784,325,242,757,761,758,9,759,4,806,io.github.chadillac3006.teamsheep,871,io.github.korppujauho.pocketts.MainActivity,904,com.android.shell,905,0,1320,4,1321,4]
+01-02 13:33:13.183   674   797 I input_focus: [Focus entering 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=setFocusedWindow]
+01-02 13:33:13.183  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:33:15.219   674   698 I wm_pause_activity: [0,220252649,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,userLeaving=true,pauseBackTasks]
+01-02 13:33:15.223  5639  5639 I wm_on_top_resumed_lost_called: [220252649,io.github.korppujauho.pocketts.MainActivity,topStateChangedWhenResumed]
+01-02 13:33:15.224  5639  5639 I wm_on_paused_called: [220252649,io.github.korppujauho.pocketts.MainActivity,performPause,0]
+01-02 13:33:15.227   674  1198 I wm_add_to_stopping: [0,220252649,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,makeInvisible]
+01-02 13:33:15.266   674   797 I input_focus: [Focus leaving 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:33:15.266  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:33:16.500   674   700 I wm_stop_activity: [0,220252649,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity]
+01-02 13:33:16.571  5639  5639 I wm_on_stop_called: [220252649,io.github.korppujauho.pocketts.MainActivity,STOP_ACTIVITY_ITEM,0]
+01-02 13:33:18.626   674   772 I sysui_multi_action: [757,856,758,1,806,io.github.chadillac3006.teamsheep,857,messages,858,4]
+01-02 13:33:18.633   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,100,NULL,0,Notification(channel=messages shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUTO_CANCEL color=0x00000000 vis=PRIVATE template=android.app.Notification$BigTextStyle),0,1]
+01-02 13:33:18.890   674   674 I sysui_multi_action: [757,1501,758,1,793,261,794,0,795,261,796,100,806,io.github.chadillac3006.teamsheep,857,messages,858,4,947,0,1500,0,1745,2098068913]
+01-02 13:33:18.895   674   674 I sysui_multi_action: [757,1501,758,1,793,266,794,0,795,266,796,100,806,io.github.chadillac3006.teamsheep,857,messages,858,4,947,0,1500,0,1688,1,1745,2098068913]
+01-02 13:33:18.895   674   674 I sysui_multi_action: [757,199,758,1,759,2,793,266,794,0,795,266,796,100,806,io.github.chadillac3006.teamsheep,857,messages,858,4,947,0,1500,0,1688,1,1745,2098068913]
+01-02 13:33:18.895   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|100|null|10237,0,1,0,0,0,1,1]
+01-02 13:33:20.809   674  2295 I sysui_multi_action: [757,128,758,1,793,38825,794,0,795,8956,796,1,798,1,806,io.github.chadillac3006.teamsheep,857,connection,858,2,947,0,1395,2,1500,8956,1688,1]
+01-02 13:33:20.809   674  2295 I notification_visibility: [0|io.github.chadillac3006.teamsheep|1|null|10237,1,38825,8956,0,1]
+01-02 13:33:21.850  1172  1172 I sysui_heads_up_status: [0|io.github.chadillac3006.teamsheep|100|null|10237,1]
+01-02 13:33:22.956   674  2026 I sysui_multi_action: [757,128,758,1,793,4326,794,0,795,4326,796,100,798,0,806,io.github.chadillac3006.teamsheep,857,messages,858,4,947,0,1395,3,1500,4060,1688,1,1745,2098068913]
+01-02 13:33:22.956   674  2026 I sysui_multi_action: [757,1501,758,1,793,4327,794,1,795,4327,796,100,806,io.github.chadillac3006.teamsheep,857,messages,858,4,947,0,1500,0,1688,1,1745,2098068913]
+01-02 13:33:22.956   674  2026 I notification_visibility: [0|io.github.chadillac3006.teamsheep|100|null|10237,1,4326,4326,0,0]
+01-02 13:33:25.247   674   772 I wm_new_intent: [0,220252649,9,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,NULL,NULL,NULL,268435456]
+01-02 13:33:25.255   674  2026 I sysui_multi_action: [757,128,758,4,793,6626,794,2300,795,6626,796,100,798,0,806,io.github.chadillac3006.teamsheep,857,messages,858,4,947,0,1395,3,1500,2299,1688,1,1745,2098068913]
+01-02 13:33:25.256   674  2026 I notification_clicked: [0|io.github.chadillac3006.teamsheep|100|null|10237,6626,6626,2300,0,3]
+01-02 13:33:25.257   674   674 I sysui_multi_action: [757,128,758,5,759,1,793,6628,794,2302,795,6628,796,100,798,0,806,io.github.chadillac3006.teamsheep,857,messages,858,4,947,0,1395,3,1500,2301,1688,1,1745,2098068913]
+01-02 13:33:25.258   674   674 I notification_canceled: [0|io.github.chadillac3006.teamsheep|100|null|10237,1,6628,6628,2302,0,3,NULL]
+01-02 13:33:25.262   674  2026 I wm_set_resumed_activity: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,resumeTopActivity - onActivityStateChanged]
+01-02 13:33:25.267   674  2026 I wm_resume_activity: [0,220252649,9,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity]
+01-02 13:33:25.276  5639  5639 I wm_on_restart_called: [220252649,io.github.korppujauho.pocketts.MainActivity,performRestart,0]
+01-02 13:33:25.276  5639  5639 I wm_on_start_called: [220252649,io.github.korppujauho.pocketts.MainActivity,handleStartActivity,0]
+01-02 13:33:25.280  5639  5639 I wm_on_resume_called: [220252649,io.github.korppujauho.pocketts.MainActivity,RESUME_ACTIVITY,4]
+01-02 13:33:25.281  5639  5639 I wm_on_top_resumed_gained_called: [220252649,io.github.korppujauho.pocketts.MainActivity,topStateChangedWhenResumed]
+01-02 13:33:25.833  1172  1172 I sysui_heads_up_status: [0|io.github.chadillac3006.teamsheep|100|null|10237,0]
+01-02 13:33:26.493   674   697 I sysui_multi_action: [319,1250,321,1170,322,734,325,255,757,761,758,9,759,2,806,io.github.chadillac3006.teamsheep,871,io.github.korppujauho.pocketts.MainActivity,904,com.android.shell,905,0,1320,4,1321,4]
+01-02 13:33:26.518   674   701 I input_focus: [Focus request 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:33:26.858   674   797 I input_focus: [Focus entering 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:33:26.864  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:33:27.778   674  2026 I sysui_multi_action: [757,128,758,2,793,45794,794,6969,795,15925,796,1,798,1,806,io.github.chadillac3006.teamsheep,857,connection,858,2,947,0,1395,3,1500,15925,1688,1]
+01-02 13:33:27.780   674  2026 I notification_visibility: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,45794,15925,0,1]
+01-02 13:33:28.675   674   797 I input_interaction: Interaction with: [6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:33:31.468   674   701 I input_focus: [Focus request e07482e io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:33:31.576   674   797 I input_focus: [Focus leaving 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:33:31.861  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:33:31.968   674   797 I input_focus: [Focus entering e07482e io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:33:32.045  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:33:32.855   674   797 I input_interaction: Interaction with: [e07482e io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:33:40.832   674   765 I wm_set_resumed_activity: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,setFocusedTask-alreadyTop]
+01-02 13:33:40.835   674   797 I input_interaction: Interaction with: [e07482e io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity], on displayId 0
+01-02 13:33:41.200   674   701 I input_focus: [Focus request 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:33:41.363   674   797 I input_focus: [Focus entering 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=setFocusedWindow]
+01-02 13:33:41.402  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:33:41.960   674   797 I input_interaction: Interaction with: [6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:33:44.934   674   701 I input_focus: [Focus request 7626147 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:33:45.069   674   797 I input_focus: [Focus leaving 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:33:45.194  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:33:45.299   674   797 I input_focus: [Focus entering 7626147 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:33:45.346  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:33:46.518   674   797 I input_interaction: Interaction with: [7626147 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:33:52.167   674  1158 I wm_set_resumed_activity: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,setFocusedTask-alreadyTop]
+01-02 13:33:52.167   674   797 I input_interaction: Interaction with: [7626147 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity], on displayId 0
+01-02 13:33:52.787   674   701 I input_focus: [Focus request 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:33:52.915   674   797 I input_focus: [Focus entering 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=setFocusedWindow]
+01-02 13:33:52.916  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:33:53.485   674   698 I wm_pause_activity: [0,220252649,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,userLeaving=true,pauseBackTasks]
+01-02 13:33:53.487  5639  5639 I wm_on_top_resumed_lost_called: [220252649,io.github.korppujauho.pocketts.MainActivity,topStateChangedWhenResumed]
+01-02 13:33:53.489  5639  5639 I wm_on_paused_called: [220252649,io.github.korppujauho.pocketts.MainActivity,performPause,0]
+01-02 13:33:53.492   674  1158 I wm_add_to_stopping: [0,220252649,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,makeInvisible]
+01-02 13:33:53.539   674   797 I input_focus: [Focus leaving 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:33:53.539  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:33:54.797   674   700 I wm_stop_activity: [0,220252649,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity]
+01-02 13:33:54.929  5639  5639 I wm_on_stop_called: [220252649,io.github.korppujauho.pocketts.MainActivity,STOP_ACTIVITY_ITEM,0]
+01-02 13:34:09.389   674  2038 I wm_new_intent: [0,220252649,9,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,NULL,NULL,NULL,268435456]
+01-02 13:34:09.440   674  2300 I wm_set_resumed_activity: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,resumeTopActivity - onActivityStateChanged]
+01-02 13:34:09.446   674  2300 I wm_resume_activity: [0,220252649,9,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity]
+01-02 13:34:09.468  5639  5639 I wm_on_restart_called: [220252649,io.github.korppujauho.pocketts.MainActivity,performRestart,0]
+01-02 13:34:09.468  5639  5639 I wm_on_start_called: [220252649,io.github.korppujauho.pocketts.MainActivity,handleStartActivity,0]
+01-02 13:34:09.469  5639  5639 I wm_on_resume_called: [220252649,io.github.korppujauho.pocketts.MainActivity,RESUME_ACTIVITY,1]
+01-02 13:34:09.470  5639  5639 I wm_on_top_resumed_gained_called: [220252649,io.github.korppujauho.pocketts.MainActivity,topStateChangedWhenResumed]
+01-02 13:34:09.560   674   701 I input_focus: [Focus request 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:34:10.072   674   697 I sysui_multi_action: [319,389,321,289,322,654,325,299,757,761,758,9,759,4,806,io.github.chadillac3006.teamsheep,871,io.github.korppujauho.pocketts.MainActivity,904,com.android.shell,905,0,1320,4,1321,4]
+01-02 13:34:10.262   674   797 I input_focus: [Focus entering 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:34:10.265  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:34:11.742   674   797 I input_interaction: Interaction with: [6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:34:12.108   674   701 I input_focus: [Focus request f940123 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:34:12.212   674   797 I input_focus: [Focus leaving 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:34:12.363  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:34:12.488   674   797 I input_focus: [Focus entering f940123 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:34:12.615  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:34:13.553   674   797 I input_interaction: Interaction with: [f940123 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:34:18.135   674   765 I wm_set_resumed_activity: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,setFocusedTask-alreadyTop]
+01-02 13:34:18.135   674   797 I input_interaction: Interaction with: [f940123 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity], on displayId 0
+01-02 13:34:18.611   674   701 I input_focus: [Focus request 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:34:18.776   674   797 I input_focus: [Focus entering 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=setFocusedWindow]
+01-02 13:34:18.777  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:34:19.647   674   797 I input_interaction: Interaction with: [6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:34:20.057   674   701 I input_focus: [Focus request 586222 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:34:20.199   674   797 I input_focus: [Focus leaving 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:34:20.328  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:34:20.471   674   797 I input_focus: [Focus entering 586222 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:34:20.590  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:34:21.288   674   797 I input_interaction: Interaction with: [586222 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:34:25.737   674   772 I wm_set_resumed_activity: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,setFocusedTask-alreadyTop]
+01-02 13:34:25.739   674   797 I input_interaction: Interaction with: [586222 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity], on displayId 0
+01-02 13:34:25.772   674   701 I input_focus: [Focus request 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:34:25.886   674   797 I input_focus: [Focus entering 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=setFocusedWindow]
+01-02 13:34:25.886  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:34:26.466   674   698 I wm_pause_activity: [0,220252649,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,userLeaving=true,pauseBackTasks]
+01-02 13:34:26.476  5639  5639 I wm_on_top_resumed_lost_called: [220252649,io.github.korppujauho.pocketts.MainActivity,topStateChangedWhenResumed]
+01-02 13:34:26.477  5639  5639 I wm_on_paused_called: [220252649,io.github.korppujauho.pocketts.MainActivity,performPause,0]
+01-02 13:34:26.480   674  1628 I wm_add_to_stopping: [0,220252649,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,makeInvisible]
+01-02 13:34:26.510   674   797 I input_focus: [Focus leaving 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:34:26.510  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:34:27.774   674   700 I wm_stop_activity: [0,220252649,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity]
+01-02 13:34:27.890  5639  5639 I wm_on_stop_called: [220252649,io.github.korppujauho.pocketts.MainActivity,STOP_ACTIVITY_ITEM,27]
+01-02 13:34:28.537   674   700 I sysui_multi_action: [757,856,758,1,806,android,857,com.android.server.wm.AlertWindowNotification - io.github.chadillac3006.teamsheep,858,1]
+01-02 13:34:28.572   674   674 I notification_enqueue: [1000,674,android,0,com.android.server.wm.AlertWindowNotification - io.github.chadillac3006.teamsheep,0,Notification(channel=com.android.server.wm.AlertWindowNotification - io.github.chadillac3006.teamsheep shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|LOCAL_ONLY|CAN_COLORIZE color=0x00000000 vis=PRIVATE template=android.app.Notification$BigTextStyle),0,1]
+01-02 13:34:28.823   674   674 I sysui_multi_action: [757,1501,758,1,793,252,794,0,795,252,796,0,797,com.android.server.wm.AlertWindowNotification - io.github.chadillac3006.teamsheep,806,android,857,com.android.server.wm.Alert-355c245e,858,1,947,0,1500,0,1745,2098068913]
+01-02 13:34:28.824   674   674 I notification_alert: [0|android|0|com.android.server.wm.AlertWindowNotification - io.github.chadillac3006.teamsheep|1000,0,0,0,0,0,1,1]
+01-02 13:34:29.890   674   797 I input_interaction: Interaction with: [6e3f384 io.github.chadillac3006.teamsheep,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:34:32.231   674  2297 I wm_new_intent: [0,220252649,9,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,NULL,NULL,NULL,268435456]
+01-02 13:34:32.236   674   765 I wm_set_resumed_activity: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,resumeTopActivity - onActivityStateChanged]
+01-02 13:34:32.237   674   765 I wm_resume_activity: [0,220252649,9,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity]
+01-02 13:34:32.238  5639  5639 I wm_on_restart_called: [220252649,io.github.korppujauho.pocketts.MainActivity,performRestart,0]
+01-02 13:34:32.238  5639  5639 I wm_on_start_called: [220252649,io.github.korppujauho.pocketts.MainActivity,handleStartActivity,0]
+01-02 13:34:32.238  5639  5639 I wm_on_resume_called: [220252649,io.github.korppujauho.pocketts.MainActivity,RESUME_ACTIVITY,0]
+01-02 13:34:32.238  5639  5639 I wm_on_top_resumed_gained_called: [220252649,io.github.korppujauho.pocketts.MainActivity,topStateChangedWhenResumed]
+01-02 13:34:32.262   674   701 I input_focus: [Focus request 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:34:32.345   674   697 I sysui_multi_action: [319,13,321,10,322,116,325,322,757,761,758,9,759,4,806,io.github.chadillac3006.teamsheep,871,io.github.korppujauho.pocketts.MainActivity,904,com.android.shell,905,0,1320,4,1321,4]
+01-02 13:34:32.357   674   700 I sysui_multi_action: [757,856,758,2,806,android,857,com.android.server.wm.AlertWindowNotification - io.github.chadillac3006.teamsheep,858,1]
+01-02 13:34:32.358   674   674 I sysui_multi_action: [757,128,758,5,759,8,793,3783,794,0,795,3783,796,0,797,com.android.server.wm.AlertWindowNotification - io.github.chadillac3006.teamsheep,806,android,857,com.android.server.wm.Alert-355c245e,858,1,947,0,1500,3531,1688,1,1745,2098068913]
+01-02 13:34:32.358   674   674 I notification_canceled: [0|android|0|com.android.server.wm.AlertWindowNotification - io.github.chadillac3006.teamsheep|1000,8,3783,3783,0,-1,-1,NULL]
+01-02 13:34:32.517   674   797 I input_focus: [Focus entering 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:34:32.517  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:34:34.050   674   797 I input_interaction: Interaction with: [6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:34:34.457   674   701 I input_focus: [Focus request 3b0dc21 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:34:34.568   674   797 I input_focus: [Focus leaving 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:34:34.747  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:34:34.893   674   797 I input_focus: [Focus entering 3b0dc21 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:34:35.044  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:34:35.992   674   797 I input_interaction: Interaction with: [3b0dc21 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:34:40.542   674  1199 I wm_set_resumed_activity: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,setFocusedTask-alreadyTop]
+01-02 13:34:40.542   674   797 I input_interaction: Interaction with: [3b0dc21 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity], on displayId 0
+01-02 13:34:40.592   674   701 I input_focus: [Focus request 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:34:40.734   674   797 I input_focus: [Focus entering 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=setFocusedWindow]
+01-02 13:34:40.735  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:34:41.606   674   797 I input_interaction: Interaction with: [6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:34:42.045   674   701 I input_focus: [Focus request 2f5af5b io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:34:42.104   674   797 I input_focus: [Focus leaving 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:34:42.449  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:34:42.604   674   797 I input_focus: [Focus entering 2f5af5b io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:34:42.767  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:34:43.836   674   797 I input_interaction: Interaction with: [2f5af5b io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:34:55.101   674   701 I input_focus: [Focus request 9dc4731 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:34:55.217   674   797 I input_focus: [Focus leaving 2f5af5b io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:34:55.621  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:34:55.830   674   797 I input_focus: [Focus entering 9dc4731 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:34:56.266  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:34:57.467   674   797 I input_interaction: Interaction with: [9dc4731 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:35:00.026   674  2293 I wm_set_resumed_activity: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,setFocusedTask-alreadyTop]
+01-02 13:35:00.027   674   797 I input_interaction: Interaction with: [9dc4731 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity], on displayId 0
+01-02 13:35:00.053   674   701 I input_focus: [Focus request 2f5af5b io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:35:00.115   674   797 I input_focus: [Focus entering 2f5af5b io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=setFocusedWindow]
+01-02 13:35:00.115  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:35:01.330   674   797 I input_interaction: Interaction with: [2f5af5b io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:35:02.396   674  2299 I wm_set_resumed_activity: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,setFocusedTask-alreadyTop]
+01-02 13:35:02.396   674   797 I input_interaction: Interaction with: [2f5af5b io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity], on displayId 0
+01-02 13:35:02.659   674   701 I input_focus: [Focus request 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:35:02.763   674   797 I input_focus: [Focus entering 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=setFocusedWindow]
+01-02 13:35:02.765  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:35:03.658   674   797 I input_interaction: Interaction with: [6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:35:03.936   674   701 I input_focus: [Focus request d9cbe28 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:35:04.042   674   797 I input_focus: [Focus leaving 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:35:04.264  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:35:04.530   674   797 I input_focus: [Focus entering d9cbe28 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:35:04.614  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:35:05.196   674   797 I input_interaction: Interaction with: [d9cbe28 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:35:10.973   674   701 I input_focus: [Focus request 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:35:11.079   674   797 I input_focus: [Focus entering 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=setFocusedWindow]
+01-02 13:35:11.079  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:35:11.892   674   797 I input_interaction: Interaction with: [6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:35:12.177   674   701 I input_focus: [Focus request 7556adf io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:35:12.248   674   797 I input_focus: [Focus leaving 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:35:12.511  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:35:12.716   674   797 I input_focus: [Focus entering 7556adf io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:35:12.730  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:35:13.655   674   797 I input_interaction: Interaction with: [7556adf io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:35:14.020   674   701 I input_focus: [Focus request 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:35:14.041   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),1,1]
+01-02 13:35:14.210   674   797 I input_focus: [Focus entering 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=setFocusedWindow]
+01-02 13:35:14.211  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:35:14.258   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),1,1]
+01-02 13:35:14.311   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:35:14.523   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:35:20.372   674   797 I input_interaction: Interaction with: [6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:35:21.237   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),1,1]
+01-02 13:35:21.492   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:35:54.533   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),1,1]
+01-02 13:35:54.826   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:35:56.639   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),1,1]
+01-02 13:35:56.891   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:35:57.337   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),1,1]
+01-02 13:35:57.598   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:36:01.429   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),1,1]
+01-02 13:36:01.684   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:36:02.122   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),1,1]
+01-02 13:36:02.383   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:36:06.715   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),1,1]
+01-02 13:36:06.991   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:36:08.157   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),1,1]
+01-02 13:36:08.430   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:36:11.958   674   701 I input_focus: [Focus request ab64804 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:36:12.026   674   797 I input_focus: [Focus leaving 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:36:12.278  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:36:12.460   674   797 I input_focus: [Focus entering ab64804 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:36:12.571  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:36:13.523   674   797 I input_interaction: Interaction with: [ab64804 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:36:15.745   674   701 I input_focus: [Focus request 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:36:15.802   674   797 I input_focus: [Focus entering 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=setFocusedWindow]
+01-02 13:36:15.804  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:36:16.775   674   797 I input_interaction: Interaction with: [6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:36:18.557   674  2300 I am_foreground_service_stop: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.ConnectionService,1,PROC_STATE_TOP,36,0,0,0,216578,1,STOP_SERVICE,130]
+01-02 13:36:18.560   674   674 I sysui_multi_action: [757,128,758,5,759,8,793,216576,794,177751,795,10409,796,1,806,io.github.chadillac3006.teamsheep,857,connection,858,2,947,0,1500,10409,1688,1]
+01-02 13:36:18.560   674   674 I notification_canceled: [0|io.github.chadillac3006.teamsheep|1|null|10237,8,216576,10409,177751,-1,-1,NULL]
+01-02 13:36:19.363   674  2298 I am_foreground_service_start: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.ConnectionService,1,PROC_STATE_TOP,36,36,0,0,0,1,UNKNOWN,130]
+01-02 13:36:19.367   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),0,1]
+01-02 13:36:19.618   674   674 I sysui_multi_action: [757,1501,758,1,793,254,794,0,795,254,796,1,806,io.github.chadillac3006.teamsheep,857,connection,858,2,947,0,1500,0]
+01-02 13:36:19.619   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:36:20.649   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),1,1]
+01-02 13:36:20.903   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:36:24.742   674   701 I input_focus: [Focus request 2cf1b86 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:36:24.863   674   797 I input_focus: [Focus leaving 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NOT_VISIBLE]
+01-02 13:36:25.040  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:36:25.147   674   797 I input_focus: [Focus entering 2cf1b86 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:36:25.222  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:36:26.464   674   797 I input_interaction: Interaction with: [2cf1b86 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:36:28.131   674   701 I input_focus: [Focus request 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:36:28.281   674   797 I input_focus: [Focus entering 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=setFocusedWindow]
+01-02 13:36:28.281  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:36:28.924   674   797 I input_interaction: Interaction with: [6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:36:29.563   674   772 I am_foreground_service_stop: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.ConnectionService,1,PROC_STATE_TOP,36,0,0,0,10200,1,STOP_SERVICE,130]
+01-02 13:36:29.566   674   674 I sysui_multi_action: [757,128,758,5,759,8,793,10202,794,0,795,8918,796,1,806,io.github.chadillac3006.teamsheep,857,connection,858,2,947,0,1500,8918,1688,1]
+01-02 13:36:29.569   674   674 I notification_canceled: [0|io.github.chadillac3006.teamsheep|1|null|10237,8,10202,8918,0,-1,-1,NULL]
+01-02 13:36:30.395   674   772 I am_foreground_service_start: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.ConnectionService,1,PROC_STATE_TOP,36,36,0,0,0,1,UNKNOWN,130]
+01-02 13:36:30.397   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),0,1]
+01-02 13:36:30.647   674   674 I sysui_multi_action: [757,1501,758,1,793,251,794,0,795,251,796,1,806,io.github.chadillac3006.teamsheep,857,connection,858,2,947,0,1500,0]
+01-02 13:36:30.648   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:36:31.612   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),1,1]
+01-02 13:36:31.863   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:36:35.178   674   701 I input_focus: [Focus request 10532c1 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:36:35.235   674   797 I input_focus: [Focus leaving 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:36:35.598  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:36:35.723   674   797 I input_focus: [Focus entering 10532c1 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:36:35.792  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:36:36.720   674   797 I input_interaction: Interaction with: [10532c1 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:36:40.074   674  2293 I wm_set_resumed_activity: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,setFocusedTask-alreadyTop]
+01-02 13:36:40.075   674   797 I input_interaction: Interaction with: [10532c1 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity], on displayId 0
+01-02 13:36:40.097   674   701 I input_focus: [Focus request 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:36:40.228   674   797 I input_focus: [Focus entering 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=setFocusedWindow]
+01-02 13:36:40.229  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:36:40.916   674   797 I input_interaction: Interaction with: [6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:36:42.726   674  1044 I am_foreground_service_stop: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.ConnectionService,1,PROC_STATE_TOP,36,0,0,0,12330,1,STOP_SERVICE,130]
+01-02 13:36:42.730   674   674 I sysui_multi_action: [757,128,758,5,759,8,793,12334,794,0,795,11119,796,1,806,io.github.chadillac3006.teamsheep,857,connection,858,2,947,0,1500,11119,1688,1]
+01-02 13:36:42.730   674   674 I notification_canceled: [0|io.github.chadillac3006.teamsheep|1|null|10237,8,12334,11119,0,-1,-1,NULL]
+01-02 13:36:43.593   674   765 I am_foreground_service_start: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.ConnectionService,1,PROC_STATE_TOP,36,36,0,0,0,1,UNKNOWN,130]
+01-02 13:36:43.596   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),0,1]
+01-02 13:36:43.847   674   674 I sysui_multi_action: [757,1501,758,1,793,252,794,0,795,252,796,1,806,io.github.chadillac3006.teamsheep,857,connection,858,2,947,0,1500,0]
+01-02 13:36:43.847   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:36:44.705   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),1,1]
+01-02 13:36:44.973   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:36:48.651   674   701 I input_focus: [Focus request 80a88cf io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:36:48.806   674   797 I input_focus: [Focus leaving 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:36:49.056  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:36:49.165   674   797 I input_focus: [Focus entering 80a88cf io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:36:49.353  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:36:50.303   674   797 I input_interaction: Interaction with: [80a88cf io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:36:52.002   674   701 I input_focus: [Focus request 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:36:52.018   674   797 I input_focus: [Focus entering 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=setFocusedWindow]
+01-02 13:36:52.018  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:36:52.864   674   797 I input_interaction: Interaction with: [6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:36:53.495   674  1720 I am_foreground_service_stop: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.ConnectionService,1,PROC_STATE_TOP,36,0,0,0,9902,1,STOP_SERVICE,130]
+01-02 13:36:53.507   674   674 I sysui_multi_action: [757,128,758,5,759,8,793,9912,794,0,795,8803,796,1,806,io.github.chadillac3006.teamsheep,857,connection,858,2,947,0,1500,8803,1688,1]
+01-02 13:36:53.507   674   674 I notification_canceled: [0|io.github.chadillac3006.teamsheep|1|null|10237,8,9912,8803,0,-1,-1,NULL]
+01-02 13:36:56.166   674  2293 I am_foreground_service_start: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.ConnectionService,1,PROC_STATE_TOP,36,36,0,0,0,1,UNKNOWN,130]
+01-02 13:36:56.168   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),0,1]
+01-02 13:36:56.419   674   674 I sysui_multi_action: [757,1501,758,1,793,252,794,0,795,252,796,1,806,io.github.chadillac3006.teamsheep,857,connection,858,2,947,0,1500,0]
+01-02 13:36:56.420   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:36:57.212   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),1,1]
+01-02 13:36:57.469   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:36:59.626   674   701 I input_focus: [Focus request bb6261e io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:36:59.748   674   797 I input_focus: [Focus leaving 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:36:59.951  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:00.047   674   797 I input_focus: [Focus entering bb6261e io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:37:00.048  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:01.675   674   700 I wm_set_resumed_activity: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,setFocusedTask-alreadyTop]
+01-02 13:37:02.611   674   797 I input_interaction: Interaction with: [bb6261e io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:37:04.641   674   701 I input_focus: [Focus request 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:37:04.860   674   797 I input_focus: [Focus entering 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=setFocusedWindow]
+01-02 13:37:04.861  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:07.683   674   797 I input_interaction: Interaction with: [6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:37:08.261   674   701 I input_focus: [Focus request 475aa6d io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:37:08.365   674   797 I input_focus: [Focus leaving 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:37:08.605  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:08.742   674   797 I input_focus: [Focus entering 475aa6d io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:37:08.977  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:10.158   674   797 I input_interaction: Interaction with: [475aa6d io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:37:11.789   674   701 I input_focus: [Focus request 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:37:11.945   674   797 I input_focus: [Focus entering 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=setFocusedWindow]
+01-02 13:37:11.946  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:12.561   674   797 I input_interaction: Interaction with: [6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:37:12.890   674   797 I input_focus: [Focus leaving 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:37:13.083  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:14.043   674   701 I input_focus: [Focus request d8f9b5b io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:37:14.476   674   797 I input_focus: [Focus entering d8f9b5b io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:37:14.514  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:15.741   674   797 I input_interaction: Interaction with: [d8f9b5b io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:37:16.062   674   701 I input_focus: [Focus request 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:37:16.109   674   797 I input_focus: [Focus entering 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=setFocusedWindow]
+01-02 13:37:16.109  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:16.879   674   797 I input_interaction: Interaction with: [6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:37:17.520   674  1199 I am_foreground_service_stop: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.ConnectionService,1,PROC_STATE_TOP,36,0,0,0,21355,1,STOP_SERVICE,130]
+01-02 13:37:17.532   674   674 I sysui_multi_action: [757,128,758,5,759,8,793,21365,794,0,795,20322,796,1,806,io.github.chadillac3006.teamsheep,857,connection,858,2,947,0,1500,20322,1688,1]
+01-02 13:37:17.532   674   674 I notification_canceled: [0|io.github.chadillac3006.teamsheep|1|null|10237,8,21365,20322,0,-1,-1,NULL]
+01-02 13:37:18.401   674  2293 I am_foreground_service_start: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.ConnectionService,1,PROC_STATE_TOP,36,36,0,0,0,1,UNKNOWN,130]
+01-02 13:37:18.403   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),0,1]
+01-02 13:37:18.656   674   674 I sysui_multi_action: [757,1501,758,1,793,254,794,0,795,254,796,1,806,io.github.chadillac3006.teamsheep,857,connection,858,2,947,0,1500,0]
+01-02 13:37:18.658   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:37:19.505   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),1,1]
+01-02 13:37:19.763   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:37:21.110   674   701 I input_focus: [Focus request fb49978 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:37:21.258   674   797 I input_focus: [Focus leaving 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:37:21.538  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:21.651   674   797 I input_focus: [Focus entering fb49978 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:37:21.839  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:22.823   674   797 I input_interaction: Interaction with: [fb49978 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:37:23.043   674   701 I input_focus: [Focus request 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:37:23.085   674   701 I input_focus: [Focus request bf0a125 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:37:23.219   674   797 I input_focus: [Focus entering 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=setFocusedWindow]
+01-02 13:37:23.257   674   797 I input_focus: [Focus leaving 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:37:23.435  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:23.435  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:23.619   674   797 I input_focus: [Focus entering bf0a125 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:37:23.620  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:24.340   674   797 I input_interaction: Interaction with: [bf0a125 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:37:25.036   674   701 I input_focus: [Focus request 800213 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:37:25.234   674   797 I input_focus: [Focus leaving bf0a125 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:37:25.593  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:25.765   674   797 I input_focus: [Focus entering 800213 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:37:26.253  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:26.662   674   700 I wm_set_resumed_activity: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,setFocusedTask-alreadyTop]
+01-02 13:37:27.724   674   797 I input_interaction: Interaction with: [800213 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:37:28.181   674   701 I input_focus: [Focus request bf0a125 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:37:28.467   674   797 I input_focus: [Focus entering bf0a125 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=setFocusedWindow]
+01-02 13:37:28.597  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:28.992   674  2296 I wm_set_resumed_activity: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,setFocusedTask-alreadyTop]
+01-02 13:37:28.993   674   797 I input_interaction: Interaction with: [bf0a125 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity], on displayId 0
+01-02 13:37:29.008   674   701 I input_focus: [Focus request 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:37:29.147   674   797 I input_focus: [Focus entering 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=setFocusedWindow]
+01-02 13:37:29.147  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:34.073   674   797 I input_interaction: Interaction with: [6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:37:34.672   674   701 I input_focus: [Focus request 9945f2c io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:37:34.765   674   797 I input_focus: [Focus leaving 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:37:34.965  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:35.126   674   797 I input_focus: [Focus entering 9945f2c io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:37:35.202  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:36.440   674   797 I input_interaction: Interaction with: [9945f2c io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:37:36.590   674   701 I input_focus: [Focus request 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:37:36.629   674   701 I input_focus: [Focus request 20ed38e io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:37:36.724   674   797 I input_focus: [Focus entering 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=setFocusedWindow]
+01-02 13:37:36.724   674   797 I input_focus: [Focus leaving 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:37:36.904  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:36.904  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:37.122   674   797 I input_focus: [Focus entering 20ed38e io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:37:37.144  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:37.663   674   797 I input_interaction: Interaction with: [20ed38e io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:37:38.030   674   701 I input_focus: [Focus request c629516 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:37:38.177   674   797 I input_focus: [Focus leaving 20ed38e io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:37:38.488  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:38.756   674   797 I input_focus: [Focus entering c629516 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:37:38.953  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:39.725   674   700 I wm_set_resumed_activity: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,setFocusedTask-alreadyTop]
+01-02 13:37:40.761   674   797 I input_interaction: Interaction with: [c629516 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:37:41.058   674   701 I input_focus: [Focus request 20ed38e io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:37:41.317   674   797 I input_focus: [Focus entering 20ed38e io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=setFocusedWindow]
+01-02 13:37:41.318  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:41.974   674   797 I input_interaction: Interaction with: [20ed38e io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:37:43.186   674  1628 I wm_pause_activity: [0,220252649,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,userLeaving=true,resumeTopActivity]
+01-02 13:37:43.199  5639  5639 I wm_on_top_resumed_lost_called: [220252649,io.github.korppujauho.pocketts.MainActivity,topStateChangedWhenResumed]
+01-02 13:37:43.199  5639  5639 I wm_on_paused_called: [220252649,io.github.korppujauho.pocketts.MainActivity,performPause,0]
+01-02 13:37:43.200   674  1628 I wm_add_to_stopping: [0,220252649,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,makeInvisible]
+01-02 13:37:43.432   674   797 I input_focus: [Focus leaving 20ed38e io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:37:43.456  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:45.851   674   697 I sysui_multi_action: [319,2678,322,2667,325,513,757,761,758,8,759,2,806,com.google.android.documentsui,871,com.android.documentsui.picker.PickActivity,904,io.github.chadillac3006.teamsheep,905,0,1320,4,1321,23]
+01-02 13:37:46.341   674   700 I wm_stop_activity: [0,220252649,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity]
+01-02 13:37:46.387  5639  5639 I wm_on_stop_called: [220252649,io.github.korppujauho.pocketts.MainActivity,STOP_ACTIVITY_ITEM,0]
+01-02 13:37:47.628   674  2296 I wm_set_resumed_activity: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,resumeTopActivity - onActivityStateChanged]
+01-02 13:37:47.629   674  2296 I wm_resume_activity: [0,220252649,9,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity]
+01-02 13:37:47.660   674   701 I input_focus: [Focus request 20ed38e io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:37:47.937  5639  5639 I wm_on_restart_called: [220252649,io.github.korppujauho.pocketts.MainActivity,performRestart,0]
+01-02 13:37:47.937  5639  5639 I wm_on_start_called: [220252649,io.github.korppujauho.pocketts.MainActivity,handleStartActivity,0]
+01-02 13:37:47.974  5639  5639 I wm_on_activity_result_called: [220252649,io.github.korppujauho.pocketts.MainActivity,ACTIVITY_RESULT]
+01-02 13:37:47.977  5639  5639 I wm_on_resume_called: [220252649,io.github.korppujauho.pocketts.MainActivity,RESUME_ACTIVITY,2]
+01-02 13:37:47.977  5639  5639 I wm_on_top_resumed_gained_called: [220252649,io.github.korppujauho.pocketts.MainActivity,topStateChangedWhenResumed]
+01-02 13:37:48.584   674   797 I input_focus: [Focus entering 20ed38e io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:37:49.157  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:50.739   674   797 I input_interaction: Interaction with: [20ed38e io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:37:50.863   674  2293 I wm_pause_activity: [0,220252649,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,userLeaving=true,resumeTopActivity]
+01-02 13:37:50.876  5639  5639 I wm_on_top_resumed_lost_called: [220252649,io.github.korppujauho.pocketts.MainActivity,topStateChangedWhenResumed]
+01-02 13:37:50.876  5639  5639 I wm_on_paused_called: [220252649,io.github.korppujauho.pocketts.MainActivity,performPause,0]
+01-02 13:37:50.890   674  1380 I wm_add_to_stopping: [0,220252649,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,makeInvisible]
+01-02 13:37:50.992   674   797 I input_focus: [Focus leaving 20ed38e io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=NO_WINDOW]
+01-02 13:37:51.113  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:52.790   674   697 I sysui_multi_action: [319,1936,322,1930,325,521,757,761,758,8,759,2,806,com.google.android.documentsui,871,com.android.documentsui.picker.PickActivity,904,io.github.chadillac3006.teamsheep,905,0,1320,4,1321,23]
+01-02 13:37:53.308   674   700 I wm_stop_activity: [0,220252649,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity]
+01-02 13:37:53.402  5639  5639 I wm_on_stop_called: [220252649,io.github.korppujauho.pocketts.MainActivity,STOP_ACTIVITY_ITEM,1]
+01-02 13:37:56.895   674  1380 I wm_set_resumed_activity: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,resumeTopActivity - onActivityStateChanged]
+01-02 13:37:56.900   674  1380 I wm_resume_activity: [0,220252649,9,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity]
+01-02 13:37:56.954   674   701 I input_focus: [Focus request 20ed38e io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:37:57.120  5639  5639 I wm_on_restart_called: [220252649,io.github.korppujauho.pocketts.MainActivity,performRestart,0]
+01-02 13:37:57.120  5639  5639 I wm_on_start_called: [220252649,io.github.korppujauho.pocketts.MainActivity,handleStartActivity,0]
+01-02 13:37:57.128  5639  5639 I wm_on_activity_result_called: [220252649,io.github.korppujauho.pocketts.MainActivity,ACTIVITY_RESULT]
+01-02 13:37:57.128  5639  5639 I wm_on_resume_called: [220252649,io.github.korppujauho.pocketts.MainActivity,RESUME_ACTIVITY,0]
+01-02 13:37:57.132  5639  5639 I wm_on_top_resumed_gained_called: [220252649,io.github.korppujauho.pocketts.MainActivity,topStateChangedWhenResumed]
+01-02 13:37:57.568   674   797 I input_focus: [Focus entering 20ed38e io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:37:57.569  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:37:59.667   674  2293 I wm_set_resumed_activity: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,setFocusedTask-alreadyTop]
+01-02 13:37:59.667   674   797 I input_interaction: Interaction with: [20ed38e io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity], on displayId 0
+01-02 13:38:01.360   674  1441 I wm_set_resumed_activity: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,setFocusedTask-alreadyTop]
+01-02 13:38:01.386   674   701 I input_focus: [Focus request 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:38:01.473   674   797 I input_focus: [Focus entering 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=setFocusedWindow]
+01-02 13:38:01.473  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:38:02.342   674   698 I wm_pause_activity: [0,220252649,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,userLeaving=true,pauseBackTasks]
+01-02 13:38:02.344  5639  5639 I wm_on_top_resumed_lost_called: [220252649,io.github.korppujauho.pocketts.MainActivity,topStateChangedWhenResumed]
+01-02 13:38:02.345  5639  5639 I wm_on_paused_called: [220252649,io.github.korppujauho.pocketts.MainActivity,performPause,0]
+01-02 13:38:02.346   674  1380 I wm_add_to_stopping: [0,220252649,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,makeInvisible]
+01-02 13:38:02.375   674   797 I input_focus: [Focus leaving 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Waiting for window because NO_WINDOW]
+01-02 13:38:02.376  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:38:02.469   674  1441 I wm_new_intent: [0,220252649,9,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,NULL,NULL,NULL,268435456]
+01-02 13:38:02.675   674  2299 I wm_set_resumed_activity: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,resumeTopActivity - onActivityStateChanged]
+01-02 13:38:02.676   674  2299 I wm_resume_activity: [0,220252649,9,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity]
+01-02 13:38:02.724   674   701 I input_focus: [Focus request e3871a6 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:38:02.981   674   797 I input_focus: [Focus entering e3871a6 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:38:02.992  5639  5639 I wm_on_resume_called: [220252649,io.github.korppujauho.pocketts.MainActivity,RESUME_ACTIVITY,19]
+01-02 13:38:02.992  5639  5639 I wm_on_top_resumed_gained_called: [220252649,io.github.korppujauho.pocketts.MainActivity,topStateChangedWhenResumed]
+01-02 13:38:02.992  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:38:03.202   674   797 I input_focus: [Focus leaving e3871a6 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=NOT_VISIBLE]
+01-02 13:38:03.206  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:38:03.662   674   797 I input_focus: [Focus entering e3871a6 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=Window became focusable. Previous reason: OK]
+01-02 13:38:03.678  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:38:04.503   674   797 I input_interaction: Interaction with: [e3871a6 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:38:04.807   674   701 I input_focus: [Focus request 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=UpdateInputWindows]
+01-02 13:38:04.968   674   797 I input_focus: [Focus entering 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=setFocusedWindow]
+01-02 13:38:05.055  5639  5639 I input_focus: ViewRootImpl focus=true direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:38:05.216   674  2293 I am_foreground_service_stop: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.ConnectionService,1,PROC_STATE_TOP,36,0,0,0,46814,1,STOP_SERVICE,130]
+01-02 13:38:05.219   674   674 I sysui_multi_action: [757,128,758,5,759,8,793,46817,794,0,795,45727,796,1,806,io.github.chadillac3006.teamsheep,857,connection,858,2,947,0,1500,45727,1688,1]
+01-02 13:38:05.219   674   674 I notification_canceled: [0|io.github.chadillac3006.teamsheep|1|null|10237,8,46817,45727,0,-1,-1,NULL]
+01-02 13:38:05.434   674  1158 I am_foreground_service_start: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.ConnectionService,1,PROC_STATE_TOP,36,36,0,0,0,1,UNKNOWN,130]
+01-02 13:38:05.441   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),0,1]
+01-02 13:38:05.700   674   674 I sysui_multi_action: [757,1501,758,1,793,260,794,0,795,260,796,1,806,io.github.chadillac3006.teamsheep,857,connection,858,2,947,0,1500,0]
+01-02 13:38:05.701   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:38:06.720   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),1,1]
+01-02 13:38:06.976   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:38:07.391   674   797 I input_interaction: Interaction with: [6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,PointerEventDispatcher0,[Gesture Monitor] swipe-up,[Gesture Monitor] edge-swipe], on displayId 0
+01-02 13:38:07.817   674  1441 I am_foreground_service_stop: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.ConnectionService,1,PROC_STATE_TOP,36,0,0,0,2384,1,STOP_SERVICE,130]
+01-02 13:38:07.820   674   674 I sysui_multi_action: [757,128,758,5,759,8,793,2380,794,0,795,1118,796,1,806,io.github.chadillac3006.teamsheep,857,connection,858,2,947,0,1500,1118,1688,1]
+01-02 13:38:07.821   674   674 I notification_canceled: [0|io.github.chadillac3006.teamsheep|1|null|10237,8,2380,1118,0,-1,-1,NULL]
+01-02 13:38:08.778   674  2299 I am_foreground_service_start: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.ConnectionService,1,PROC_STATE_TOP,36,36,0,0,0,1,UNKNOWN,130]
+01-02 13:38:08.779   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),0,1]
+01-02 13:38:09.030   674   674 I sysui_multi_action: [757,1501,758,1,793,251,794,0,795,251,796,1,806,io.github.chadillac3006.teamsheep,857,connection,858,2,947,0,1500,0]
+01-02 13:38:09.031   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:38:09.851   674   674 I notification_enqueue: [10237,5639,io.github.chadillac3006.teamsheep,1,NULL,0,Notification(channel=connection shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE color=0x00000000 actions=3 vis=PRIVATE template=null),1,1]
+01-02 13:38:10.155   674   674 I notification_alert: [0|io.github.chadillac3006.teamsheep|1|null|10237,0,0,0,0,0,1,1]
+01-02 13:38:10.605   674   797 I input_focus: [Focus leaving 6776063 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,reason=setFocusedWindow]
+01-02 13:38:10.605  5639  5639 I input_focus: ViewRootImpl focus=false direction=0 for io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity
+01-02 13:38:17.376  5639  5639 I wm_on_top_resumed_lost_called: [220252649,io.github.korppujauho.pocketts.MainActivity,topStateChangedWhenResumed]
+01-02 13:38:17.377   674  2296 I wm_pause_activity: [0,220252649,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,userLeaving=false,makeInvisible]
+01-02 13:38:17.388  5639  5639 I wm_on_paused_called: [220252649,io.github.korppujauho.pocketts.MainActivity,performPause,0]
+01-02 13:38:17.390   674  1158 I wm_add_to_stopping: [0,220252649,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,completePauseLocked]
+01-02 13:38:17.394   674   700 I wm_stop_activity: [0,220252649,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity]
+01-02 13:38:17.483  5639  5639 I wm_on_stop_called: [220252649,io.github.korppujauho.pocketts.MainActivity,STOP_ACTIVITY_ITEM,0]
+01-02 13:38:17.486   674  2296 I wm_destroy_activity: [0,220252649,9,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity,finish-imm:remove-by-pid#1459]
+01-02 13:38:17.513  5639  5639 I wm_on_destroy_called: [220252649,io.github.korppujauho.pocketts.MainActivity,performDestroy,0]
+01-02 13:38:17.651   674  1199 I wm_task_removed: [9,9,0,removeChild, last child = ActivityRecord{220252649 u0 io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.MainActivity t-1 f} in Task{7b1266e #9 type=standard A=10237:io.github.chadillac3006.teamsheep}]
+01-02 13:38:18.122   674  1441 I am_foreground_service_stop: [0,io.github.chadillac3006.teamsheep/io.github.korppujauho.pocketts.ConnectionService,1,PROC_STATE_TOP,36,0,0,0,9344,1,STOP_SERVICE,130]
+01-02 13:38:18.129   674   674 I sysui_multi_action: [757,128,758,5,759,8,793,9350,794,0,795,8279,796,1,806,io.github.chadillac3006.teamsheep,857,connection,858,2,947,0,1500,8279,1688,1]
+01-02 13:38:18.131   674   674 I notification_canceled: [0|io.github.chadillac3006.teamsheep|1|null|10237,8,9350,8279,0,-1,-1,NULL]

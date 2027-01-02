@@ -63,7 +63,7 @@ object Squad {
         cmd(
             "channellist cid=1 cpid=0 channel_order=0 channel_name=Lobby channel_flag_default=1" +
                 "|cid=8 cpid=0 channel_order=1 channel_name=[cspacer]Space\\sOps channel_flag_permanent=1" +
-                "|cid=2 cpid=0 channel_order=8 channel_name=Frozen\\sGate" +
+                "|cid=2 cpid=0 channel_order=8 channel_name=Frozen\\sGate channel_description=Tonight\\sat\\s9:\\sthe\\sbunker\\srun.\\sWatch\\sthe\\spilot\\sor\\sthe\\sground\\steam\\slive." +
                 "|cid=3 cpid=0 channel_order=2 channel_name=Flight\\sWing" +
                 "|cid=9 cpid=0 channel_order=3 channel_name=[cspacer1]More\\sgames channel_flag_permanent=1" +
                 "|cid=4 cpid=0 channel_order=9 channel_name=Ranked" +
@@ -95,6 +95,7 @@ object Squad {
         tree = m.tree(),
         ownId = ME,
         ownChannel = OPS,
+        start = StartChannel("Frozen Gate", OPS),
         micAllowed = true,
         voice = VoiceSettings(activation = VoiceSettings.Activation.PTT),
         badges = m.clients.values.associate { it.id to m.badges(it) },

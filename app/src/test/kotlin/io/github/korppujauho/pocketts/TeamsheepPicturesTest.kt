@@ -7,15 +7,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.github.takahirom.roborazzi.roborazziSystemPropertyOutputDirectory
 import io.github.korppujauho.pocketts.proto.ConnectionInfo
 import io.github.korppujauho.pocketts.ui.ConnectScreen
+import io.github.korppujauho.pocketts.ui.FavoriteDialog
 import io.github.korppujauho.pocketts.ui.LocalVideoStill
 import io.github.korppujauho.pocketts.ui.PersonSheet
 import io.github.korppujauho.pocketts.ui.PocketTsTheme
@@ -80,6 +83,26 @@ class TeamsheepPicturesTest {
     @Test
     fun server() = shot("server") { Server() }
 
+    /** The channel to join when connecting: held in the list, before it's chosen. */
+    @Test
+    fun startChannel() = window("start-channel", act = { compose.onNodeWithText("Frozen Gate").performTouchInput { longClick() } }) {
+        Server(Squad.state().copy(start = null))
+    }
+
+    @Test
+    fun startChannelInFavourite() = window("start-favourite") {
+        Connect()
+        FavoriteDialog(
+            Favorite("nightfall.example.com", "Nightfall Gaming", nickname = "Jamie", auto = true, channel = "Frozen Gate", channelId = 2),
+            onSave = {}, onDelete = {}, onDismiss = {},
+        )
+    }
+
+    @Test
+    fun lastChannel() = window("last-channel", act = { compose.onNodeWithText("Allow joining spacer channels").performScrollTo() }) {
+        SettingsContent(VoiceSettings(lastChannel = true), Example.noSettings, {}, startTab = 0, modifier = Modifier.fillMaxSize())
+    }
+
     @Test
     fun light() = shot("light", TsColors.Light) { Server() }
 
@@ -124,7 +147,10 @@ class TeamsheepPicturesTest {
     }
 
     @Test
-    fun connect() = shot("connect") {
+    fun connect() = shot("connect") { Connect() }
+
+    @Composable
+    private fun Connect() {
         ConnectScreen(
             "Jamie", "nightfall.example.com", "", listOf(
                 Favorite("nightfall.example.com", "Nightfall Gaming", auto = true),

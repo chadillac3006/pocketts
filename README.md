@@ -7,8 +7,8 @@ has, plus what [Teamsheep for iPhone](https://github.com/chadillac3006/Teamsheep
 installs beside PocketTS.
 
 **Status:** test builds. Every build passes some 480 automated tests, and the finished app is used from front to back on an
-emulated Pixel 11 Pro XL (Android 16) against a real TeamSpeak 6 server. An emulator has no real microphone, camera or phone
-calls, so expect bugs there first.
+emulated Pixel 11 Pro XL with Android 17 (and once more with Android 16) against a real TeamSpeak 6 server. An emulator has no
+real microphone, camera or phone calls, so expect bugs there first.
 
 [**Download**](https://github.com/chadillac3006/pocketts/releases) · [**Screenshots**](#screenshots) · [**Choose your channel**](#choose-your-channel) · [**Features**](#features) · [**Install it**](#install-it) · [**What's new**](CHANGELOG-TEAMSHEEP.md)
 

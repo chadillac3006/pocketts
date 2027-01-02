@@ -482,16 +482,23 @@ def _():
     p.tap("Connect", last=True)
     p.find("Disconnect", 40)
     robin.mark()
-    p.d.press("recent")
-    time.sleep(2)
     w, h = p.d.window_size()
+
+    def recents():
+        # Until its buttons are there too, a swipe counts as a tap and opens the app again
+        p.d.press("recent")
+        p.sees("Screenshot", 8)
+        time.sleep(1)
+
+    recents()
     p.shot("recents")
     # Launchers differ in what they take for a swipe
     how = None
     for start, ms in ((0.6, 180), (0.7, 90), (0.5, 300), (0.75, 500), (0.45, 120)):
         p.sh(f"input touchscreen swipe {w // 2} {int(h * start)} {w // 2} {int(h * 0.01)} {ms}")
         time.sleep(2)
-        if not p.sees("Screenshot"):
+        if p.sees("Disconnect") and not p.sees("Screenshot"): recents()
+        elif not p.sees("Screenshot"):
             how = f"from {start} in {ms} ms"
             break
     p.shot("swiped")

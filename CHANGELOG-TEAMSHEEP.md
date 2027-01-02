@@ -2,6 +2,15 @@
 
 What Teamsheep changes on top of PocketTS. PocketTS's own changes are in [CHANGELOG.md](CHANGELOG.md).
 
+## 0.1.0-test4 (2027-01-02)
+
+- **A private message's notification opens its chat:** a tap on it used to open the app where you left it. Now you're in the
+  chat with that person, as in Teamsheep for iPhone.
+- **Old notifications go by themselves:** once the app is on screen, the notifications of messages and pokes are taken away.
+- **Tried out on Android 17:** the whole test now runs on an emulated Pixel with Android 17, with its stricter rules for
+  sound in the background switched on. Nothing in the app had to change for it.
+- **A clearer debug log:** when something with a channel's files fails, the log now says what it was.
+
 ## 0.1.0-test3 (2027-01-02)
 
 - **Choose the channel you connect to:** hold a channel in the list and tap "Join here when connecting". From then on you

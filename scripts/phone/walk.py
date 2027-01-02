@@ -405,17 +405,51 @@ def _():
     return came
 
 
-@step("a channel's files: a new folder", p)
+def new_folder(name):
+    p.tap("New folder")
+    p.type(0, name)
+    p.tap("Create")
+
+
+@step("a channel's files: a guest is told that the server says no", p)
 def _():
     robin.do("create Arena")
     p.hold("Arena")
     p.tap("Files")
     p.find("This folder is empty.", 15)
-    p.tap("New folder")
-    p.type(0, "Maps")
-    p.tap("Create")
-    p.find("Maps", 10)
+    new_folder("Maps")
+    p.find("The server doesn't let you do that here.", 5)
+    p.back()
+
+
+@step("a channel's files: a folder, a file sent there, and saved again", p)
+def _():
+    text = "Made up for this test. " * 4000
+    open("/tmp/notes.txt", "w").write(text)
+    run("adb", "-s", p.serial, "push", "/tmp/notes.txt", "/sdcard/Download/notes.txt")
+    p.sh("content call --method scan_volume --uri content://media --arg external_primary", timeout=90)
+    robin.do("admin Jamie")
+    time.sleep(2)
+    p.hold("Arena")
+    p.tap("Files")
+    new_folder("Maps")
+    p.tap("Maps")
+    p.find("/Maps")
+    p.tap("Upload")
+    p.shot("choose-a-file")
+    p.tap("notes.txt", 15)
+    p.find("Uploaded notes.txt", 20)
+    p.find("notes.txt", 10)
     p.shot("files")
+    p.tap("notes.txt")
+    time.sleep(2)
+    p.shot("choose-a-place")
+    p.tap("SAVE" if p.sees("SAVE", 5) else "Save")
+    p.find("Saved notes.txt", 20)
+    # Android gives the second one another name
+    same = p.sh("cd /sdcard/Download && ls && cmp notes.txt notes*1*.txt && echo the same")
+    assert "the same" in same, same
+    p.back()
     p.back()
 
 

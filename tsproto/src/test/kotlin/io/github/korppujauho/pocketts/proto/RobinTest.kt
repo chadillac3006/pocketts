@@ -88,6 +88,8 @@ class RobinTest {
                         "delete" -> client.sendCommand(Commands.build("channeldelete", "cid" to channel(rest), "force" to 1, "return_code" to "delete"))
                         "go" -> client.sendCommand(Commands.build("clientmove", "cid" to channel(a), "clid" to client.clientId, "cpw" to Crypto.hashPassword(b).ifEmpty { null }, "return_code" to "go"))
                         "move" -> client.sendCommand(Commands.build("clientmove", "cid" to channel(b), "clid" to person(a), "return_code" to "move"))
+                        // The group Robin has from the key: the server's admins
+                        "admin" -> client.sendCommand(Commands.build("servergroupaddclient", "sgid" to model.clients[client.clientId]?.serverGroups?.first(), "cldbid" to model.clients[person(a)]?.databaseId, "return_code" to "admin"))
                         "where" -> hear("where " + model.clients.values.filter { it.type == 0 }.joinToString(";") { "${it.nickname}@${model.channels[it.channel]?.name}${if (it.inputMuted) " mic-off" else ""}${if (it.outputMuted) " sound-off" else ""}${if (it.away) " away" else ""}" })
                     }
                 }

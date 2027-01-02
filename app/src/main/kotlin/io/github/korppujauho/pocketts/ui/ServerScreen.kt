@@ -168,6 +168,8 @@ interface ServerActions {
     fun pictureInPicture() {}
     /** The conversation on screen (null when the chat isn't showing). */
     fun viewing(key: Chat.Key?)
+    /** The chat a notification asked for is on screen. */
+    fun chatShown() {}
 }
 
 /** The two views on a phone: WebTS shows them side by side on a wide screen. */
@@ -260,6 +262,17 @@ fun ServerScreen(
         )
     }
     val canSearch = state.phase == Session.Phase.CONNECTED
+
+    // A private message's notification was tapped: its chat, in place of a window that was open
+    LaunchedEffect(state.chatWanted) {
+        val uid = state.chatWanted ?: return@LaunchedEffect
+        settings = null
+        person = null
+        filesChannel = null
+        chatKey = Chat.Key.Private(uid)
+        view = View.CHAT
+        actions.chatShown()
+    }
 
     // A private chat whose tab was closed: back to the channel
     if (chatKey is Chat.Key.Private && state.privateTabs.none { it.uid == (chatKey as Chat.Key.Private).uid }) chatKey = Chat.Key.Channel(0)

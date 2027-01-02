@@ -100,6 +100,7 @@ object Session : TsClient.Listener {
         val identity: String = "", // the identity connected with (or refused for its security level), by its key
         val download: FileDownload? = null, // a file from the file browser being saved (or one being sent to it)
         val downloadResult: String? = null, // ... and how the last one went, as words
+        val chatWanted: String? = null, // whose private chat a tapped notification asks for, until it's shown
     ) {
         /** Files on this server (for pictures). */
         val serverKey: String get() = address
@@ -907,6 +908,11 @@ object Session : TsClient.Listener {
         }
     }
 
+    /** A message's notification was tapped: the screen goes to the chat with [uid], if it's still there. */
+    fun wantChat(uid: String) = _state.update { s -> if (s.privateTabs.any { it.uid == uid }) s.copy(chatWanted = uid) else s }
+
+    fun chatShown() = _state.update { it.copy(chatWanted = null) }
+
     fun closePrivate(uid: String) {
         drafts.remove(Chat.Key.Private(uid))
         client?.post {
@@ -1309,7 +1315,7 @@ object Session : TsClient.Listener {
                 try { android.provider.DocumentsContract.deleteDocument(context.contentResolver, target) } catch (_: Exception) {}
                 app.getString(R.string.files_download_cancelled, name)
             } catch (e: Exception) {
-                AppLog.log("$1: ${LogPrivacy.text(e.message)}")
+                AppLog.log("Saving a file: ${LogPrivacy.text(e.message)}")
                 try { android.provider.DocumentsContract.deleteDocument(context.contentResolver, target) } catch (_: Exception) {}
                 app.getString(R.string.files_download_failed, name, fileProblem(e))
             }
@@ -1355,7 +1361,7 @@ object Session : TsClient.Listener {
             } catch (e: FileTransfer.Cancelled) {
                 app.getString(R.string.files_upload_cancelled, name)
             } catch (e: Exception) {
-                AppLog.log("$1: ${LogPrivacy.text(e.message)}")
+                AppLog.log("Sending a file: ${LogPrivacy.text(e.message)}")
                 app.getString(R.string.files_upload_failed, name, fileProblem(e, changed = true))
             }
             _state.update { it.copy(download = null, downloadResult = result) }
@@ -1371,7 +1377,7 @@ object Session : TsClient.Listener {
                     change(f, filePassword(cid))
                     null
                 } catch (e: Exception) {
-                    AppLog.log("$1: ${LogPrivacy.text(e.message)}")
+                    AppLog.log("$what: ${LogPrivacy.text(e.message)}")
                     fileProblem(e, changed = true)
                 },
             )
@@ -1803,7 +1809,7 @@ object Session : TsClient.Listener {
         // Away from the app: private messages come as notifications (channel chat doesn't, like the desktop app)
         if (key is Chat.Key.Private) {
             val text = io.github.korppujauho.pocketts.proto.Pictures.teamSpeakFile(e.text)?.text ?: MessageText.plain(e.text)
-            ConnectionService.notifyMessage(app, e.senderName, text)
+            ConnectionService.notifyMessage(app, e.senderName, text, key.uid)
         }
     }
 

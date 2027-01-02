@@ -118,18 +118,23 @@ class ConnectionService : Service() {
         }
 
         private const val MESSAGES = "messages"
+        /** With a message's notification: whose private chat it opens, by their identity. */
+        const val EXTRA_CHAT = "chat"
         private var nextMessageId = 100
 
-        /** A private message or a poke while the app isn't on screen. */
-        fun notifyMessage(context: Context, title: String, text: String) {
+        /** A private message (in the chat with [chat]) or a poke (null) while the app isn't on screen. */
+        fun notifyMessage(context: Context, title: String, text: String, chat: String? = null) {
             val nm = context.getSystemService(NotificationManager::class.java)
             if (nm.getNotificationChannel(MESSAGES) == null) {
                 nm.createNotificationChannel(
                     NotificationChannel(MESSAGES, context.getString(R.string.notification_messages), NotificationManager.IMPORTANCE_HIGH)
                 )
             }
+            val id = nextMessageId++
+            // A number of its own for each: under the same one, Android gives them all the newest one's chat
             val open = PendingIntent.getActivity(
-                context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+                context, id, Intent(context, MainActivity::class.java).putExtra(EXTRA_CHAT, chat),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
             )
             val n = Notification.Builder(context, MESSAGES)
                 .setSmallIcon(R.drawable.ic_notification)
@@ -140,10 +145,16 @@ class ConnectionService : Service() {
                 .setAutoCancel(true)
                 .build()
             try {
-                nm.notify(nextMessageId++, n)
+                nm.notify(id, n)
             } catch (_: SecurityException) {
                 // Notifications not allowed
             }
+        }
+
+        /** The app is on screen, and its messages and pokes with it: their notifications go. */
+        fun clearMessages(context: Context) {
+            val nm = context.getSystemService(NotificationManager::class.java)
+            nm.activeNotifications.filter { it.notification.channelId == MESSAGES }.forEach { nm.cancel(it.id) }
         }
     }
 

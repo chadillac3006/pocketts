@@ -201,6 +201,7 @@ class MainActivity : ComponentActivity() {
         Session.load(this)
         // A TeamSpeak link that opened the app: asked first, and no favourite connects by itself meanwhile
         val linked = savedInstanceState == null && openLink(intent)
+        if (savedInstanceState == null) openChat(intent)
         if (savedInstanceState == null && !linked && Session.state.value.phase == Session.Phase.IDLE && !Session.autoConnected) {
             Session.autoConnected = true
             favorites.value.firstOrNull { it.auto }?.let { connectFavorite(applicationContext, it) }
@@ -240,6 +241,12 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         openLink(intent)
+        openChat(intent)
+    }
+
+    /** A private message's notification: the chat it came in. */
+    private fun openChat(intent: Intent?) {
+        intent?.getStringExtra(ConnectionService.EXTRA_CHAT)?.let { Session.wantChat(it) }
     }
 
     /** A ts3server:// or teamspeak:// link: asked about before connecting (a web page can open one). True when it was one. */
@@ -253,6 +260,7 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         Session.foreground = true
+        ConnectionService.clearMessages(this)
     }
 
     override fun onStop() {
@@ -566,6 +574,7 @@ private object SessionActions : ServerActions {
     override fun viewing(key: Chat.Key?) {
         Session.viewing = key
     }
+    override fun chatShown() = Session.chatShown()
     override fun setAway(away: Boolean, message: String) = Session.setAway(away, message)
     override fun switchTo(f: Favorite) {
         val ctx = MainActivity.current?.applicationContext ?: return

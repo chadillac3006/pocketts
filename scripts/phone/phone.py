@@ -238,18 +238,16 @@ class Phone:
         """Gives the emulator a socket for a headset: its list of sound devices has none, so a longer one is laid over it."""
         run("adb", "-s", self.serial, "root")
         time.sleep(2)
-        at = "/vendor/etc/audio_policy_configuration.xml"
+        at = "/vendor/etc/primary_audio_policy_configuration.xml"
         had = self.sh(f"cat {at}")
         open(f"{OUT}/{self.name}-sound-before.xml", "w").write(had)
-        i = had.index('<module name="primary"')
-        now = had[i:]
-        now = now.replace("</devicePorts>", """<devicePort tagName="Wired Headset" type="AUDIO_DEVICE_OUT_WIRED_HEADSET" role="sink"/>
+        now = had.replace("</devicePorts>", """<devicePort tagName="Wired Headset" type="AUDIO_DEVICE_OUT_WIRED_HEADSET" role="sink"/>
 <devicePort tagName="Wired Headset Mic" type="AUDIO_DEVICE_IN_WIRED_HEADSET" role="source"/>
 </devicePorts>""", 1)
-        plays = re.search(r'sink="Speaker"\s+sources="([^"]+)"', now)[1]
+        plays = re.search(r'sink="Speaker"\s+sources="([^"]+)"', had)[1]
         now = re.sub(r'(sources="[^"]*Built-In Mic)', r"\1,Wired Headset Mic", now)
         now = now.replace("</routes>", f'<route type="mix" sink="Wired Headset" sources="{plays}"/>\n</routes>', 1)
-        open("socket.xml", "w").write(had[:i] + now)
+        open("socket.xml", "w").write(now)
         run("adb", "-s", self.serial, "push", "socket.xml", "/data/local/tmp/socket.xml")
         said = self.sh(f"setenforce 0; chmod 644 /data/local/tmp/socket.xml; chcon u:object_r:vendor_configs_file:s0 /data/local/tmp/socket.xml; mount -o bind /data/local/tmp/socket.xml {at} && setprop ctl.restart audioserver; grep -c 'Wired Headset' {at}")
         print("socket:", said.strip(), flush=True)

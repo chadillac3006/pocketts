@@ -1,0 +1,69 @@
+name: Try
+on:
+  push:
+    branches: [phone-try]
+permissions:
+  contents: read
+jobs:
+  image:
+    strategy:
+      fail-fast: false
+      matrix:
+        # channel | image | gpu | features
+        how:
+          - "3|android-37.2;google_apis;x86_64|swiftshader|"
+          - "3|android-37.2;google_apis;x86_64|swiftshader|GLDirectMem"
+          - "0|android-37.2;google_apis;x86_64|swiftshader|GLDirectMem,GLDMA2,HasSharedSlotsHostMemoryAllocator"
+          - "0|android-37.2;google_apis;x86_64|swiftshader|GLDirectMem,HasSharedSlotsHostMemoryAllocator"
+          - "0|android-37.2;google_apis;x86_64|swiftshader|Minigbm"
+          - "0|android-37.0;google_apis;x86_64|swiftshader|GLDirectMem,HasSharedSlotsHostMemoryAllocator"
+          - "0|PS|swiftshader|"
+          - "0|DEFAULT|swiftshader|"
+          - "0|android-37.2;google_apis;x86_64|host|"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - name: Which way draws Android 17
+        env:
+          HOW: ${{ matrix.how }}
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          export ANDROID_AVD_HOME="$HOME/avd"; mkdir -p "$HOME/avd"
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
+          IFS='|' read -r CH IMG GPU FEAT <<< "$HOW"
+          echo "RESULT how: $HOW"
+          sdkmanager --list --channel=3 2>/dev/null | grep -oE "system-images;android-(3[7-9]|[A-Z])[^ ]*;[a-z0-9_]*;x86_64" | sort -uV > all; sed 's/^/RESULT image: /' all
+          case "$IMG" in
+            PS) IMG=$(grep -E "android-37[^;]*;google_apis_playstore;" all | tail -1 | sed 's/system-images;//');;
+            DEFAULT) IMG=$(grep -E "android-37[^;]*;(default|aosp_atd|google_atd);" all | tail -1 | sed 's/system-images;//');;
+          esac
+          [ -n "$IMG" ] || { echo "RESULT no such image"; exit 0; }
+          I="system-images;$IMG"; echo "RESULT takes $I"
+          yes 2>/dev/null | sdkmanager --install --channel=$CH emulator platform-tools > /dev/null || true
+          yes 2>/dev/null | sdkmanager --install --channel=$CH "$I" > /dev/null || true
+          echo "RESULT $(emulator -version | head -1)"
+          echo "RESULT image revision $(grep -h Revision "$ANDROID_HOME/system-images/"*/*/*/source.properties | tail -1)"
+          X=
+          if [ "$GPU" = host ]; then sudo apt-get install -y -qq xvfb libgl1-mesa-dri libegl1 mesa-vulkan-drivers > /dev/null 2>&1; X="xvfb-run -a"; fi
+          echo no | avdmanager create avd -n one -k "$I" --force > /dev/null
+          printf '%s\n' hw.lcd.width=1344 hw.lcd.height=2992 hw.lcd.density=480 hw.ramSize=4096 hw.gpu.enabled=yes >> "$ANDROID_AVD_HOME/one.avd/config.ini"
+          W=$([ "$GPU" = host ] || echo -no-window)
+          nohup $X emulator -avd one -port 5554 -cores 4 $W -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu "$GPU" ${FEAT:+-feature "$FEAT"} > one.log 2>&1 &
+          timeout 240 adb wait-for-device || { echo "RESULT never came up"; tail -20 one.log; exit 0; }
+          for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 4; done
+          sleep 25
+          for n in 1 2 3 4; do
+            adb shell am start -a android.settings.SETTINGS > /dev/null 2>&1; sleep 5
+            adb shell input keyevent HOME; sleep 5
+            adb shell "input keyevent APP_SWITCH; sleep 3; input keyevent HOME"; sleep 4
+            adb shell "cmd statusbar expand-settings; sleep 3; cmd statusbar collapse"; sleep 2
+          done
+          echo "RESULT Android $(adb shell getprop ro.build.version.release) $(adb shell getprop ro.build.version.sdk_full) gralloc=$(adb shell getprop ro.hardware.gralloc) egl=$(adb shell getprop ro.hardware.egl) vulkan=$(adb shell getprop ro.hardware.vulkan)"
+          adb shell dumpsys SurfaceFlinger | grep -oE "ANDROID_EMU_[A-Za-z0-9_]+" | sort -u | grep -E "dma|direct|shared|read" | tr '\n' ' ' | sed 's/^/RESULT host says: /'; echo
+          adb logcat -b crash -d > crash.txt
+          echo "RESULT aborts: $(grep -c "Abort message" crash.txt), fatal exceptions: $(grep -c "FATAL EXCEPTION" crash.txt), system_server: $(grep -c ">>> system_server" crash.txt), surfaceflinger: $(grep -c "bin/surfaceflinger <<<" crash.txt)"
+          grep "Abort message" crash.txt | sed 's/.*Abort/Abort/' | sort | uniq -c | head -5 | cut -c1-200 | sed 's/^/RESULT /'
+          grep -A3 "FATAL EXCEPTION" crash.txt | grep -vE "FATAL|Process:|^--" | sed 's/.*AndroidRuntime: //' | sort | uniq -c | sort -rn | head -8 | cut -c1-300 | sed 's/^/RESULT /'
+          emulator -help-feature 2>&1 | grep -iE "gbm|virtio|angle|directmem|readcolor|gralloc" | sed 's/^/RESULT feature /' | head -20
+          grep -hiE "gbm|VirtioGpu|Angle|DirectMem|ColorBuffer" "$ANDROID_HOME/emulator/lib/advancedFeatures.ini" | grep -v "^#" | sed 's/^/RESULT ini /' | head -20

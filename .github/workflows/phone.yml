@@ -1,18 +1,19 @@
 # The finished app tried out as a person would: the release build on an emulator set up like a Pixel 11 Pro XL (1344 x 2992,
 # Android 17), against a TeamSpeak 6 server started for this run and thrown away with it. scripts/phone has the parts:
 # walk (every screen, chat, losing the network), streams (two phones watching each other) and evening (everything over and
-# over, with the memory looked at). Pictures and the report go to the branch phone-results-<part>.
+# over, with the memory looked at). "walk-16" is the walk on Android 16, which many phones still have. Pictures and the
+# report go to the branch phone-results-<part>; the report says which Android it was.
 #
 # Android's emulator image and the server come with their makers' licenses, which the owner of this repository agreed to.
 name: Phone
 
 on:
   push:
-    branches: ["phone", "phone-walk", "phone-streams", "phone-evening"]
+    branches: ["phone", "phone-walk", "phone-streams", "phone-evening", "phone-walk-16"]
   workflow_dispatch:
     inputs:
       part:
-        description: walk, streams, evening or all
+        description: walk, streams, evening, walk-16 or all
         default: all
 
 permissions:
@@ -37,8 +38,8 @@ jobs:
         run: |
           echo "version=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts | head -1)" >> "$GITHUB_OUTPUT"
           case "${PART#phone-}" in
-            walk|streams|evening) echo "parts=[\"${PART#phone-}\"]" ;;
-            *) echo 'parts=["walk","streams","evening"]' ;;
+            walk|streams|evening|walk-16) echo "parts=[\"${PART#phone-}\"]" ;;
+            *) echo 'parts=["walk","streams","evening","walk-16"]' ;;
           esac >> "$GITHUB_OUTPUT"
       # The same app as in an earlier run (only the test changed) isn't built again
       - id: apk
@@ -122,11 +123,11 @@ jobs:
           make() { # name, width, height, density, memory, image
             echo no | avdmanager create avd -n "$1" -k "$6" --force > /dev/null
             printf '%s\n' "hw.lcd.width=$2" "hw.lcd.height=$3" "hw.lcd.density=$4" "hw.ramSize=$5" "hw.keyboard=yes" "hw.mainKeys=no" \
-              "hw.camera.front=emulated" "hw.camera.back=emulated" "disk.dataPartition.size=4G" "hw.gpu.enabled=yes" >> "$ANDROID_AVD_HOME/$1.avd/config.ini"
+              "hw.camera.front=emulated" "hw.camera.back=emulated" "disk.dataPartition.size=8G" "hw.gpu.enabled=yes" >> "$ANDROID_AVD_HOME/$1.avd/config.ini"
           }
-          start() { # name, port, cores, gpu
+          start() { # name, port, cores, gpu, features
             nohup emulator -avd "$1" -port "$2" -cores "$3" -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics \
-              -gpu "$4" -camera-back emulated -camera-front emulated > "$1.log" 2>&1 &
+              -gpu "$4" ${5:+-feature "$5"} -camera-back emulated -camera-front emulated > "$1.log" 2>&1 &
           }
           up() { # serial: started, and its screen drawn without Android's own part of that crashing
             timeout 240 adb -s "$1" wait-for-device || return 1
@@ -148,19 +149,23 @@ jobs:
           # Two at once get smaller screens, or this machine would only be drawing
           size=$([ "$two" ] && echo "720 1600 280 3072" || echo "1344 2992 480 4096")
           found=
-          # Android 17's own drawing crashes on these emulators as soon as the app goes behind another ("hasReadColorBufferDma"),
-          # so 16 comes first
-          for try in 36:swiftshader_indirect 37.2:swiftshader_indirect 37.0:swiftshader_indirect; do
-            IMAGE="system-images;android-${try%%:*};google_apis;x86_64"; GPU=${try##*:}
+          # Android 17 reads the screen back in a way the emulator has switched off: without these two features its own
+          # drawing crashes as soon as an app goes behind another ("hasReadColorBufferDma"). 16 is there should none hold.
+          back=GLDirectMem,HasSharedSlotsHostMemoryAllocator
+          tries="37.2:swiftshader:$back 37.2:swiftshader:Minigbm 37.0:swiftshader:$back 36:swiftshader_indirect:"
+          [ "${{ matrix.part }}" = walk-16 ] && tries="36:swiftshader_indirect:"
+          for try in $tries; do
+            IFS=: read -r api GPU FEATURES <<< "$try"; IMAGE="system-images;android-$api;google_apis;x86_64"
             yes 2>/dev/null | sdkmanager --install "$IMAGE" > /dev/null || continue
             make one $size "$IMAGE"
-            start one 5554 $([ "$two" ] && echo 2 || echo 4) "$GPU"
-            if up emulator-5554; then found=yes; echo "This one it is: $IMAGE, $GPU"; break; fi
-            echo "$IMAGE with $GPU doesn't hold"; adb -s emulator-5554 logcat -b crash -d | grep -m2 -E "Abort message|FATAL" || tail -3 one.log
+            start one 5554 $([ "$two" ] && echo 2 || echo 4) "$GPU" "$FEATURES"
+            if up emulator-5554; then found=yes; echo "This one it is: $IMAGE, $GPU, $FEATURES"; break; fi
+            echo "$IMAGE with $GPU, $FEATURES doesn't hold"; adb -s emulator-5554 logcat -b crash -d | grep -m2 -E "Abort message|FATAL" || tail -3 one.log
             adb -s emulator-5554 emu kill || true; sleep 8
           done
           [ "$found" ] || exit 1
-          if [ "$two" ]; then make two $size "$IMAGE"; start two 5556 2 "$GPU"; up emulator-5556 || true; fi
+          [ "$api" != 36 ] || [ "${{ matrix.part }}" = walk-16 ] || echo "::warning::No Android 17 held: this was tried on Android 16"
+          if [ "$two" ]; then make two $size "$IMAGE"; start two 5556 2 "$GPU" "$FEATURES"; up emulator-5556 || true; fi
       - name: Robin
         if: matrix.part != 'streams'
         env:
@@ -183,7 +188,7 @@ jobs:
           VERSION: ${{ needs.apk.outputs.version }}
         run: |
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
-          python3 "scripts/phone/${{ matrix.part }}.py"
+          part=${{ matrix.part }}; python3 "scripts/phone/${part%-16}.py"
       - name: Results
         if: always()
         run: |

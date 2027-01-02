@@ -246,7 +246,8 @@ def step(name, phone=None):
 def finish(*phones):
     for p in phones:
         bad, out = p.crashes()
-        results.append((not bad, f"{p.name}: no crash, no hang", "\n".join(bad[:5])))
+        android = p.sh("getprop ro.build.version.release; getprop ro.build.version.sdk_full").split()
+        results.append((not bad, f"{p.name}: no crash, no hang on Android {android[0]} (API {android[-1]})", "\n".join(bad[:5])))
         open(f"{OUT}/{p.name}-log.txt", "w").write(p.log())
         open(f"{OUT}/{p.name}-crash.txt", "w").write(out)
     good = sum(r[0] for r in results)

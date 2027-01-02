@@ -103,6 +103,20 @@ def _():
     p.open()
 
 
+@step("a private message while another app is open: a notification, and a tap on it opens the chat", p)
+def _():
+    p.d.press("home")
+    time.sleep(2)
+    robin.do("pm Jamie|Are you still there?")
+    p.sh("cmd statusbar expand-notifications")
+    x, y = p.middle(p.find("Are you still there?", 15, part=True))
+    p.shot("notification")
+    p.d.click(x, y)
+    time.sleep(2)
+    p.find("Are you still there?", 10, part=True, app=APP)
+    p.tap("Channels")
+
+
 @step("Robin talks and Jamie's phone shows it", p)
 def _():
     robin.do("talk 9000")
@@ -127,6 +141,61 @@ def _():
     return line
 
 
+def talk_by(how):
+    p.tap("Settings")
+    p.tap("Capture")
+    p.scroll_to(how, part=True)
+    p.tap(how, part=True)
+    p.back()
+
+
+@step("another app in front, then the screen off: heard both ways", p)
+def _():
+    talk_by("Continuous transmission")
+    robin.mark()
+    p.d.press("home")
+    time.sleep(3)
+    robin.do("talk 6000")
+    time.sleep(3)
+    behind = p.plays()
+    p.sh("input keyevent SLEEP")
+    time.sleep(5)
+    robin.do("talk 6000")
+    time.sleep(3)
+    dark = p.plays()
+    p.sh("input keyevent WAKEUP; wm dismiss-keyguard")
+    p.open()
+    talk_by("Push-to-talk")
+    line = robin.hears("^voice Jamie", 10)
+    assert behind and dark, f"playing behind another app: {behind}, with the screen off: {dark}"
+    assert int(line.split()[-1]) > 500, line  # fifty a second, and it was more than ten seconds
+    return line
+
+
+@step("the talk button over another app", p)
+def _():
+    p.sh(f"appops set {APP} SYSTEM_ALERT_WINDOW allow")
+    p.tap("Settings")
+    p.tap("General")
+    p.scroll_to("Push-to-talk over other apps")
+    p.tap("Push-to-talk over other apps")
+    p.back()
+    p.d.press("home")
+    time.sleep(3)
+    p.shot("over-another-app")
+    robin.mark()
+    p.d.long_click(*p.overlay(), 2.0)
+    line = robin.hears("^voice Jamie", 10)
+    p.open()
+    p.tap("Settings")
+    p.tap("General")
+    p.scroll_to("Push-to-talk over other apps")
+    p.tap("Push-to-talk over other apps")
+    p.back()
+    assert int(line.split()[-1]) > 40, line
+    return line
+
+
 @step("every settings tab opens", p)
 def _():
     p.tap("Settings")
@@ -145,9 +214,11 @@ def _():
     p.shot("whats-new")
     # This version isn't out yet when it's tried here, so the one on GitHub is older
     p.tap("Check for updates now")
-    p.find("You have the newest version.", 20)
+    # GitHub answers sixty questions an hour from one address, and these machines share theirs: then the app says that
+    said = "the newest version" if p.sees("You have the newest version.", 20) else p.find("GitHub didn't answer", 1, part=True)["text"]
     p.shot("whats-new-checked")
     p.back()
+    return said
 
 
 @step("the debug log can be turned on", p)
@@ -331,6 +402,36 @@ def _():
     p.find("Disconnect", 40)
     came = robin.hears("^came Jamie", 10)
     assert came.endswith(" Vault"), came
+    return came
+
+
+@step("a channel's files: a new folder", p)
+def _():
+    robin.do("create Arena")
+    p.hold("Arena")
+    p.tap("Files")
+    p.find("This folder is empty.", 15)
+    p.tap("New folder")
+    p.type(0, "Maps")
+    p.tap("Create")
+    p.find("Maps", 10)
+    p.shot("files")
+    p.back()
+
+
+@step("a TeamSpeak link: asked about, then straight into its channel", p)
+def _():
+    robin.mark()
+    p.d.press("home")
+    host, port = SERVER.split(":")
+    p.sh(f"am start -a android.intent.action.VIEW -d 'ts3server://{host}?port={port}&nickname=Jamie&channel=Arena' {APP}")
+    p.find("Arena", 10)
+    p.shot("link")
+    p.tap("Connect", last=True)
+    robin.hears("^left Jamie", 15)
+    came = robin.hears("^came Jamie", 30)
+    assert came.endswith(" Arena"), came
+    p.find("Disconnect", 20)
     return came
 
 

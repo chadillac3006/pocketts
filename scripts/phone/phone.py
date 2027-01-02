@@ -182,6 +182,38 @@ class Phone:
         # Animations as on a phone; only the screen's sleep would get in the way
         self.sh("settings put system screen_off_timeout 1800000; svc power stayon true")
         self.sh("settings put secure immersive_mode_confirmations confirmed")  # Android's one-time hint on a full screen
+        run("adb", "-s", self.serial, "logcat", "-G", "16M")
+        # Android 17 silences apps that play from the background without a right to. Here it's made strict and loud
+        if self.android() >= 17: self.sh("cmd audio set-enable-hardening throw")
+
+    def android(self):
+        return int(self.sh("getprop ro.build.version.release").strip().split(".")[0])
+
+    def held_back(self):
+        """What Android 17 kept the app from doing with sound, as it logs it."""
+        out = run("adb", "-s", self.serial, "logcat", "-d")
+        return [l for l in out.splitlines() if "AudioHardening" in l and APP in l]
+
+    def plays(self):
+        """Whether Android has one of the app's players running."""
+        uid = re.search(r"uid:(\d+)", self.sh(f"pm list packages -U {APP}"))[1]
+        return any(f"u/pid:{uid}/" in l and "state:started" in l for l in self.sh("dumpsys audio", timeout=90).splitlines())
+
+    def overlay(self):
+        """The middle of the app's button over other apps."""
+        for window in re.split(r"\n  Window #", self.sh("dumpsys window windows", timeout=90)):
+            if APP in window and "APPLICATION_OVERLAY" in window:
+                x1, y1, x2, y2 = map(int, re.search(r" frame=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]", window).groups())
+                return (x1 + x2) // 2, (y1 + y2) // 2
+        raise AssertionError("no button over other apps")
+
+    def recover(self):
+        """Back to the app's own screen after a step that broke off in a window."""
+        self.sh("cmd connectivity airplane-mode disable; cmd statusbar collapse; settings put system user_rotation 0")
+        self.open()
+        for _ in range(4):
+            if not (self.sees("Close") or self.sees("Cancel")): return
+            self.back()
 
     def open(self):
         self.sh(f"am start -W -n {APP}/{CODE}.MainActivity")
@@ -238,7 +270,10 @@ def step(name, phone=None):
             results.append((False, name, str(e)))
             print(f"FAIL  {name}  ({time.time() - t:.0f} s): {e}", flush=True)
             if not isinstance(e, AssertionError): traceback.print_exc()
-            if phone: phone.shot("FAIL-" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:40])
+            if phone:
+                phone.shot("FAIL-" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:40])
+                try: phone.recover()
+                except Exception as e: print("not back on the app's screen:", str(e)[:200], flush=True)
         return f
     return wrap
 
@@ -248,6 +283,9 @@ def finish(*phones):
         bad, out = p.crashes()
         android = p.sh("getprop ro.build.version.release; getprop ro.build.version.sdk_full").split()
         results.append((not bad, f"{p.name}: no crash, no hang on Android {android[0]} (API {android[-1]})", "\n".join(bad[:5])))
+        if p.android() >= 17:
+            held = p.held_back()
+            results.append((not held, f"{p.name}: Android 17's strict rules for sound held nothing back", "\n".join(held[:5])))
         open(f"{OUT}/{p.name}-log.txt", "w").write(p.log())
         open(f"{OUT}/{p.name}-crash.txt", "w").write(out)
     good = sum(r[0] for r in results)

@@ -90,6 +90,18 @@ def _():
     time.sleep(2)
 
 
+@step("leaving the app while watching: the stream goes on in a small window", riley)
+def _():
+    riley.d.press("home")
+    time.sleep(4)
+    riley.shot("small-window")
+    assert re.search(r"[mM]ode=pinned", riley.sh("dumpsys activity activities", timeout=90)), "no small window"
+    riley.open()
+    riley.find("Jamie's stream", 15)
+    time.sleep(2)
+    return picture(riley, "back-from-the-small-window")
+
+
 @step("Jamie turns the phone: the picture turns too", riley)
 def _():
     since = riley.now()

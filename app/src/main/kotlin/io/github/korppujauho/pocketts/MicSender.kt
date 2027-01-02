@@ -83,16 +83,19 @@ class MicSender(
     }
 
     @SuppressLint("MissingPermission") // only started once the permission is there
+    private fun open(source: Int): AudioRecord? {
+        val min = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
+        val rec = AudioRecord(source, RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(min, FRAME * 2 * 4))
+        if (rec.state == AudioRecord.STATE_INITIALIZED) return rec
+        rec.release()
+        return null
+    }
+
     private fun record() {
         restart = false
         val s = settings()
         val source = if (s.callAudio) MediaRecorder.AudioSource.VOICE_COMMUNICATION else MediaRecorder.AudioSource.MIC
-        val min = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
-        val rec = AudioRecord(source, RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(min, FRAME * 2 * 4))
-        if (rec.state != AudioRecord.STATE_INITIALIZED) {
-            rec.release()
-            throw IllegalStateException("the microphone couldn't be opened")
-        }
+        val rec = open(source) ?: throw IllegalStateException("the microphone couldn't be opened")
         val effects = listOfNotNull(
             if (AcousticEchoCanceler.isAvailable()) AcousticEchoCanceler.create(rec.audioSessionId)?.apply { enabled = s.callAudio } else null,
             if (NoiseSuppressor.isAvailable()) NoiseSuppressor.create(rec.audioSessionId)?.apply { enabled = s.noiseSuppression } else null,
@@ -128,8 +131,11 @@ class MicSender(
                 // Android's echo and noise removal, what the AI noise removal learned of the noise) doesn't fit this
                 // one. Once it stayed there half a second, as a connecting headset can go back and forth
                 if (moved > 0 && ++moved > 25) {
-                    AppLog.log("Another microphone: recording again")
-                    break
+                    moved = 0
+                    // Tried out first: better the old recording than none, should this one not open
+                    val opens = open(source)?.release() != null
+                    AppLog.log("Another microphone: " + if (opens) "recording again" else "it can't be opened anew, so this goes on")
+                    if (opens) break
                 }
                 var got = 0
                 while (got < FRAME) {

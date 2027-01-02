@@ -13,7 +13,7 @@ def sent(seconds):
     def count():
         robin.mark()
         robin.do("count Jamie")
-        return list(map(int, re.findall(r"\d+", robin.hears("^count Jamie", 5))))
+        return list(map(int, re.findall(r"\d+", robin.hears("^count Jamie", 14))))  # not while Robin talks
     start = count()[0]
     time.sleep(seconds)
     total, wait = count()
@@ -32,11 +32,17 @@ def heard():
 def buds(come):
     """The ear buds in or out, and the app's sound with them: playing and recording."""
     since = p.now()
+    robin.do("count Jamie")
     p.headset(come)
     robin.do("talk 6000")
     to = BUDS if come else SPEAKER
     p.logged("Voice goes to .*" + to, since, 10)
     p.logged("Voices play from .*" + to, since, 10)
+    p.logged("Microphone: .*" + (BUDS if come else r"\(type 15\b"), since, 10)
+    p.logged("Another microphone: ", since, 5)
+    robin.mark()
+    robin.do("count Jamie")
+    return "no voice for " + robin.hears("^count Jamie", 14).split()[-1] + " ms at the change; "
 
 
 @step("opens and connects, with both noise filters and the microphone always on", p)
@@ -61,14 +67,12 @@ def _():
 
 @step("ear buds in, over Wi-Fi", p)
 def _():
-    buds(True)
-    return sent(5)
+    return buds(True) + sent(5)
 
 
 @step("ear buds out again", p)
 def _():
-    buds(False)
-    return sent(5)
+    return buds(False) + sent(5)
 
 
 @step("from Wi-Fi to mobile data, and then the ear buds in", p)
@@ -77,9 +81,9 @@ def _():
     p.sh("svc wifi disable")
     p.logged("On the new network", since, 20)
     time.sleep(3)
-    buds(True)
+    change = buds(True)
     heard()
-    return sent(8)
+    return change + sent(8)
 
 
 @step("back to Wi-Fi with the ear buds in, and then out", p)
@@ -87,9 +91,9 @@ def _():
     since = p.now()
     p.sh("svc wifi enable")
     p.logged("On the new network", since, 40)
-    buds(False)
+    change = buds(False)
     heard()
-    return sent(8)
+    return change + sent(8)
 
 
 @step("in and out quickly, with the network changing in between", p)
@@ -110,10 +114,9 @@ def _():
     return n
 
 
-@step("in a pocket: the screen off, the connection lost for long, and the ear buds in", p)
+@step("in a pocket: the screen off, the connection lost for long, and the ear buds in where they can come then", p)
 def _():
     fixed = getattr(p, "fixed", False)
-    if fixed: p.headset(True)
     p.d.press("home")
     p.sh("input keyevent SLEEP")
     p.sh("cmd connectivity airplane-mode enable")
@@ -127,7 +130,7 @@ def _():
     robin.do("talk 6000")
     time.sleep(3)
     dark = p.plays()
-    p.logged("Voices play from .*" + BUDS, since, 10)
+    p.logged("Voices play from .*" + (SPEAKER if fixed else BUDS), since, 10)
     said = sent(5)
     p.sh("input keyevent WAKEUP; wm dismiss-keyguard")
     p.open()

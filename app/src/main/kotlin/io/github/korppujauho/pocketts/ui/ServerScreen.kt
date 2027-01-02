@@ -84,6 +84,7 @@ interface ServerActions {
     /** A conversation's unsent text, kept while connected so switching chats doesn't lose it or send it elsewhere. */
     fun draft(key: Chat.Key): String = ""
     fun setDraft(key: Chat.Key, text: String) {}
+    /** Opens the private chat with [person]; the state says when to go to it. */
     fun openPrivate(person: ServerModel.Client)
     fun closePrivate(uid: String)
     fun poke(person: ServerModel.Client, text: String)
@@ -168,7 +169,7 @@ interface ServerActions {
     fun pictureInPicture() {}
     /** The conversation on screen (null when the chat isn't showing). */
     fun viewing(key: Chat.Key?)
-    /** The chat a notification asked for is on screen. */
+    /** The private chat asked for is on screen. */
     fun chatShown() {}
 }
 
@@ -263,7 +264,7 @@ fun ServerScreen(
     }
     val canSearch = state.phase == Session.Phase.CONNECTED
 
-    // A private message's notification was tapped: its chat, in place of a window that was open
+    // A private chat just opened, or a message's notification tapped: that chat, in place of a window that was open
     LaunchedEffect(state.chatWanted) {
         val uid = state.chatWanted ?: return@LaunchedEffect
         settings = null
@@ -670,8 +671,6 @@ fun ServerScreen(
             onChat = {
                 person = null
                 actions.openPrivate(p)
-                chatKey = Chat.Key.Private(p.uid)
-                view = View.CHAT
             },
             onDismiss = { person = null },
             away = state.away, awayMessage = state.awayMessage,

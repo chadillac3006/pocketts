@@ -124,6 +124,18 @@ class Phone:
         self.d.long_click(x, y, 0.9)
         time.sleep(0.6)
 
+    def switch(self, label, on):
+        """Turns a setting on or off, and sees that it is."""
+        self.scroll_to(label)
+        for _ in range(4):
+            time.sleep(0.8)  # the list may still be moving
+            x, y = self.middle(self.find(label))
+            row = [n for n in self.nodes() if n.get("checkable") == "true" and int(re.findall(r"-?\d+", n["bounds"])[1]) <= y <= int(re.findall(r"-?\d+", n["bounds"])[3])]
+            assert row, f"{self.name}: {label!r} has no switch"
+            if (row[-1]["checked"] == "true") == on: return
+            self.d.click(x, y)
+        raise AssertionError(f"{self.name}: {label!r} doesn't change")
+
     def scroll_to(self, label, part=False, swipes=8):
         w, h = self.d.window_size()
         for _ in range(swipes):

@@ -100,7 +100,7 @@ object Session : TsClient.Listener {
         val identity: String = "", // the identity connected with (or refused for its security level), by its key
         val download: FileDownload? = null, // a file from the file browser being saved (or one being sent to it)
         val downloadResult: String? = null, // ... and how the last one went, as words
-        val chatWanted: String? = null, // whose private chat a tapped notification asks for, until it's shown
+        val chatWanted: String? = null, // whose private chat to go to (just opened, or its notification tapped), until it's shown
     ) {
         /** Files on this server (for pictures). */
         val serverKey: String get() = address
@@ -911,10 +911,13 @@ object Session : TsClient.Listener {
         c.post {
             chat.open(person.uid, person.nickname)
             publishChat()
+            // Only now that it has its tab: without one the screen stays at the channel's chat, and the whole channel
+            // would read what was typed for one person
+            wantChat(person.uid)
         }
     }
 
-    /** A message's notification was tapped: the screen goes to the chat with [uid], if it's still there. */
+    /** The screen goes to the private chat with [uid], if it's still there. */
     fun wantChat(uid: String) = _state.update { s -> if (s.privateTabs.any { it.uid == uid }) s.copy(chatWanted = uid) else s }
 
     fun chatShown() = _state.update { it.copy(chatWanted = null) }

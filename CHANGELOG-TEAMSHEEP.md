@@ -4,6 +4,9 @@ What Teamsheep changes on top of PocketTS. PocketTS's own changes are in [CHANGE
 
 ## 0.1.0-test4 (2027-01-02)
 
+- **A private chat really is one:** right after you tapped Chat in someone's window, the app could show the channel's chat
+  instead, and the whole channel got what you wrote. It happened when the phone was busy, for example while sharing the
+  screen. Now the app goes to the private chat once it's there, and never to the channel's.
 - **A private message's notification opens its chat:** a tap on it used to open the app where you left it. Now you're in the
   chat with that person, as in Teamsheep for iPhone.
 - **Messages while a stream plays in the small window:** a private message or a poke now comes as a notification there too.

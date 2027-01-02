@@ -177,8 +177,7 @@ def _():
     p.sh(f"appops set {APP} SYSTEM_ALERT_WINDOW allow")
     p.tap("Settings")
     p.tap("General")
-    p.scroll_to("Push-to-talk over other apps")
-    p.tap("Push-to-talk over other apps")
+    p.switch("Push-to-talk over other apps", True)
     p.back()
     p.d.press("home")
     time.sleep(3)
@@ -189,8 +188,7 @@ def _():
     p.open()
     p.tap("Settings")
     p.tap("General")
-    p.scroll_to("Push-to-talk over other apps")
-    p.tap("Push-to-talk over other apps")
+    p.switch("Push-to-talk over other apps", False)
     p.back()
     assert int(line.split()[-1]) > 40, line
     return line

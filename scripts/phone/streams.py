@@ -100,6 +100,7 @@ def _():
     jamie.open()
     jamie.tap("Riley", last=True)
     jamie.tap("Chat", last=True)
+    jamie.find("Message to Riley", 10, part=True)  # and not to the channel
     jamie.type(0, "Did you see that?")
     jamie.tap("Send")
     riley.sh("cmd statusbar expand-notifications")

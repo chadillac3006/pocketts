@@ -51,9 +51,10 @@ class MessageNotificationTest {
         }
         val state = mutableStateOf(Example.chatState())
         compose.setContent { PocketTsTheme { ServerScreen(state.value, actions, startSettings = 0, voices = Example.voices()) } }
-        compose.onNodeWithText("Psst").assertDoesNotExist()
+        compose.onNodeWithText("Psst", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Playback").assertExists()
         state.value = state.value.copy(chatWanted = "robin=")
-        compose.onNodeWithText("Psst").assertExists()
+        compose.onNodeWithText("Psst", substring = true).assertExists()
         compose.onNodeWithText("Playback").assertDoesNotExist()
         assertEquals(1, shown)
     }

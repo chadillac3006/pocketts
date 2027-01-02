@@ -7,10 +7,10 @@ has, plus what [Teamsheep for iPhone](https://github.com/chadillac3006/Teamsheep
 installs beside PocketTS.
 
 **Status:** test builds. Every build passes some 480 automated tests, and the finished app is used from front to back on an
-emulated Pixel 11 Pro XL (Android 17) against a real TeamSpeak 6 server. An emulator has no real microphone, camera or phone
+emulated Pixel 11 Pro XL (Android 16) against a real TeamSpeak 6 server. An emulator has no real microphone, camera or phone
 calls, so expect bugs there first.
 
-[**Download**](https://github.com/chadillac3006/pocketts/releases) · [**Screenshots**](#screenshots) · [**Features**](#features) · [**Install it**](#install-it) · [**What's new**](CHANGELOG-TEAMSHEEP.md)
+[**Download**](https://github.com/chadillac3006/pocketts/releases) · [**Screenshots**](#screenshots) · [**Choose your channel**](#choose-your-channel) · [**Features**](#features) · [**Install it**](#install-it) · [**What's new**](CHANGELOG-TEAMSHEEP.md)
 
 ## Screenshots
 
@@ -28,7 +28,7 @@ see it larger.
 
 | The squad, four of them live | Watching the pilot | Watching the ground team | Chat |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/teamsheep/server.png" width="200" alt="A gaming community's channels: seven people in one of them, four with a Watch button, two talking, and the ping at the top"> | <img src="docs/screenshots/teamsheep/stream.jpg" width="200" alt="The pilot's stream playing above the channels"> | <img src="docs/screenshots/teamsheep/stream-ground.jpg" width="200" alt="The stream from the ground playing above the channels"> | <img src="docs/screenshots/teamsheep/chat.jpg" width="200" alt="The channel's chat with a picture in it"> |
+| <img src="docs/screenshots/teamsheep/server.png" width="200" alt="A gaming community's channels: seven people in one of them, four with a Watch button, two talking, a pin on the channel to join when connecting, and the ping at the top"> | <img src="docs/screenshots/teamsheep/stream.jpg" width="200" alt="The pilot's stream playing above the channels"> | <img src="docs/screenshots/teamsheep/stream-ground.jpg" width="200" alt="The stream from the ground playing above the channels"> | <img src="docs/screenshots/teamsheep/chat.jpg" width="200" alt="The channel's chat with a picture in it"> |
 
 | Going live | You are live | One person | Connecting |
 |:---:|:---:|:---:|:---:|
@@ -42,6 +42,26 @@ see it larger.
 |:---:|:---:|
 | <img src="docs/screenshots/teamsheep/about.png" width="200" alt="About: Teamsheep's version, its build, and the PocketTS version it is based on"> | <img src="docs/screenshots/teamsheep/whats-new.png" width="200" alt="What's new in this version, with a button that checks for updates now"> |
 
+## Choose your channel
+
+A server puts everyone into its default channel first. Choose another one, and you come straight into that channel each time you
+connect.
+
+| 1. Hold the channel | 2. A pin marks it | Your favourite shows it | Or always the last one |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/teamsheep/start-channel.png" width="200" alt="Holding the channel Frozen Gate opens its window, with Join here when connecting"> | <img src="docs/screenshots/teamsheep/server.png" width="200" alt="The channel list: a pin beside Frozen Gate, the channel chosen"> | <img src="docs/screenshots/teamsheep/start-favourite.png" width="200" alt="Edit favourite: Channel to join is Frozen Gate"> | <img src="docs/screenshots/teamsheep/last-channel.png" width="200" alt="Settings, General: Go back to your last channel is on"> |
+
+1. Connect to the server, then press and hold the channel you want.
+2. Tap **Join here when connecting**. A pin marks the channel in the list.
+3. Next time you connect, you come straight into it. To take it back, hold it again and tap **Don't join here when connecting**.
+
+- **Favourites:** the channel is saved with your favourite for that server, under *Channel to join*. You can type a name
+  there as well. It also works without a favourite.
+- **A channel with a password:** tick **Remember the password** once when you join it. Otherwise the app asks each time.
+- **Renamed or moved,** the channel is found again. If it was deleted, the app says so and you are in the server's default channel.
+- **Always back to your last channel:** turn on *Settings* → *General* → *Go back to your last channel*. A channel you chose comes
+  first.
+
 ## Features
 
 **What Teamsheep adds to PocketTS**
@@ -51,7 +71,7 @@ see it larger.
 - A stream that shows no picture starts over by itself; a share goes on when the phone's video encoder gives up
 - The connection goes on when the phone changes from Wi-Fi to mobile data. After a real break you come back to your channel, with
   your name and your whisper list, and what you typed is still there
-- Choose the channel you connect to: hold it in the list and tap "Join here when connecting". Or always go back to your last one
+- [Choose the channel you connect to](#choose-your-channel), or always go back to your last one
 - Your ping and packet loss in the channel list, and other people's connection in their window
 - Zoom into a stream on the full screen
 - Microphone and sound buttons for Android's Quick Settings
@@ -114,7 +134,8 @@ settings) or a computer with `adb`. [What Google says about it](https://develope
 
 ### The first start
 
-1. Type a nickname and the server's address, and tap **Connect**.
+1. Type a nickname and the server's address, and tap **Connect**. To come into another channel than the server's default one from
+   then on, [choose it](#choose-your-channel).
 2. **Allow the microphone**, or nobody hears you, and **notifications**, for private messages and the buttons for
    microphone, sound and disconnecting while another app is open.
 3. **To share the screen or the camera,** tap the button with the screen in the header, choose, and tap **Start**. For the

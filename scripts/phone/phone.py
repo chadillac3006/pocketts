@@ -5,6 +5,7 @@ import uiautomator2 as u2
 
 APP = "io.github.chadillac3006.teamsheep"
 CODE = "io.github.korppujauho.pocketts"
+HEADPHONES = "Use connected headphones"
 SERVER = "10.0.2.2:9987"  # the machine the emulator runs on
 OUT = os.environ.get("OUT", "out")
 ROBIN = os.environ.get("TS_ROBIN_DIR", "robin")
@@ -222,6 +223,12 @@ class Phone:
 
     def headset(self, come, kind=3):
         """A headset with a microphone that comes or goes (kind: AudioDeviceInfo's number, 3 is one with a cable)."""
+        if getattr(self, "fixed", False):  # always there: the app is told to use it or not
+            self.tap("Settings")
+            self.tap("Playback")
+            self.switch(HEADPHONES, come)
+            self.back()
+            return
         if not getattr(self, "jack", None):
             run("adb", "-s", self.serial, "root")
             time.sleep(2)
@@ -234,12 +241,13 @@ class Phone:
         print("headset:", said.strip(), flush=True)
         return said
 
-    def socket(self):
-        """Gives the emulator a socket for a headset: its list of sound devices has none, so a longer one is laid over it."""
+    def socket(self, fixed=False):
+        """Gives the emulator a socket for a headset: its list of sound devices has none, so a longer one is laid over it. Fixed: a
+        headset that's always in it."""
         run("adb", "-s", self.serial, "root")
         time.sleep(2)
         at = "/vendor/etc/primary_audio_policy_configuration.xml"
-        had = self.sh(f"cat {at}")
+        had = self.sh(f"umount {at}; cat {at}") if fixed else self.sh(f"cat {at}")
         open(f"{OUT}/{self.name}-sound-before.xml", "w").write(had)
         now = had.replace("</devicePorts>", """<devicePort tagName="Wired Headset" type="AUDIO_DEVICE_OUT_WIRED_HEADSET" role="sink"/>
 <devicePort tagName="Wired Headset Mic" type="AUDIO_DEVICE_IN_WIRED_HEADSET" role="source"/>
@@ -247,6 +255,7 @@ class Phone:
         plays = re.search(r'sink="Speaker"\s+sources="([^"]+)"', had)[1]
         now = re.sub(r'(sources="[^"]*Built-In Mic)', r"\1,Wired Headset Mic", now)
         now = now.replace("</routes>", f'<route type="mix" sink="Wired Headset" sources="{plays}"/>\n</routes>', 1)
+        if fixed: now = now.replace("<attachedDevices>", "<attachedDevices><item>Wired Headset</item><item>Wired Headset Mic</item>", 1)
         open("socket.xml", "w").write(now)
         run("adb", "-s", self.serial, "push", "socket.xml", "/data/local/tmp/socket.xml")
         said = self.sh(f"setenforce 0; chmod 644 /data/local/tmp/socket.xml; chcon u:object_r:vendor_configs_file:s0 /data/local/tmp/socket.xml; mount -o bind /data/local/tmp/socket.xml {at} && setprop ctl.restart audioserver; grep -c 'Wired Headset' {at}")
@@ -256,6 +265,17 @@ class Phone:
     def probe(self):
         """What this emulator has to play and record with."""
         self.socket()
+        self.headset(True)
+        time.sleep(4)
+        there = self.sh("dumpsys media.audio_policy | grep -A30 'Available output devices'", timeout=90)
+        why = self.sh("logcat -d -v time | grep -iE 'APM|AudioPolicy|AudioFlinger|DeviceHal|AS[.]|AudioService|audio_hw|ranchu' | tail -80")
+        open(f"{OUT}/{self.name}-socket.txt", "w").write(there + "\n=====\n" + why)
+        self.headset(False)
+        if "WIRED_HEADSET" not in there.split("Available input")[0]:
+            print("the headset isn't taken: one that's always there instead", flush=True)
+            self.socket(fixed=True)
+            self.fixed = True
+            return
         said = [self.sh("dumpsys media.audio_policy", timeout=90), self.sh("cmd audio help"), self.headset(True), self.sh("dumpsys media.audio_policy | head -120", timeout=90), self.headset(False)]
         open(f"{OUT}/{self.name}-probe.txt", "w").write("\n=====\n".join(said))
 

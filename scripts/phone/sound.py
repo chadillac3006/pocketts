@@ -46,6 +46,7 @@ def _():
     p.open()
     p.connect("Jamie")
     p.find("Robin", 15)
+    if getattr(p, "fixed", False): p.headset(False)
     p.tap("Settings")
     p.tap("Capture")
     p.tap("Continuous transmission", part=True)
@@ -111,11 +112,13 @@ def _():
 
 @step("in a pocket: the screen off, the connection lost for long, and the ear buds in", p)
 def _():
+    fixed = getattr(p, "fixed", False)
+    if fixed: p.headset(True)
     p.d.press("home")
     p.sh("input keyevent SLEEP")
     p.sh("cmd connectivity airplane-mode enable")
     time.sleep(45)
-    p.headset(True)
+    if not fixed: p.headset(True)
     since = p.now()
     robin.mark()
     p.sh("cmd connectivity airplane-mode disable")

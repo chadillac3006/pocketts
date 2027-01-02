@@ -13,7 +13,7 @@ import org.robolectric.annotation.Config
 
 /** Private messages come as notifications as soon as the app is left, also for its small stream window. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36])
+@Config(sdk = [29]) // Android 10: on 11 Robolectric can't give the activity's display to the test builds' frame log
 class InFrontTest {
     @Test
     fun untilTheAppIsLeft() {

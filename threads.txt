@@ -1,0 +1,42 @@
+AudioDeviceBuff: 1 1 1 1 1 1 1 1 1 1 1 1
+AudioPortEventH: 1 1 1 1 1 1 1 1 1 1 1 1
+AudioRecord: 1 1 1 1 1 1 1 1 1 1 1 1
+AudioTrack: 1 1 1 1 1 1 1 1 1 1 1 1
+CCodecWatchdog: 1 1 1 1 1 1 1 1 1 1 1 1
+CameraManagerGl: 1 1 1 1 1 1 1 1 1 1 1 1
+ConnectivityThr: 1 1 1 1 1 1 1 1 1 1 1 1
+ConscryptStatsL: 1 1 1 1 1 1 1 1 1 1 1 1
+FinalizerDaemon: 1 1 1 1 1 1 1 1 1 1 1 1
+FinalizerWatchd: 1 1 1 1 1 1 1 1 1 1 1 1
+HeapTaskDaemon: 1 1 1 1 1 1 1 1 1 1 1 1
+Jit thread pool: 1 1 1 1 1 1 1 1 1 1 1 1
+MediaCodec_loop: 3 3 3 3 3 3 3 3 3 3 3 3
+OkHttp Connecti: 1 1 1 1 1 0 0 0 0 0 0 0
+Okio Watchdog: 1 1 1 1 1 1 1 1 1 1 1 1
+Profile Saver: 1 1 1 1 1 1 1 1 1 1 1 1
+ProtoLogConfigL: 1 1 1 1 1 1 1 1 1 1 1 1
+ReferenceQueueD: 1 1 1 1 1 1 1 1 1 1 1 1
+RenderThread: 1 1 1 1 1 1 1 1 1 1 1 1
+Signal Catcher: 1 1 1 1 1 1 1 1 1 1 1 1
+SurfaceSyncGrou: 1 1 1 1 1 1 1 1 1 1 1 1
+TracingMuxer: 1 1 1 1 1 1 1 1 1 1 1 1
+allocateBuffers: 1 1 1 1 1 1 1 1 1 1 1 1
+android.bg: 1 1 1 1 1 1 1 1 1 1 1 1
+binder: 8 8 9 10 10 11 11 13 13 13 13 14
+c3006.teamsheep: 1 1 1 1 1 1 1 1 1 1 1 1
+chat-history: 1 1 1 1 1 1 1 1 1 1 1 1
+hwuiTask: 2 2 2 2 2 2 2 2 2 2 2 2
+mic: 1 1 1 1 1 1 1 1 1 1 1 1
+network_thread: 1 1 1 1 1 1 1 1 1 1 1 1
+perfetto_hprof: 1 1 1 1 1 1 1 1 1 1 1 1
+queued-work-loo: 1 1 1 1 1 1 1 1 1 1 1 1
+rtc-low-prio: 1 1 1 1 1 1 1 1 1 1 1 1
+session: 1 1 1 1 1 1 1 1 1 1 1 1
+signaling_threa: 1 1 1 1 1 1 1 1 1 1 1 1
+stream-stats: 1 1 1 1 1 1 1 1 1 1 1 1
+streams: 1 1 1 1 1 1 1 1 1 1 1 1
+ts-connection: 1 1 1 1 1 1 1 1 1 1 1 1
+ts-receive: 1 1 1 1 1 1 1 1 1 1 1 1
+ui-sounds: 1 1 1 1 1 1 1 1 1 1 1 1
+voice-mixer: 1 1 1 1 1 1 1 1 1 1 1 1
+worker_thread : 1 1 1 1 1 1 1 1 1 1 1 1

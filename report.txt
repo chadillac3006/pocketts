@@ -1,0 +1,19 @@
+18 of 18 passed
+ok   opens and connects
+ok   round 1  — {"total": 48, "java": 6, "native": 19, "graphics": 0, "views": 14, "activities": 1, "windows": 1, "threads": 52, "files": 185}
+ok   round 2  — {"total": 50, "java": 6, "native": 20, "graphics": 0, "views": 14, "activities": 1, "windows": 1, "threads": 52, "files": 185}
+ok   round 3  — {"total": 51, "java": 6, "native": 20, "graphics": 0, "views": 14, "activities": 1, "windows": 1, "threads": 53, "files": 185}
+ok   round 4  — {"total": 55, "java": 4, "native": 25, "graphics": 0, "views": 14, "activities": 1, "windows": 1, "threads": 54, "files": 185}
+ok   round 5  — {"total": 64, "java": 11, "native": 26, "graphics": 0, "views": 14, "activities": 1, "windows": 1, "threads": 54, "files": 183}
+ok   round 6  — {"total": 65, "java": 12, "native": 26, "graphics": 0, "views": 14, "activities": 1, "windows": 1, "threads": 54, "files": 183}
+ok   round 7  — {"total": 56, "java": 4, "native": 25, "graphics": 0, "views": 14, "activities": 1, "windows": 1, "threads": 54, "files": 183}
+ok   round 8  — {"total": 61, "java": 8, "native": 26, "graphics": 0, "views": 14, "activities": 1, "windows": 1, "threads": 56, "files": 182}
+ok   round 9  — {"total": 57, "java": 3, "native": 26, "graphics": 0, "views": 14, "activities": 1, "windows": 1, "threads": 56, "files": 182}
+ok   round 10  — {"total": 62, "java": 9, "native": 26, "graphics": 0, "views": 14, "activities": 1, "windows": 1, "threads": 56, "files": 183}
+ok   round 11  — {"total": 63, "java": 10, "native": 26, "graphics": 0, "views": 14, "activities": 1, "windows": 1, "threads": 56, "files": 183}
+ok   round 12  — {"total": 57, "java": 3, "native": 25, "graphics": 0, "views": 14, "activities": 1, "windows": 1, "threads": 57, "files": 183}
+ok   nothing piles up: screens, windows, threads, files  — round 3: {'total': 51, 'java': 6, 'native': 20, 'graphics': 0, 'views': 14, 'activities': 1, 'windows': 1, 'threads': 53, 'files': 185}; round 12: {'total': 57, 'java': 3, 'native': 25, 'graphics': 0, 'views': 14, 'activities': 1, 'windows': 1, 'threads': 57, 'files': 183}; more threads: {'binder': (9, 14)}
+ok   the memory settles  — MB in all: 48, 50, 51, 55, 64, 65, 56, 61, 57, 62, 63, 57; native: 19, 20, 20, 25, 26, 26, 25, 26, 26, 26, 26, 25; java: 6, 6, 6, 4, 11, 12, 4, 8, 3, 9, 10, 3
+ok   no object of ours or WebRTC's is left behind  — most grown of all: String +429, Chat$Entry +117, WeakReference +116, Long +101
+ok   phone: no crash, no hang on Android 17 (API 37.2)
+ok   phone: Android 17's strict rules for sound held nothing back

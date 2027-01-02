@@ -1,0 +1,235 @@
+connected
+came Robin Default Channel
+updated Robin {client_servergroups=6}
+updated Robin {client_talk_power=75}
+came Jamie Default Channel
+text Robin|2|Round 1, line 0: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 1, line 1: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 1, line 2: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 1, line 3: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 1, line 4: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 1, line 5: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 1, line 6: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 1, line 7: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 1, line 8: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 1, line 9: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 1, line 10: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 1, line 11: the quick brown fox jumps over the lazy dog
+text Jamie|2|Read round 1
+updated Jamie {client_is_streaming=1}
+stream-on Jamie {clid=2, name=Jamie, type=1, access=1, mode=1, bitrate=2500, viewer_limit=0, audio=0}
+updated Jamie {client_is_streaming=0}
+stream-off
+left Jamie 8
+came Jamie Default Channel
+text Robin|2|Round 2, line 0: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 2, line 1: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 2, line 2: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 2, line 3: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 2, line 4: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 2, line 5: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 2, line 6: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 2, line 7: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 2, line 8: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 2, line 9: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 2, line 10: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 2, line 11: the quick brown fox jumps over the lazy dog
+text Jamie|2|Read round 2
+updated Jamie {client_is_streaming=1}
+stream-on Jamie {clid=3, name=Jamie, type=1, access=1, mode=1, bitrate=2500, viewer_limit=0, audio=0}
+updated Jamie {client_is_streaming=0}
+stream-off
+left Jamie 8
+came Jamie Default Channel
+text Robin|2|Round 3, line 0: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 3, line 1: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 3, line 2: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 3, line 3: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 3, line 4: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 3, line 5: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 3, line 6: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 3, line 7: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 3, line 8: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 3, line 9: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 3, line 10: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 3, line 11: the quick brown fox jumps over the lazy dog
+text Jamie|2|Read round 3
+updated Jamie {client_is_streaming=1}
+stream-on Jamie {clid=4, name=Jamie, type=1, access=1, mode=1, bitrate=2500, viewer_limit=0, audio=0}
+updated Jamie {client_is_streaming=0}
+stream-off
+left Jamie 8
+came Jamie Default Channel
+text Robin|2|Round 4, line 0: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 4, line 1: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 4, line 2: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 4, line 3: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 4, line 4: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 4, line 5: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 4, line 6: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 4, line 7: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 4, line 8: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 4, line 9: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 4, line 10: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 4, line 11: the quick brown fox jumps over the lazy dog
+text Jamie|2|Read round 4
+updated Jamie {client_is_streaming=1}
+stream-on Jamie {clid=5, name=Jamie, type=1, access=1, mode=1, bitrate=2500, viewer_limit=0, audio=0}
+updated Jamie {client_is_streaming=0}
+stream-off
+left Jamie 8
+came Jamie Default Channel
+text Robin|2|Round 5, line 0: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 5, line 1: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 5, line 2: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 5, line 3: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 5, line 4: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 5, line 5: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 5, line 6: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 5, line 7: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 5, line 8: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 5, line 9: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 5, line 10: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 5, line 11: the quick brown fox jumps over the lazy dog
+text Jamie|2|Read round 5
+updated Jamie {client_is_streaming=1}
+stream-on Jamie {clid=6, name=Jamie, type=1, access=1, mode=1, bitrate=2500, viewer_limit=0, audio=0}
+updated Jamie {client_is_streaming=0}
+stream-off
+left Jamie 8
+came Jamie Default Channel
+text Robin|2|Round 6, line 0: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 6, line 1: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 6, line 2: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 6, line 3: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 6, line 4: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 6, line 5: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 6, line 6: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 6, line 7: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 6, line 8: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 6, line 9: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 6, line 10: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 6, line 11: the quick brown fox jumps over the lazy dog
+text Jamie|2|Read round 6
+updated Jamie {client_is_streaming=1}
+stream-on Jamie {clid=7, name=Jamie, type=1, access=1, mode=1, bitrate=2500, viewer_limit=0, audio=0}
+updated Jamie {client_is_streaming=0}
+stream-off
+left Jamie 8
+came Jamie Default Channel
+text Robin|2|Round 7, line 0: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 7, line 1: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 7, line 2: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 7, line 3: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 7, line 4: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 7, line 5: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 7, line 6: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 7, line 7: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 7, line 8: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 7, line 9: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 7, line 10: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 7, line 11: the quick brown fox jumps over the lazy dog
+text Jamie|2|Read round 7
+updated Jamie {client_is_streaming=1}
+stream-on Jamie {clid=8, name=Jamie, type=1, access=1, mode=1, bitrate=2500, viewer_limit=0, audio=0}
+updated Jamie {client_is_streaming=0}
+stream-off
+left Jamie 8
+came Jamie Default Channel
+text Robin|2|Round 8, line 0: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 8, line 1: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 8, line 2: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 8, line 3: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 8, line 4: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 8, line 5: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 8, line 6: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 8, line 7: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 8, line 8: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 8, line 9: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 8, line 10: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 8, line 11: the quick brown fox jumps over the lazy dog
+text Jamie|2|Read round 8
+updated Jamie {client_is_streaming=1}
+stream-on Jamie {clid=9, name=Jamie, type=1, access=1, mode=1, bitrate=2500, viewer_limit=0, audio=0}
+updated Jamie {client_is_streaming=0}
+stream-off
+left Jamie 8
+came Jamie Default Channel
+text Robin|2|Round 9, line 0: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 9, line 1: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 9, line 2: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 9, line 3: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 9, line 4: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 9, line 5: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 9, line 6: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 9, line 7: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 9, line 8: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 9, line 9: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 9, line 10: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 9, line 11: the quick brown fox jumps over the lazy dog
+text Jamie|2|Read round 9
+updated Jamie {client_is_streaming=1}
+stream-on Jamie {clid=10, name=Jamie, type=1, access=1, mode=1, bitrate=2500, viewer_limit=0, audio=0}
+updated Jamie {client_is_streaming=0}
+stream-off
+left Jamie 8
+came Jamie Default Channel
+text Robin|2|Round 10, line 0: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 10, line 1: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 10, line 2: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 10, line 3: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 10, line 4: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 10, line 5: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 10, line 6: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 10, line 7: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 10, line 8: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 10, line 9: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 10, line 10: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 10, line 11: the quick brown fox jumps over the lazy dog
+text Jamie|2|Read round 10
+updated Jamie {client_is_streaming=1}
+stream-on Jamie {clid=11, name=Jamie, type=1, access=1, mode=1, bitrate=2500, viewer_limit=0, audio=0}
+updated Jamie {client_is_streaming=0}
+stream-off
+left Jamie 8
+came Jamie Default Channel
+text Robin|2|Round 11, line 0: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 11, line 1: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 11, line 2: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 11, line 3: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 11, line 4: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 11, line 5: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 11, line 6: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 11, line 7: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 11, line 8: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 11, line 9: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 11, line 10: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 11, line 11: the quick brown fox jumps over the lazy dog
+text Jamie|2|Read round 11
+updated Jamie {client_is_streaming=1}
+stream-on Jamie {clid=12, name=Jamie, type=1, access=1, mode=1, bitrate=2500, viewer_limit=0, audio=0}
+updated Jamie {client_is_streaming=0}
+stream-off
+left Jamie 8
+came Jamie Default Channel
+text Robin|2|Round 12, line 0: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 12, line 1: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 12, line 2: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 12, line 3: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 12, line 4: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 12, line 5: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 12, line 6: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 12, line 7: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 12, line 8: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 12, line 9: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 12, line 10: the quick brown fox jumps over the lazy dog
+text Robin|2|Round 12, line 11: the quick brown fox jumps over the lazy dog
+text Jamie|2|Read round 12
+updated Jamie {client_is_streaming=1}
+stream-on Jamie {clid=13, name=Jamie, type=1, access=1, mode=1, bitrate=2500, viewer_limit=0, audio=0}
+updated Jamie {client_is_streaming=0}
+stream-off
+left Jamie 8
+came Jamie Default Channel
+left Robin 8
+gone left

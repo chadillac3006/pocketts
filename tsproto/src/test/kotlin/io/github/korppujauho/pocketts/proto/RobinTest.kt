@@ -22,6 +22,11 @@ class RobinTest {
     @Synchronized
     private fun hear(line: String) = heard.appendText(line.replace("\n", " ") + "\n")
 
+    // Everyone's voice together: how many pieces came, and the longest wait between two since it was last asked
+    @Volatile private var pieces = 0
+    @Volatile private var longest = 0L
+    private var lastPiece = 0L
+
     private val listener = object : TsClient.Listener {
         override fun onConnected(clientId: Int) {
             hear("connected")
@@ -35,6 +40,10 @@ class RobinTest {
 
         private val voices = HashMap<Int, Int>()
         override fun onVoice(voice: TsClient.Voice) {
+            val now = System.nanoTime() / 1_000_000
+            if (pieces > 0) longest = maxOf(longest, now - lastPiece)
+            lastPiece = now
+            pieces++
             if (voice.data.isEmpty()) hear("voice ${name(voice.clientId)} ${voices.remove(voice.clientId) ?: 0}")
             else voices.merge(voice.clientId, 1, Int::plus)
         }
@@ -88,6 +97,7 @@ class RobinTest {
                         "delete" -> client.sendCommand(Commands.build("channeldelete", "cid" to channel(rest), "force" to 1, "return_code" to "delete"))
                         "go" -> client.sendCommand(Commands.build("clientmove", "cid" to channel(a), "clid" to client.clientId, "cpw" to Crypto.hashPassword(b).ifEmpty { null }, "return_code" to "go"))
                         "move" -> client.sendCommand(Commands.build("clientmove", "cid" to channel(b), "clid" to person(a), "return_code" to "move"))
+                        "count" -> { hear("count $a $pieces $longest"); longest = 0 }
                         // The group Robin has from the key: the server's admins
                         "admin" -> client.sendCommand(Commands.build("servergroupaddclient", "sgid" to model.clients[client.clientId]?.serverGroups?.first(), "cldbid" to model.clients[person(a)]?.databaseId, "return_code" to "admin"))
                         "where" -> hear("where " + model.clients.values.filter { it.type == 0 }.joinToString(";") { "${it.nickname}@${model.channels[it.channel]?.name}${if (it.inputMuted) " mic-off" else ""}${if (it.outputMuted) " sound-off" else ""}${if (it.away) " away" else ""}" })

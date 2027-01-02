@@ -220,22 +220,23 @@ class Phone:
         uid = re.search(r"uid:(\d+)", self.sh(f"pm list packages -U {APP}"))[1]
         return any(f"u/pid:{uid}/" in l and "state:started" in l for l in self.sh("dumpsys audio", timeout=90).splitlines())
 
-    def headset(self, come):
-        """A wired headset with a microphone, plugged in or pulled out: what Android hears of its socket."""
-        run("adb", "-s", self.serial, "root")
-        found = re.search(r"add device \d+: (\S+)(?:(?!add device)[\s\S])*?SW_HEADPHONE_INSERT", self.sh("getevent -lp"))
-        on = 1 if come else 0
-        if found:
-            self.sh(f"D={found[1]}; sendevent $D 5 2 {on}; sendevent $D 5 4 {on}; sendevent $D 0 0 0")
-        else:
-            for what in ("SW_HEADPHONE_INSERT", "SW_MICROPHONE_INSERT"):
-                run("adb", "-s", self.serial, "emu", "event", "send", f"EV_SW:{what}:{on}")
+    def headset(self, come, kind=3):
+        """A headset with a microphone that comes or goes (kind: AudioDeviceInfo's number, 3 is one with a cable)."""
+        if not getattr(self, "jack", None):
+            run("adb", "-s", self.serial, "root")
+            time.sleep(2)
+            here = os.path.dirname(os.path.abspath(__file__))
+            self.jack = subprocess.run(
+                f"cd $(mktemp -d) && javac --release 11 -d . {here}/Jack.java && $(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)d8 --output jack.zip *.class && "
+                f"adb -s {self.serial} push jack.zip /data/local/tmp/jack.zip", shell=True, capture_output=True, text=True).stderr or "ok"
+            print("jack:", self.jack[-500:], flush=True)
+        said = self.sh(f"CLASSPATH=/data/local/tmp/jack.zip app_process / Jack {kind} {1 if come else 0}")
+        print("headset:", said.strip(), flush=True)
+        return said
 
     def probe(self):
-        """What this emulator has for a headset, for when that doesn't work."""
-        run("adb", "-s", self.serial, "root")
-        time.sleep(2)
-        said = [self.sh("getevent -lp"), run("adb", "-s", self.serial, "emu", "event", "codes", "EV_SW"), self.sh("dumpsys audio | head -150", timeout=90)]
+        """What this emulator has to play and record with."""
+        said = [self.sh("dumpsys media.audio_policy", timeout=90), self.sh("cmd audio help"), self.headset(True), self.sh("dumpsys media.audio_policy | head -120", timeout=90), self.headset(False)]
         open(f"{OUT}/{self.name}-probe.txt", "w").write("\n=====\n".join(said))
 
     def overlay(self, seconds=10):

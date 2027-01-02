@@ -9,18 +9,17 @@ SPEAKER = r"\(type 2\b"
 
 
 def sent(seconds):
-    """How many pieces of Jamie's voice Robin gets in [seconds], fifty a second."""
-    p.tap("Microphone")  # off and on: a count starts and ends with that
-    time.sleep(1)
-    p.tap("Microphone")
-    time.sleep(1)
-    robin.mark()
+    """Jamie's voice as Robin gets it: fifty pieces a second, and the longest wait between two."""
+    def count():
+        robin.mark()
+        robin.do("count Jamie")
+        return list(map(int, re.findall(r"\d+", robin.hears("^count Jamie", 5))))
+    start = count()[0]
     time.sleep(seconds)
-    p.tap("Microphone")
-    n = int(robin.hears("^voice Jamie", 10).split()[-1])
-    p.tap("Microphone")
-    assert n > seconds * 40, f"{n} pieces in {seconds} seconds"
-    return n
+    total, wait = count()
+    n = (total - start) / seconds
+    assert n > 42, f"{n:.0f} pieces a second, {wait} ms the longest wait"
+    return f"{n:.0f} pieces a second, {wait} ms the longest wait"
 
 
 def heard():
@@ -126,16 +125,11 @@ def _():
     time.sleep(3)
     dark = p.plays()
     p.logged("Voices play from .*" + BUDS, since, 10)
-    robin.mark()
-    time.sleep(4)
+    said = sent(5)
     p.sh("input keyevent WAKEUP; wm dismiss-keyguard")
     p.open()
-    p.tap("Microphone")
-    n = int(robin.hears("^voice Jamie", 10).split()[-1])
-    p.tap("Microphone")
     assert dark, "nothing was played"
-    assert n > 400, f"{n} pieces"
-    return n
+    return said
 
 
 robin.do("quit")

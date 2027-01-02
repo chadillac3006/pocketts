@@ -296,17 +296,17 @@ object Session : TsClient.Listener {
 
     /** Whether the app is on screen, if only as the small stream window. */
     @Volatile var foreground = false
+        set(value) {
+            field = value
+            TalkOverlay.refresh()
+            if (!value) flushHistory()
+        }
 
     /**
      * The app itself is in front; if not, private messages and pokes also come as notifications. Not [foreground]: that's
      * also true while only the small stream window shows, and Android may say seconds late that the app was left.
      */
     @Volatile var inFront = false
-        set(value) {
-            field = value
-            TalkOverlay.refresh()
-            if (!value) flushHistory()
-        }
 
     /** The app is only the small stream window (picture-in-picture). */
     @Volatile var pip = false

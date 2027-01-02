@@ -1,0 +1,313 @@
+--------- beginning of main
+01-02 14:10:11.029 I/Teamsheep( 5782): Started 0.1.0-test4 on Google sdk_gphone64_x86_64, Android 17
+01-02 14:10:11.810 I/Teamsheep( 5782): Update check: latest is 0.1.0-test3
+01-02 14:10:11.875 I/Teamsheep( 5782): Made a new identity (security level 15)
+01-02 14:10:12.410 I/Teamsheep( 5782): Started in 1589 ms
+01-02 14:10:16.458 I/Teamsheep( 5782): Connecting to [server 1]:9987 (as typed)
+01-02 14:10:16.756 I/Teamsheep( 5782): Audio mode: call, call audio to type 3
+01-02 14:10:16.775 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:10:16.858 I/Teamsheep( 5782): Voices play from [person 1] (type 3, call)
+01-02 14:10:17.409 I/Teamsheep( 5782): Connected, client id 2
+01-02 14:10:17.414 I/Teamsheep( 5782): Connected as client 2
+01-02 14:10:17.787 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:10:18.789 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:10:19.801 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:10:20.871 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:10:21.893 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:10:22.896 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:10:23.900 I/Teamsheep( 5782): Voice goes to [person 1] (type 2)
+01-02 14:10:23.906 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:10:25.023 I/Teamsheep( 5782): Microphone on (echo true, noise true, gain false)
+01-02 14:10:25.162 I/Teamsheep( 5782): Microphone: [person 1] (type 15)
+01-02 14:10:46.870 I/Teamsheep( 5782): AI noise removal on
+01-02 14:10:50.683 I/Teamsheep( 5782): Voices play from [person 1] (type 2, call)
+01-02 14:10:55.054 I/Teamsheep( 5782): Microphone in 30 s: loudest -72 dBFS, digital silence 30 %, voice sent 20 s
+01-02 14:10:56.782 I/Teamsheep( 5782): AI noise removal takes 0.30 ms per 20 ms
+01-02 14:11:05.643 I/Teamsheep( 5782): Voice goes to [person 1] (type 3)
+01-02 14:11:05.845 I/Teamsheep( 5782): Microphone: [person 1] (type 3)
+01-02 14:11:06.155 I/Teamsheep( 5782): Another microphone: recording again
+01-02 14:11:06.309 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:07.312 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:07.957 I/Teamsheep( 5782): Voices play from [person 1] (type 3, call)
+01-02 14:11:08.314 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:09.321 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:10.324 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:11.326 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:12.329 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:13.331 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:14.334 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:15.336 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:16.346 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:17.383 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:18.394 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:19.426 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:20.428 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:21.192 I/Teamsheep( 5782): Voice goes to [person 1] (type 2)
+01-02 14:11:21.657 I/Teamsheep( 5782): Microphone on (echo true, noise true, gain false)
+01-02 14:11:21.812 I/Teamsheep( 5782): AI noise removal on
+01-02 14:11:21.892 I/Teamsheep( 5782): Microphone: [person 1] (type 15)
+01-02 14:11:23.948 I/Teamsheep( 5782): Voices play from [person 1] (type 2, call)
+01-02 14:11:31.303 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.318 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.338 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.351 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.357 I/Teamsheep( 5782): No network: waiting for one
+01-02 14:11:31.357 I/Teamsheep( 5782): Nothing heard from the server
+01-02 14:11:31.385 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.402 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.414 I/Teamsheep( 5782): Another network: going on over it
+01-02 14:11:31.416 I/Teamsheep( 5782): No socket yet: java.net.ConnectException: failed to connect to /[address] (port 9987) from /[address] (port 47172): connect failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.423 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.441 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.503 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.510 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.511 I/Teamsheep( 5782): The server is heard again
+01-02 14:11:31.511 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.535 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.557 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.565 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.581 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.598 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.629 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.635 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.641 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.674 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.682 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.706 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.723 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.737 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.751 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.781 I/Teamsheep( 5782): AI noise removal takes 0.43 ms per 20 ms
+01-02 14:11:31.783 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.798 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.814 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.830 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.862 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.878 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.894 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.910 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.942 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.958 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.974 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:31.990 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:32.022 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:32.038 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:32.054 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:32.070 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:32.102 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:32.118 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:32.134 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:32.150 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:32.182 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:32.198 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:32.214 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:32.230 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:32.262 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:32.278 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:32.294 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:32.310 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:32.342 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:32.358 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:32.374 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:32.390 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:11:32.417 I/Teamsheep( 5782): On the new network after 1002 ms
+01-02 14:11:41.972 I/Teamsheep( 5782): Voice goes to [person 1] (type 3)
+01-02 14:11:42.406 I/Teamsheep( 5782): Microphone: [person 1] (type 3)
+01-02 14:11:42.898 I/Teamsheep( 5782): Another microphone: recording again
+01-02 14:11:43.029 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:44.031 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:44.576 I/Teamsheep( 5782): Voices play from [person 1] (type 3, call)
+01-02 14:11:45.034 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:46.036 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:47.038 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:48.040 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:49.043 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:50.045 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:51.047 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:52.050 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:53.052 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:54.054 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:55.056 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:56.059 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:57.061 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:58.063 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:59.066 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:11:59.421 I/Teamsheep( 5782): Another network: going on over it
+01-02 14:11:59.427 I/Teamsheep( 5782): On the new network after 6 ms
+01-02 14:12:00.176 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:12:01.218 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:12:02.231 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:12:03.234 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:12:04.256 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:12:04.386 I/Teamsheep( 5782): Voice goes to [person 1] (type 2)
+01-02 14:12:05.360 I/Teamsheep( 5782): Microphone on (echo true, noise true, gain false)
+01-02 14:12:05.438 I/Teamsheep( 5782): AI noise removal on
+01-02 14:12:05.538 I/Teamsheep( 5782): Microphone: [person 1] (type 15)
+01-02 14:12:07.219 I/Teamsheep( 5782): Voices play from [person 1] (type 2, call)
+01-02 14:12:15.404 I/Teamsheep( 5782): AI noise removal takes 0.32 ms per 20 ms
+01-02 14:12:17.125 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:12:17.136 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:12:17.155 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:12:17.177 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:12:17.207 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:12:17.207 I/Teamsheep( 5782): No network: waiting for one
+01-02 14:12:17.208 I/Teamsheep( 5782): Nothing heard from the server
+01-02 14:12:17.238 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:12:17.239 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:12:17.258 I/Teamsheep( 5782): Another network: going on over it
+01-02 14:12:17.313 I/Teamsheep( 5782): On the new network after 53 ms
+01-02 14:12:17.349 I/Teamsheep( 5782): The server is heard again
+01-02 14:12:22.726 I/Teamsheep( 5782): Voice goes to [person 1] (type 3)
+01-02 14:12:23.033 I/Teamsheep( 5782): Microphone: [person 1] (type 3)
+01-02 14:12:23.491 I/Teamsheep( 5782): Another microphone: recording again
+01-02 14:12:23.599 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:12:24.608 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:12:25.610 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:12:26.613 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:12:27.645 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:12:28.668 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:12:29.670 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:12:30.711 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:12:30.896 I/Teamsheep( 5782): Voice goes to [person 1] (type 2)
+01-02 14:12:31.780 I/Teamsheep( 5782): Microphone on (echo true, noise true, gain false)
+01-02 14:12:31.843 I/Teamsheep( 5782): AI noise removal on
+01-02 14:12:32.006 I/Teamsheep( 5782): Microphone: [person 1] (type 15)
+01-02 14:12:39.450 I/Teamsheep( 5782): Voice goes to [person 1] (type 3)
+01-02 14:12:39.942 I/Teamsheep( 5782): Microphone: [person 1] (type 3)
+01-02 14:12:40.407 I/Teamsheep( 5782): Another microphone: recording again
+01-02 14:12:40.539 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:12:41.543 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:12:42.546 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:12:43.573 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:12:44.598 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:12:45.615 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:12:46.618 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:12:47.643 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:12:48.288 I/Teamsheep( 5782): Voice goes to [person 1] (type 2)
+01-02 14:12:48.861 I/Teamsheep( 5782): Microphone on (echo true, noise true, gain false)
+01-02 14:12:48.969 I/Teamsheep( 5782): AI noise removal on
+01-02 14:12:49.169 I/Teamsheep( 5782): Microphone: [person 1] (type 15)
+01-02 14:12:56.895 I/Teamsheep( 5782): Voice goes to [person 1] (type 3)
+01-02 14:12:57.120 I/Teamsheep( 5782): Microphone: [person 1] (type 3)
+01-02 14:12:57.642 I/Teamsheep( 5782): Another microphone: recording again
+01-02 14:12:57.728 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:12:58.730 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:12:59.733 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:00.127 I/Teamsheep( 5782): Voices play from [person 1] (type 3, call)
+01-02 14:13:00.735 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:01.737 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:02.739 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:03.742 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:04.744 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:05.746 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:06.749 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:07.751 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:08.753 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:09.757 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:10.794 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:11.821 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:12.911 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:13.914 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:14.917 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:15.930 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:16.960 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:17.087 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:13:17.169 I/Teamsheep( 5782): No network: waiting for one
+01-02 14:13:17.169 I/Teamsheep( 5782): Nothing heard from the server
+01-02 14:13:17.985 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:18.088 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:13:18.993 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:19.088 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:13:19.995 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:20.089 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:13:20.997 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:21.089 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:13:22.000 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:22.090 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:13:23.002 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:23.091 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:13:24.004 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:24.091 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:13:25.007 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:25.092 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:13:26.010 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:26.092 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:13:27.013 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:27.093 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:13:28.015 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:28.094 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:13:29.017 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:29.094 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:13:30.019 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:30.095 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:13:31.022 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:31.095 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:13:32.025 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:32.096 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:13:33.028 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:33.097 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:13:34.030 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:34.097 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:13:35.032 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:35.098 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:13:36.035 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:36.098 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:13:37.037 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:37.099 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:13:38.040 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:38.099 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:13:39.043 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:39.100 I/Teamsheep( 5782): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 14:13:40.045 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:40.046 I/Teamsheep( 5782): Disconnected (LOST): Connection lost
+01-02 14:13:40.047 I/Teamsheep( 5782): Disconnected (LOST): [message]
+01-02 14:13:43.050 I/Teamsheep( 5782): Reconnecting (try 1)
+01-02 14:13:43.061 I/Teamsheep( 5782): Connecting to [server 1]:9987 (as typed)
+01-02 14:13:43.174 I/Teamsheep( 5782): Audio mode: call, call audio to type 3
+01-02 14:13:43.177 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:43.178 I/Teamsheep( 5782): Can't reach [server 1]:9987: java.net.ConnectException: failed to connect to /[address] (port 9987) from /[address] (port 41912): connect failed: ENETUNREACH (Network is unreachable)
+01-02 14:13:43.178 I/Teamsheep( 5782): Disconnected (CANT_CONNECT): [message]
+01-02 14:13:43.234 I/Teamsheep( 5782): Voices play from [person 1] (type 3, call)
+01-02 14:13:48.348 I/Teamsheep( 5782): Reconnecting (try 2)
+01-02 14:13:48.358 I/Teamsheep( 5782): Connecting to [server 1]:9987 (as typed)
+01-02 14:13:48.460 I/Teamsheep( 5782): Audio mode: call, call audio to type 3
+01-02 14:13:48.464 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:48.464 I/Teamsheep( 5782): Can't reach [server 1]:9987: java.net.ConnectException: failed to connect to /[address] (port 9987) from /[address] (port 36516): connect failed: ENETUNREACH (Network is unreachable)
+01-02 14:13:48.464 I/Teamsheep( 5782): Disconnected (CANT_CONNECT): [message]
+01-02 14:13:48.499 I/Teamsheep( 5782): Voices play from [person 1] (type 3, call)
+01-02 14:13:55.696 I/Teamsheep( 5782): Reconnecting (try 3)
+01-02 14:13:55.707 I/Teamsheep( 5782): Connecting to [server 1]:9987 (as typed)
+01-02 14:13:55.807 I/Teamsheep( 5782): Audio mode: call, call audio to type 3
+01-02 14:13:55.810 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:13:55.811 I/Teamsheep( 5782): Can't reach [server 1]:9987: java.net.ConnectException: failed to connect to /[address] (port 9987) from /[address] (port 47162): connect failed: ENETUNREACH (Network is unreachable)
+01-02 14:13:55.811 I/Teamsheep( 5782): Disconnected (CANT_CONNECT): [message]
+01-02 14:13:55.846 I/Teamsheep( 5782): Voices play from [person 1] (type 3, call)
+01-02 14:14:03.531 I/Teamsheep( 5782): Reconnecting (try 4)
+01-02 14:14:03.543 I/Teamsheep( 5782): Connecting to [server 1]:9987 (as typed)
+01-02 14:14:03.647 I/Teamsheep( 5782): Audio mode: call, call audio to type 3
+01-02 14:14:03.650 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:14:03.686 I/Teamsheep( 5782): Voices play from [person 1] (type 3, call)
+01-02 14:14:03.746 I/Teamsheep( 5782): Connected, client id 3
+01-02 14:14:03.746 I/Teamsheep( 5782): Connected as client 3
+01-02 14:14:04.653 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:14:05.656 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:14:06.658 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:14:07.660 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:14:08.662 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:14:09.664 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:14:10.669 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:14:11.671 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:14:12.673 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:14:13.676 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:14:14.678 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:14:15.681 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:14:16.683 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:14:17.686 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:14:18.689 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:14:19.691 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:14:20.694 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:14:21.697 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:14:22.705 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:14:23.713 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:14:24.715 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened
+01-02 14:14:25.718 I/Teamsheep( 5782): Microphone stopped: java.lang.IllegalStateException: the microphone couldn't be opened

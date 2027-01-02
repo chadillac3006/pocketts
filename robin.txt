@@ -1,0 +1,23 @@
+connected
+came Robin Default Channel
+updated Robin {client_servergroups=6}
+updated Robin {client_talk_power=75}
+came Jamie Default Channel
+count Jamie 1034 144
+count Jamie 1294 39
+voice Jamie 1600
+count Jamie 1601 148
+count Jamie 2017 15671
+voice Jamie 995
+count Jamie 2597 1195
+count Jamie 3151 22563
+voice Jamie 865
+voice Jamie 429
+voice Jamie 429
+count Jamie 4323 8683
+left Jamie 3
+came Jamie Default Channel
+count Jamie 4323 0
+count Jamie 4323 0
+left Robin 8
+gone left

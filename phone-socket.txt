@@ -1,0 +1,113 @@
+ Available output devices (2):
+  1. Port ID: 2; "Speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:}
+     Encapsulation modes: 0, metadata types: 0
+     Port Hal ID: 0
+   - Profiles (1):
+      1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+         AUDIO_ENCAPSULATION_TYPE_NONE
+  2. Port ID: 5; "Telephony Tx"; {AUDIO_DEVICE_OUT_TELEPHONY_TX, @:}
+     Encapsulation modes: 0, metadata types: 0
+     Port Hal ID: 0
+   - Profiles (1):
+      1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+         AUDIO_ENCAPSULATION_TYPE_NONE
+
+ Available input devices (4):
+  1. Port ID: 8; "Built-In Mic"; {AUDIO_DEVICE_IN_BUILTIN_MIC, @:bottom}
+     Encapsulation modes: 0, metadata types: 0
+     Port Hal ID: 0
+   - Profiles (2):
+      1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+         AUDIO_ENCAPSULATION_TYPE_NONE
+      2. ""; AUDIO_FORMAT_PCM_16_BIT (0x1)
+         sampling rates: 8000, 11025, 16000, 32000, 44100, 48000
+         channel masks: 0x000c, 0x0010
+         AUDIO_ENCAPSULATION_TYPE_NONE
+  2. Port ID: 10; "Telephony Rx"; {AUDIO_DEVICE_IN_TELEPHONY_RX, @:}
+     Encapsulation modes: 0, metadata types: 0
+     Port Hal ID: 0
+   - Profiles (2):
+      1. ""; [dynamic format][dynamic channels][dynamic rates]; AUDIO_FORMAT_DEFAULT (0x0)
+         AUDIO_ENCAPSULATION_TYPE_NONE
+
+=====
+01-02 14:09:41.417 E/APM_AudioPolicyManager( 5473): invalid volume index range in the curve 7:
+01-02 14:09:41.417 E/APM_AudioPolicyManager( 5473):   Can be muted  Index Min  Index Max  Index Cur [device : index]...
+01-02 14:09:41.417 E/APM_AudioPolicyManager( 5473):   true          -1         -1         40000000 : 00, 
+01-02 14:09:41.417 E/APM_AudioPolicyManager( 5473): invalid volume index range in the curve 10:
+01-02 14:09:41.417 E/APM_AudioPolicyManager( 5473):   Can be muted  Index Min  Index Max  Index Cur [device : index]...
+01-02 14:09:41.417 E/APM_AudioPolicyManager( 5473):   true          -1         -1         40000000 : 00, 
+01-02 14:09:41.417 E/APM_AudioPolicyManager( 5473): invalid volume index range in the curve 11:
+01-02 14:09:41.417 E/APM_AudioPolicyManager( 5473):   Can be muted  Index Min  Index Max  Index Cur [device : index]...
+01-02 14:09:41.417 E/APM_AudioPolicyManager( 5473):   true          -1         -1         40000000 : 00, 
+01-02 14:09:41.417 E/APM_AudioPolicyManager( 5473): invalid volume index range in the curve 12:
+01-02 14:09:41.417 E/APM_AudioPolicyManager( 5473):   Can be muted  Index Min  Index Max  Index Cur [device : index]...
+01-02 14:09:41.417 E/APM_AudioPolicyManager( 5473):   true          -1         -1         40000000 : 00, 
+01-02 14:09:41.417 E/APM_AudioPolicyManager( 5473): invalid volume index range in the curve 13:
+01-02 14:09:41.417 E/APM_AudioPolicyManager( 5473):   Can be muted  Index Min  Index Max  Index Cur [device : index]...
+01-02 14:09:41.417 E/APM_AudioPolicyManager( 5473):   true          -1         -1         40000000 : 00, 
+01-02 14:09:41.421 W/AudioFlinger( 5473): moveEffects() AUDIO_SESSION_OUTPUT_MIX not found in orphans, checking other mix
+01-02 14:09:41.421 W/AudioFlinger( 5473): moveEffects() bad srcIo 0
+01-02 14:09:41.421 I/APM::AudioPolicyEngine( 5473): getDevicesForStrategyInt no device found for strategy 8
+01-02 14:09:41.467 W/AudioFlinger( 5473): no wake lock to update, system not ready yet
+01-02 14:09:41.467 D/AudioFlinger( 5473): updateHalSupportedLatencyModes_l: thread(13) status -38 supported latency modes: { }
+01-02 14:09:41.468 I/AudioFlinger( 5473): openOutput() this 0x74297a20ccf0, module 10 Device AUDIO_DEVICE_OUT_TELEPHONY_TX, @:, SamplingRate 48000, Format 0x000001, Channels 0x3, flags 0
+01-02 14:09:41.468 I/AudioFlinger( 5473): HAL output buffer size 1088 frames, normal sink buffer size 1088 frames
+01-02 14:09:41.468 D/AudioFlinger( 5473): Failed to add event callback
+01-02 14:09:41.469 I/AudioFlinger( 5473): AudioFlinger's thread 0x742bcb0e2790 tid=5490 ready to run
+01-02 14:09:41.469 W/AudioFlinger( 5473): no wake lock to update, system not ready yet
+01-02 14:09:41.469 E/android.hardware.audio@7.1-impl.ranchu( 5474): getPresentationPosition:510 failure: Result::INVALID_STATE
+01-02 14:09:41.469 W/AudioFlinger( 5473): no wake lock to update, system not ready yet
+01-02 14:09:41.470 D/AudioFlinger( 5473): updateHalSupportedLatencyModes_l: thread(21) status -38 supported latency modes: { }
+01-02 14:09:41.471 I/AudioFlinger( 5473): AudioFlinger's thread 0x742bcb018a38 tid=5491 ready to run
+01-02 14:09:41.471 W/AudioFlinger( 5473): no wake lock to update, system not ready yet
+01-02 14:09:41.472 E/android.hardware.audio@7.1-impl.ranchu( 5474): updateSinkMetadata:387 failure: Result::NOT_SUPPORTED
+01-02 14:09:41.472 W/AudioFlinger( 5473): no wake lock to update, system not ready yet
+01-02 14:09:41.472 I/AudioFlinger( 5473): AudioFlinger's thread 0x742bcb018a38 tid=5494 ready to run
+01-02 14:09:41.473 W/AudioFlinger( 5473): no wake lock to update, system not ready yet
+01-02 14:09:41.473 E/android.hardware.audio@7.1-impl.ranchu( 5474): updateSinkMetadata:387 failure: Result::NOT_SUPPORTED
+01-02 14:09:41.473 W/AudioFlinger( 5473): no wake lock to update, system not ready yet
+01-02 14:09:41.474 I/AudioFlinger( 5473): AudioFlinger's thread 0x742bcb018a38 tid=5496 ready to run
+01-02 14:09:41.474 W/AudioFlinger( 5473): no wake lock to update, system not ready yet
+01-02 14:09:41.474 E/android.hardware.audio@7.1-impl.ranchu( 5474): updateSinkMetadata:387 failure: Result::NOT_SUPPORTED
+01-02 14:09:41.474 W/AudioFlinger( 5473): no wake lock to update, system not ready yet
+01-02 14:09:41.475 I/r_submix( 5474): adev_open(name=audio_hw_if)
+01-02 14:09:41.475 W/DeviceHalHidl( 5473): getSoundDoseInterface service android.hardware.audio.sounddose.ISoundDoseFactory/default doesn't exist
+01-02 14:09:41.475 W/AudioFlinger( 5473): loadHwModule() sound dose reporting is not available
+01-02 14:09:41.475 I/AudioFlinger( 5473): loadHwModule() Loaded r_submix audio interface, handle 18
+01-02 14:09:41.476 I/AudioFlinger( 5473): AudioFlinger's thread 0x742bcb018a38 tid=5498 ready to run
+01-02 14:09:41.476 W/AudioFlinger( 5473): no wake lock to update, system not ready yet
+01-02 14:09:41.476 W/AudioFlinger( 5473): no wake lock to update, system not ready yet
+01-02 14:09:41.477 W/DeviceHalHidl( 5473): getSoundDoseInterface service android.hardware.audio.sounddose.ISoundDoseFactory/default doesn't exist
+01-02 14:09:41.477 W/AudioFlinger( 5473): loadHwModule() sound dose reporting is not available
+01-02 14:09:41.477 I/AudioFlinger( 5473): loadHwModule() Loaded bluetooth audio interface, handle 26
+01-02 14:09:41.486 I/audioserver_main( 5473): main: AudioPolicy created
+01-02 14:09:41.486 D/AudioFlinger( 5473): onStateChanged: pid:669  uid:1000  state:unfrozen - no freeze activity
+01-02 14:09:41.487 E/Binder  (  669): 	at android.media.IAudioPolicyService$Stub$Proxy.getPermissionController(IAudioPolicyService.java:4186)
+01-02 14:09:41.487 E/Binder  (  669): 	at com.android.server.audio.DefaultAudioPolicyFacade.getPermissionController(DefaultAudioPolicyFacade.java:70)
+01-02 14:09:41.487 E/Binder  (  669): 	at com.android.server.audio.AudioService.$r8$lambda$J_q66ZH1w7fDMT6LbW_jTq4_yTQ(AudioService.java:15246)
+01-02 14:09:41.487 E/Binder  (  669): 	at com.android.server.audio.AudioService$$ExternalSyntheticLambda44.run(R8$$SyntheticClass:0)
+01-02 14:09:41.487 E/Binder  (  669): 	at com.android.server.audio.DefaultAudioPolicyFacade.$r8$lambda$EvPhot0uiCwwzwlbXK5aaNsewzg(DefaultAudioPolicyFacade.java:91)
+01-02 14:09:41.487 E/Binder  (  669): 	at com.android.server.audio.DefaultAudioPolicyFacade$$ExternalSyntheticLambda2.accept(R8$$SyntheticClass:0)
+01-02 14:09:41.487 D/AudioSystem(  669): getService: IAudioPolicyService retrieved: 0x78115a6e27d0  cached: 0x78115a6e27d0
+01-02 14:09:41.487 W/AudioAnalytics(  587): onAudioServerStart: (key=audio.policy) AudioPolicy ctor after uncaught failure, mStartCount:2 mStopCount:1 uptimeMs:86.703003 loadTimeMs:85.536118
+01-02 14:09:41.605 D/ActivityManager(  669): freezing 2139 com.google.android.as.oss
+01-02 14:09:41.793 D/AudioFlinger( 5473): isLowRamDevice:false totalMemory:4102324224 mClientSharedHeapSize:16777216
+01-02 14:09:41.793 W/APM::AudioPolicyEngine/Base( 5473): setPhoneState() setting same state 0
+01-02 14:09:41.793 W/APM_AudioPolicyManager( 5473): setPhoneState() invalid or same state 0
+01-02 14:09:41.802 I/AudioPolicyInterfaceImpl( 5473): setDeviceAbsoluteVolumeEnabled: deviceAidl AudioDevice{type: AudioDeviceDescription{type: OUT_DEVICE, connection: bt-sco}, address: AudioDeviceAddress{id: }}, enabled 1, streamToDriveAbsAidl 0
+01-02 14:09:41.802 I/APM_AudioPolicyManager( 5473): setDeviceAbsoluteVolumeEnabled: deviceType 0x10, enabled 1, streamToDriveAbs 0
+01-02 14:09:41.802 I/AudioPolicyInterfaceImpl( 5473): setDeviceAbsoluteVolumeEnabled: deviceAidl AudioDevice{type: AudioDeviceDescription{type: OUT_HEARING_AID, connection: wireless}, address: AudioDeviceAddress{id: }}, enabled 1, streamToDriveAbsAidl 3
+01-02 14:09:41.802 I/APM_AudioPolicyManager( 5473): setDeviceAbsoluteVolumeEnabled: deviceType 0x8000000, enabled 1, streamToDriveAbs 3
+01-02 14:09:41.802 I/AudioPolicyInterfaceImpl( 5473): setDeviceAbsoluteVolumeEnabled: deviceAidl AudioDevice{type: AudioDeviceDescription{type: OUT_HEADSET, connection: bt-sco}, address: AudioDeviceAddress{id: }}, enabled 1, streamToDriveAbsAidl 0
+01-02 14:09:41.802 I/APM_AudioPolicyManager( 5473): setDeviceAbsoluteVolumeEnabled: deviceType 0x20, enabled 1, streamToDriveAbs 0
+01-02 14:09:41.802 I/AudioPolicyInterfaceImpl( 5473): setDeviceAbsoluteVolumeEnabled: deviceAidl AudioDevice{type: AudioDeviceDescription{type: OUT_HEADSET, connection: bt-le}, address: AudioDeviceAddress{id: }}, enabled 1, streamToDriveAbsAidl 3
+01-02 14:09:41.802 I/APM_AudioPolicyManager( 5473): setDeviceAbsoluteVolumeEnabled: deviceType 0x20000000, enabled 1, streamToDriveAbs 3
+01-02 14:09:41.802 I/AudioPolicyInterfaceImpl( 5473): setDeviceAbsoluteVolumeEnabled: deviceAidl AudioDevice{type: AudioDeviceDescription{type: OUT_SPEAKER, connection: bt-le}, address: AudioDeviceAddress{id: }}, enabled 1, streamToDriveAbsAidl 3
+01-02 14:09:41.802 I/APM_AudioPolicyManager( 5473): setDeviceAbsoluteVolumeEnabled: deviceType 0x20000001, enabled 1, streamToDriveAbs 3
+01-02 14:09:41.802 I/AudioPolicyInterfaceImpl( 5473): setDeviceAbsoluteVolumeEnabled: deviceAidl AudioDevice{type: AudioDeviceDescription{type: OUT_BROADCAST, connection: bt-le}, address: AudioDeviceAddress{id: }}, enabled 1, streamToDriveAbsAidl 3
+01-02 14:09:41.802 I/APM_AudioPolicyManager( 5473): setDeviceAbsoluteVolumeEnabled: deviceType 0x20000002, enabled 1, streamToDriveAbs 3
+01-02 14:09:41.802 I/AudioPolicyInterfaceImpl( 5473): setDeviceAbsoluteVolumeEnabled: deviceAidl AudioDevice{type: AudioDeviceDescription{type: OUT_HEARING_AID, connection: bt-le}, address: AudioDeviceAddress{id: }}, enabled 1, streamToDriveAbsAidl 3
+01-02 14:09:41.803 I/APM_AudioPolicyManager( 5473): setDeviceAbsoluteVolumeEnabled: deviceType 0x20000004, enabled 1, streamToDriveAbs 3
+01-02 14:09:41.807 I/AudioFlinger( 5473): systemReady
+01-02 14:09:59.574 I/adbd    ( 5432): adbd service requested 'shell,v2,raw:logcat -d -v time | grep -iE 'APM|AudioPolicy|AudioFlinger|DeviceHal|AS[.]|AudioService|audio_hw|ranchu' | tail -80'

@@ -1,0 +1,10 @@
+3 of 9 passed
+ok   opens and connects, with both noise filters and the microphone always on  — 52 pieces a second, 39 ms the longest wait
+FAIL ear buds in, over Wi-Fi  — Robin didn't hear '^count Jamie'; heard: []
+FAIL ear buds out again  — Robin didn't hear '^count Jamie'; heard: []
+FAIL from Wi-Fi to mobile data, and then the ear buds in  — Robin didn't hear '^count Jamie'; heard: []
+FAIL back to Wi-Fi with the ear buds in, and then out  — Robin didn't hear '^count Jamie'; heard: []
+FAIL in and out quickly, with the network changing in between  — Robin didn't hear '^count Jamie'; heard: []
+FAIL in a pocket: the screen off, the connection lost for long, and the ear buds in  — 0 pieces a second, 0 ms the longest wait
+ok   phone: no crash, no hang on Android 17 (API 37.2)
+ok   phone: Android 17's strict rules for sound held nothing back

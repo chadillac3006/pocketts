@@ -62,6 +62,7 @@
     <string name="favourite_channel">Kanava, jolle liitytään</string>
     <string name="favourite_channel_hint">Palvelimen oletuskanava</string>
     <string name="favourite_channel_desc">Kanavan nimi kirjoitettuna kuten palvelin sen näyttää. Toisen kanavan sisällä olevalle anna polku: Pelit/Aula.</string>
+    <string name="favourite_channel_pick">Tai valitse se palvelimella: paina kanavaa luettelossa pitkään ja valitse ”Liity tänne yhdistettäessä”.</string>
     <string name="channel_not_joined">Kanavalle %1$s ei päästy: sellaista kanavaa ei ole tai sen salasana on väärä. Olet palvelimen oletuskanavalla.</string>
     <string name="update_title">Teamsheep %1$s on julkaistu</string>
     <string name="update_text">Tätä (%1$s) uudempi versio on GitHubissa.</string>
@@ -231,6 +232,8 @@
     <string name="update_check_failed">GitHub ei vastannut. Yritä myöhemmin uudelleen.</string>
     <string name="general_screen_on">Pidä näyttö päällä</string>
     <string name="general_screen_on_desc">Näyttö ei sammu, kun olet yhdistettynä ja sovellus on auki. Kun jaat tai katsot striimiä, se pysyy päällä joka tapauksessa.</string>
+    <string name="general_last_channel">Palaa viimeksi käytetylle kanavalle</string>
+    <string name="general_last_channel_desc">Kun yhdistät palvelimeen, palaat kanavalle, jolla olit siellä viimeksi. Palvelimelle valitsemasi kanava menee edelle.</string>
     <string name="general_spacers">Salli liittyminen välikappaleisiin</string>
     <string name="general_spacers_desc">Välikappaleen (kanavalistan erotinviivan tai otsikon) napauttaminen liittyy siihen kuten mihin tahansa kanavaan. Jotkin palvelimet käyttävät sellaista AFK-kanavanaan. Pois päältä välikappaleisiin ei voi liittyä vahingossa napauttamalla.</string>
     <string name="history_title">Keskusteluhistoria</string>
@@ -698,6 +701,9 @@
     <string name="channel_info_here">Olet tällä kanavalla</string>
     <string name="channel_info_talk_power">Vaadittu puheoikeuden taso</string>
     <string name="channel_info_default">Palvelimen oletuskanava</string>
+    <string name="start_channel">Liity tänne yhdistettäessä</string>
+    <string name="start_channel_off">Älä liity tänne yhdistettäessä</string>
+    <string name="start_channel_here">Liityt tänne yhdistettäessä</string>
     <string name="channel_info_no_description">Ei kuvausta</string>
     <string name="channel_info_loading">Ladataan…</string>
     <string name="channel_info_arrange">Järjestä</string>

@@ -62,6 +62,7 @@
     <string name="favourite_channel">Kanál, do kterého se připojit</string>
     <string name="favourite_channel_hint">Výchozí kanál serveru</string>
     <string name="favourite_channel_desc">Název kanálu tak, jak ho zobrazuje server. U kanálu uvnitř jiného zadejte cestu: Hry/Lobby.</string>
+    <string name="favourite_channel_pick">Nebo ho vyberte na serveru: podržte kanál v seznamu a zvolte „Při připojení vstoupit sem“.</string>
     <string name="channel_not_joined">Do kanálu %1$s se nepodařilo vstoupit: takový kanál neexistuje, nebo je jeho heslo špatné. Jste ve výchozím kanálu serveru.</string>
     <string name="update_title">Vyšla verze Teamsheep %1$s</string>
     <string name="update_text">Na GitHub je dostupná novější verze než tato (%1$s).</string>
@@ -245,6 +246,8 @@
     <string name="update_check_failed">GitHub neodpověděl. Zkuste to později.</string>
     <string name="general_screen_on">Ponechat obrazovku zapnutou</string>
     <string name="general_screen_on_desc">Obrazovka nezhasne, dokud jste připojeni a aplikace je otevřená. Při sdílení nebo sledování přenosu zůstává zapnutá vždy.</string>
+    <string name="general_last_channel">Vracet se do posledního kanálu</string>
+    <string name="general_last_channel_desc">Při připojení k serveru se vrátíte do kanálu, ve kterém jste tam byli naposledy. Kanál, který jste pro server vybrali, má přednost.</string>
     <string name="general_spacers">Povolit vstup do oddělovacích kanálů</string>
     <string name="general_spacers_desc">Klepnutím na oddělovač (dělicí čáru nebo nadpis v seznamu kanálů) do něj vstoupíte jako do běžného kanálu. Některé servery ho používají jako AFK kanál. Při vypnutí této volby do oddělovače omylem nevstoupíte.</string>
     <string name="history_title">Historie chatu</string>
@@ -754,6 +757,9 @@
     <string name="channel_info_here">Jste v tomto kanálu</string>
     <string name="channel_info_talk_power">Požadovaná úroveň práva mluvit</string>
     <string name="channel_info_default">Výchozí kanál serveru</string>
+    <string name="start_channel">Při připojení vstoupit sem</string>
+    <string name="start_channel_off">Při připojení sem nevstupovat</string>
+    <string name="start_channel_here">Při připojení vstupujete sem</string>
     <string name="channel_info_no_description">Bez popisu</string>
     <string name="channel_info_loading">Načítání…</string>
     <string name="channel_info_arrange">Uspořádat</string>

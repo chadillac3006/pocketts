@@ -9,6 +9,7 @@ import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.Dns
 import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.Forum
+import androidx.compose.material.icons.rounded.PushPin
 import androidx.compose.material.icons.automirrored.rounded.Chat
 import androidx.compose.material.icons.automirrored.rounded.VolumeDown
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
@@ -350,6 +351,8 @@ fun ChannelInfoDialog(
     whispered: Boolean = false,
     onWhisper: (() -> Unit)? = null,
     onNewBelow: (() -> Unit)? = null,
+    start: Boolean = false, // joined when connecting
+    onStart: (() -> Unit)? = null,
 ) {
     // The description comes a moment after asking; empty after that, there's none
     var waited by remember { mutableStateOf(false) }
@@ -389,6 +392,7 @@ fun ChannelInfoDialog(
                 if (ch.neededTalkPower > 0) InfoChip(stringResource(R.string.channel_info_talk_power) + ": ${ch.neededTalkPower}")
                 if (ch.hasPassword) InfoChip(null, androidx.compose.material.icons.Icons.Rounded.Lock, stringResource(R.string.channel_password_subtitle))
                 if (ch.isDefault) InfoChip(stringResource(R.string.channel_info_default))
+                if (start) InfoChip(stringResource(R.string.start_channel_here), androidx.compose.material.icons.Icons.Rounded.PushPin)
             }
             // The description as it is, without a heading: the window is about this channel
             val description = ch.description.trim()
@@ -401,6 +405,12 @@ fun ChannelInfoDialog(
             }
             // What can be done, one row each, as the Groups window's rows; the admin ones in a box of their own
             val actions = buildList<@Composable (Boolean) -> Unit> {
+                if (onStart != null) add { first ->
+                    ActionRow(
+                        androidx.compose.material.icons.Icons.Rounded.PushPin,
+                        stringResource(if (start) R.string.start_channel_off else R.string.start_channel), first, onClick = onStart,
+                    )
+                }
                 if (onFiles != null) add { first -> ActionRow(androidx.compose.material.icons.Icons.Rounded.Folder, stringResource(R.string.files_title), first, more = true, onClick = onFiles) }
                 if (onWhisper != null) add { first ->
                     // Everyone in it hears a whisper (not its sub-channels)

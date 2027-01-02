@@ -62,6 +62,7 @@
     <string name="favourite_channel">Katılınacak kanal</string>
     <string name="favourite_channel_hint">Sunucunun varsayılan kanalı</string>
     <string name="favourite_channel_desc">Kanalın adı, sunucunun gösterdiği gibi yazılmış hâliyle. Başka bir kanalın içindeki bir kanal için yolunu yaz: Oyunlar/Lobi.</string>
+    <string name="favourite_channel_pick">Ya da sunucuda seç: listede bir kanala basılı tut, sonra “Bağlanınca buraya katıl”.</string>
     <string name="channel_not_joined">%1$s kanalına katılınamadı: böyle bir kanal yok ya da şifresi yanlış. Sunucunun varsayılan kanalındasın.</string>
     <string name="update_title">Teamsheep %1$s çıktı</string>
     <string name="update_text">Bu sürümden (%1$s) daha yenisi GitHub üzerinde yayında.</string>
@@ -231,6 +232,8 @@
     <string name="update_check_failed">GitHub yanıt vermedi. Daha sonra tekrar dene.</string>
     <string name="general_screen_on">Ekranı açık tut</string>
     <string name="general_screen_on_desc">Bağlıyken ve uygulama açıkken ekran kararmaz. Yayın paylaşırken ya da izlerken ekran zaten açık kalır.</string>
+    <string name="general_last_channel">Son kanalına dön</string>
+    <string name="general_last_channel_desc">Bir sunucuya bağlanınca orada en son bulunduğun kanala dönersin. Sunucu için seçtiğin kanal önceliklidir.</string>
     <string name="general_spacers">Ayırıcı kanallara katılmaya izin ver</string>
     <string name="general_spacers_desc">Bir ayırıcıya (kanal listesindeki bir ayırma çizgisi ya da başlık) dokunmak, ona her kanal gibi katılır. Bazı sunucular birini AFK kanalı olarak kullanır. Kapalıyken ayırıcılara yanlışlıkla dokunarak katılınamaz.</string>
     <string name="history_title">Sohbet geçmişi</string>
@@ -698,6 +701,9 @@
     <string name="channel_info_here">Bu kanaldasın</string>
     <string name="channel_info_talk_power">Gereken konuşma gücü</string>
     <string name="channel_info_default">Sunucunun varsayılan kanalı</string>
+    <string name="start_channel">Bağlanınca buraya katıl</string>
+    <string name="start_channel_off">Bağlanınca buraya katılma</string>
+    <string name="start_channel_here">Bağlanınca buraya katılırsın</string>
     <string name="channel_info_no_description">Açıklama yok</string>
     <string name="channel_info_loading">Yükleniyor…</string>
     <string name="channel_info_arrange">Sırala</string>

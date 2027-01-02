@@ -710,8 +710,9 @@ fun FavoriteDialog(
                 TsField(nick, { nick = it }, stringResource(R.string.favourite_nickname))
                 TsField(pw, { pw = it }, stringResource(R.string.server_password), password = true)
                 TsField(channel, { channel = it }, stringResource(R.string.favourite_channel), placeholder = stringResource(R.string.favourite_channel_hint))
+                // The easy way while nothing is typed; else how to write it
+                Text(stringResource(if (channel.isBlank()) R.string.favourite_channel_pick else R.string.favourite_channel_desc), color = Ts.muted, fontSize = 12.sp)
                 if (channel.isNotBlank()) {
-                    Text(stringResource(R.string.favourite_channel_desc), color = Ts.muted, fontSize = 12.sp)
                     TsField(channelPw, { channelPw = it }, stringResource(R.string.channel_password), password = true)
                 }
                 FolderChoice(folders, folder, newFolder, onFolder = { folder = it; newFolder = null }, onNew = { newFolder = it })

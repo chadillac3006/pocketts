@@ -62,6 +62,7 @@
     <string name="favourite_channel">Kanal beim Verbinden</string>
     <string name="favourite_channel_hint">Der Standardkanal des Servers</string>
     <string name="favourite_channel_desc">Der Name des Kanals, so geschrieben, wie der Server ihn zeigt. Für einen Kanal in einem anderen den Pfad angeben: Spiele/Lobby.</string>
+    <string name="favourite_channel_pick">Oder auf dem Server wählen: einen Kanal in der Liste gedrückt halten, dann „Beim Verbinden hierher“.</string>
     <string name="channel_not_joined">%1$s konnte nicht betreten werden: Diesen Kanal gibt es nicht, oder sein Passwort ist falsch. Du bist im Standardkanal des Servers.</string>
     <string name="update_title">Teamsheep %1$s ist erschienen</string>
     <string name="update_text">Eine neuere Version als diese (%1$s) gibt es auf GitHub.</string>
@@ -231,6 +232,8 @@
     <string name="update_check_failed">GitHub hat nicht geantwortet. Versuche es später noch einmal.</string>
     <string name="general_screen_on">Bildschirm anlassen</string>
     <string name="general_screen_on_desc">Der Bildschirm wird nicht dunkel, solange du verbunden bist und die App offen ist. Während du einen Stream teilst oder ansiehst, bleibt er ohnehin an.</string>
+    <string name="general_last_channel">Zurück in den letzten Kanal</string>
+    <string name="general_last_channel_desc">Beim Verbinden mit einem Server kommst du in den Kanal, in dem du dort zuletzt warst. Ein Kanal, den du für den Server gewählt hast, geht vor.</string>
     <string name="general_spacers">Abstandshalter betreten erlauben</string>
     <string name="general_spacers_desc">Ein Tippen auf einen Abstandshalter (eine Trennlinie oder Überschrift in der Channel-Liste) betritt ihn wie jeden Channel. Manche Server nutzen einen als AFK-Channel. Aus, lassen sich Abstandshalter nicht durch ein versehentliches Tippen betreten.</string>
     <string name="history_title">Chatverlauf</string>
@@ -698,6 +701,9 @@
     <string name="channel_info_here">Du bist in diesem Channel</string>
     <string name="channel_info_talk_power">Benötigte Sprachberechtigung</string>
     <string name="channel_info_default">Der Standard-Channel des Servers</string>
+    <string name="start_channel">Beim Verbinden hierher</string>
+    <string name="start_channel_off">Beim Verbinden nicht mehr hierher</string>
+    <string name="start_channel_here">Hierher kommst du beim Verbinden</string>
     <string name="channel_info_no_description">Keine Beschreibung</string>
     <string name="channel_info_loading">Wird geladen …</string>
     <string name="channel_info_arrange">Anordnen</string>

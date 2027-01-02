@@ -66,6 +66,7 @@
     <string name="favourite_channel">Канал для входу</string>
     <string name="favourite_channel_hint">Типовий канал сервера</string>
     <string name="favourite_channel_desc">Назва каналу так, як її показує сервер. Для каналу всередині іншого вкажіть шлях: Games/Lobby.</string>
+    <string name="favourite_channel_pick">Або виберіть його на сервері: утримуйте канал у списку, потім «Заходити сюди під час підключення».</string>
     <string name="channel_not_joined">Не вдалося зайти в %1$s: такого каналу немає або пароль неправильний. Ви в типовому каналі сервера.</string>
     <string name="update_title">Вийшов Teamsheep %1$s</string>
     <string name="update_text">На GitHub є новіша версія, ніж ця (%1$s).</string>
@@ -249,6 +250,8 @@
     <string name="update_check_failed">GitHub не відповів. Спробуйте пізніше.</string>
     <string name="general_screen_on">Не вимикати екран</string>
     <string name="general_screen_on_desc">Екран не гасне, поки ви підключені й застосунок відкритий. Під час трансляції чи перегляду він і так не гасне.</string>
+    <string name="general_last_channel">Повертатися в останній канал</string>
+    <string name="general_last_channel_desc">Під час підключення до сервера ви повертаєтеся в канал, де були там востаннє. Канал, вибраний для сервера, має перевагу.</string>
     <string name="general_spacers">Дозволити вхід у канали-розділювачі</string>
     <string name="general_spacers_desc">Дотик до розділювача (лінії чи заголовка в списку каналів) переносить у нього, як у звичайний канал. Деякі сервери використовують його як AFK-канал. Якщо вимкнено, у розділювач не потрапити випадковим дотиком.</string>
     <string name="history_title">Історія чату</string>
@@ -758,6 +761,9 @@
     <string name="channel_info_here">Ви в цьому каналі</string>
     <string name="channel_info_talk_power">Потрібна сила голосу (talk power)</string>
     <string name="channel_info_default">Типовий канал сервера</string>
+    <string name="start_channel">Заходити сюди під час підключення</string>
+    <string name="start_channel_off">Не заходити сюди під час підключення</string>
+    <string name="start_channel_here">Під час підключення ви заходите сюди</string>
     <string name="channel_info_no_description">Без опису</string>
     <string name="channel_info_loading">Завантаження…</string>
     <string name="channel_info_arrange">Упорядкувати</string>

@@ -848,6 +848,9 @@ private fun General(v: VoiceSettings, onChange: (VoiceSettings) -> Unit) {
     }
     Section(stringResource(R.string.view_channels), Icons.Rounded.AccountTree) {
         row {
+            Toggle(stringResource(R.string.general_last_channel), v.lastChannel, info = stringResource(R.string.general_last_channel_desc)) { onChange(v.copy(lastChannel = it)) }
+        }
+        row {
             Toggle(stringResource(R.string.general_spacers), v.joinSpacers, info = stringResource(R.string.general_spacers_desc)) { onChange(v.copy(joinSpacers = it)) }
         }
     }

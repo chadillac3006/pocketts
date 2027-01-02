@@ -63,6 +63,7 @@
     <string name="favourite_channel">کانال برای پیوستن</string>
     <string name="favourite_channel_hint">کانال پیش‌فرض سرور</string>
     <string name="favourite_channel_desc">نام کانال، همان‌طور که سرور نشان می‌دهد. برای کانالی داخل کانال دیگر، مسیرش را بنویسید: Games/Lobby.</string>
+    <string name="favourite_channel_pick">یا آن را در سرور انتخاب کنید: کانالی را در فهرست نگه دارید، سپس «هنگام اتصال، پیوستن به اینجا».</string>
     <string name="channel_not_joined">پیوستن به %1$s ممکن نشد: چنین کانالی نیست، یا رمزش اشتباه است. شما در کانال پیش‌فرض سرور هستید.</string>
     <string name="update_title">Teamsheep %1$s منتشر شد</string>
     <string name="update_text">نسخه‌ای جدیدتر از این نسخه (%1$s) در GitHub هست.</string>
@@ -244,6 +245,8 @@
     <string name="update_check_failed">GitHub پاسخ نداد. بعداً دوباره امتحان کنید.</string>
     <string name="general_screen_on">روشن ماندن صفحه</string>
     <string name="general_screen_on_desc">تا وقتی وصل هستید و برنامه باز است، صفحه خاموش نمی‌شود. هنگام اشتراک‌گذاری یا تماشای استریم، صفحه در هر صورت روشن می‌ماند.</string>
+    <string name="general_last_channel">بازگشت به آخرین کانال</string>
+    <string name="general_last_channel_desc">هنگام اتصال به سرور، به آخرین کانالی که آنجا بودید برمی‌گردید. کانالی که برای سرور انتخاب کرده‌اید اولویت دارد.</string>
     <string name="general_spacers">اجازه پیوستن به کانال‌های جداکننده</string>
     <string name="general_spacers_desc">زدن روی جداکننده (خط یا عنوانی در فهرست کانال‌ها) مثل هر کانال دیگری شما را به آن می‌برد. برخی سرورها از یکی از آن‌ها به‌عنوان کانال AFK استفاده می‌کنند. اگر خاموش باشد، با یک لمس اتفاقی وارد جداکننده‌ها نمی‌شوید.</string>
     <string name="history_title">تاریخچه چت</string>
@@ -731,6 +734,9 @@
     <string name="channel_info_here">شما در این کانال هستید</string>
     <string name="channel_info_talk_power">قدرت صحبت لازم</string>
     <string name="channel_info_default">کانال پیش‌فرض سرور</string>
+    <string name="start_channel">هنگام اتصال، پیوستن به اینجا</string>
+    <string name="start_channel_off">هنگام اتصال، نپیوستن به اینجا</string>
+    <string name="start_channel_here">هنگام اتصال به اینجا می‌پیوندید</string>
     <string name="channel_info_no_description">بدون توضیحات</string>
     <string name="channel_info_loading">در حال بارگیری…</string>
     <string name="channel_info_arrange">مرتب کردن</string>

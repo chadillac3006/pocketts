@@ -131,6 +131,8 @@ interface ServerActions {
     fun toggleWhisperPerson(person: ServerModel.Client) {}
     /** A channel (everyone in it) on the whisper list, or off it. */
     fun toggleWhisperChannel(channel: ServerModel.Channel) {}
+    /** The channel to join from now on when connecting to this server; null: the server's default one. */
+    fun setStartChannel(channel: ServerModel.Channel?) {}
     fun clearWhisper() {}
     /** Asks how someone's line is doing; it comes into the state. */
     fun askLine(person: ServerModel.Client) {}
@@ -379,6 +381,7 @@ fun ServerScreen(
                         addingFavorite = io.github.korppujauho.pocketts.Favorite(
                             state.address, state.serverName, folder = favorites.firstOrNull()?.folder.orEmpty(),
                             identity = state.identity.takeIf { it != default }.orEmpty(),
+                            channel = state.start?.path.orEmpty(), channelId = state.start?.id ?: 0,
                         )
                     },
                 )
@@ -474,7 +477,7 @@ fun ServerScreen(
                         items,
                         TreeContext(
                             state.ownId, state.ownChannel, voices, state.serverKey, state.badges, actions::watch,
-                            search = if (searching) TreeSearch(query, currentHit) else null,
+                            search = if (searching) TreeSearch(query, currentHit) else null, startChannel = state.start?.id ?: 0,
                         ) { it.id !in state.cannotTalk },
                         onChannel = { ch ->
                             if (ch.id == state.ownChannel) return@ChannelTree
@@ -757,6 +760,8 @@ fun ServerScreen(
             }) else null,
             whispered = ch.id in state.whisperTo.channels,
             onWhisper = if (state.phase == Session.Phase.CONNECTED) ({ actions.toggleWhisperChannel(ch) }) else null,
+            start = ch.id == state.start?.id,
+            onStart = if (state.phase == Session.Phase.CONNECTED) ({ actions.setStartChannel(if (ch.id == state.start?.id) null else ch) }) else null,
         )
     }
     channelDialog?.let { d ->

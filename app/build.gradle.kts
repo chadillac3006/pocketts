@@ -26,8 +26,8 @@ android {
         minSdk = 29
         targetSdk = 36
         // Teamsheep's own version, and the PocketTS version it's built from: both show in Settings › Advanced › About
-        versionCode = 2
-        versionName = "0.1.0-test2"
+        versionCode = 3
+        versionName = "0.1.0-test3"
         buildConfigField("String", "BASED_ON", "\"1.11.1\"")
         // Phones (WebRTC's native code is large; these two cover practically every phone)
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }

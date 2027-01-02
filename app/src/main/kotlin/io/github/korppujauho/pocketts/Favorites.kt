@@ -25,6 +25,7 @@ data class Favorite(
     val identity: String = "", // the identity it connects with ("" or one since deleted: the default one)
 ) {
     val label: String get() = name.ifBlank { address }
+    val start: StartChannel? get() = channel.takeIf { it.isNotBlank() }?.let { StartChannel(it, channelId) }
 }
 
 object Favorites {
@@ -107,6 +108,16 @@ object Favorites {
         // At most one connects automatically
         val others = if (new.auto) list.map { if (it == old) it else it.copy(auto = false) } else list
         return if (new.folder == old.folder) others.map { if (it == old) new else it } else others.filter { it != old } + new
+    }
+
+    /**
+     * Another channel to join on a server ([to]; null: its default one), for the favourites that went to [from] there:
+     * one that has a channel of its own keeps it. The password stays with the channel it's for.
+     */
+    fun starting(list: List<Favorite>, address: String, from: StartChannel?, to: StartChannel?): List<Favorite> = list.map {
+        if (!same(it.address, address) || it.channel != from?.path.orEmpty()) return@map it
+        val sameChannel = from != null && to != null && (from.id == 0 || from.id == to.id)
+        it.copy(channel = to?.path.orEmpty(), channelId = to?.id ?: 0, channelPassword = if (sameChannel) it.channelPassword else "")
     }
 
     /** A folder renamed; a name another folder has joins the two (the favourites keep their order). */

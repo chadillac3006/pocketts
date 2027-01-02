@@ -2,6 +2,16 @@
 
 What Teamsheep changes on top of PocketTS. PocketTS's own changes are in [CHANGELOG.md](CHANGELOG.md).
 
+## 0.1.0-test3 (2027-01-02)
+
+- **Choose the channel you connect to:** hold a channel in the list and tap "Join here when connecting". From then on you
+  come straight into that channel, not into the server's default one. A pin in the list marks it, and the same menu takes it
+  back. It works with and without a favourite. A favourite shows it under "Channel to join", where you can still type a name.
+- **It finds the channel again:** also after it was renamed or moved. When it's gone, the app says so and you're in the
+  server's default channel. A channel with a password needs its password remembered once, or the app asks for it.
+- **Or always back to the last one:** Settings › General › Channels has "Go back to your last channel". It's off unless you
+  turn it on. A channel you chose comes first.
+
 ## 0.1.0-test2 (2026-12-31)
 
 - **Check for updates when you like:** a new button asks GitHub at once whether a newer Teamsheep is out. It's in the What's

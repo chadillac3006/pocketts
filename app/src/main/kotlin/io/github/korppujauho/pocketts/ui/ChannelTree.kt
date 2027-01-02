@@ -36,6 +36,7 @@ import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material.icons.outlined.MicExternalOff
+import androidx.compose.material.icons.rounded.PushPin
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -88,6 +89,7 @@ data class TreeContext(
     val onWatch: ((ServerModel.Client) -> Unit)? = null,
     // A search open over the list: what it finds is marked in the names, the match jumped to more strongly
     val search: TreeSearch? = null,
+    val startChannel: Int = 0, // joined when connecting: marked with a pin
     val canTalk: (ServerModel.Client) -> Boolean,
 )
 
@@ -142,14 +144,15 @@ private fun ChannelBox(
             if (sub) drawRect(edge, size = Size(2.dp.toPx(), size.height)) // a sub-channel's edge
         },
     ) {
-        ChannelTitle(ch, ctx.server, onLongClick = onLongChannel?.let { { it(ch) } }, search = ctx.search) { onChannel(ch) }
+        ChannelTitle(ch, ctx.server, onLongClick = onLongChannel?.let { { it(ch) } }, search = ctx.search, start = ch.id == ctx.startChannel) { onChannel(ch) }
         for (c in item.node.clients) PersonRow(c, ctx) { onPerson(c) }
     }
 }
 
 @Composable
 internal fun ChannelTitle(
-    ch: ServerModel.Channel, server: String, onLongClick: (() -> Unit)? = null, search: TreeSearch? = null, onClick: () -> Unit,
+    ch: ServerModel.Channel, server: String, onLongClick: (() -> Unit)? = null, search: TreeSearch? = null, start: Boolean = false,
+    onClick: () -> Unit,
 ) {
     val spacer = ch.spacer
     val banner: Any? = ch.bannerUrl.takeIf { it.isNotEmpty() }?.let { url ->
@@ -158,7 +161,7 @@ internal fun ChannelTitle(
     }
     Box(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
         if (banner != null) Banner(banner, spacer?.align)
-        ChannelTitleRow(ch, spacer, server, onLongClick, search, onClick)
+        ChannelTitleRow(ch, spacer, server, onLongClick, search, start, onClick)
     }
 }
 
@@ -231,7 +234,8 @@ internal fun androidx.compose.foundation.layout.BoxScope.BannerPicture(picture: 
 
 @Composable
 private fun ChannelTitleRow(
-    ch: ServerModel.Channel, spacer: ServerModel.Spacer?, server: String, onLongClick: (() -> Unit)?, search: TreeSearch?, onClick: () -> Unit,
+    ch: ServerModel.Channel, spacer: ServerModel.Spacer?, server: String, onLongClick: (() -> Unit)?, search: TreeSearch?,
+    start: Boolean, onClick: () -> Unit,
 ) {
     Row(
         Modifier.fillMaxWidth().searchCurrent(search?.current == SearchHit(ch.id))
@@ -250,6 +254,10 @@ private fun ChannelTitleRow(
             highlighted(ch.displayName, search?.query), color = Ts.title, fontWeight = FontWeight.SemiBold, fontSize = 14.sp,
             maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
         )
+        if (start) {
+            Icon(Icons.Rounded.PushPin, contentDescription = stringResource(R.string.start_channel_here), tint = Ts.accent, modifier = Modifier.size(14.dp))
+            if (ch.hasPassword) Spacer(Modifier.width(6.dp))
+        }
         if (ch.hasPassword) Icon(Icons.Filled.Lock, contentDescription = stringResource(R.string.channel_has_password), tint = Ts.muted, modifier = Modifier.size(14.dp))
     }
 }

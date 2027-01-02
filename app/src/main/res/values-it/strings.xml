@@ -62,6 +62,7 @@
     <string name="favourite_channel">Canale in cui entrare</string>
     <string name="favourite_channel_hint">Il canale predefinito del server</string>
     <string name="favourite_channel_desc">Il nome del canale, scritto come lo mostra il server. Per un canale dentro un altro, indica il percorso: Giochi/Lobby.</string>
+    <string name="favourite_channel_pick">Oppure sceglilo nel server: tieni premuto un canale nell\'elenco, poi «Entra qui alla connessione».</string>
     <string name="channel_not_joined">Impossibile entrare in %1$s: il canale non esiste o la password è sbagliata. Sei nel canale predefinito del server.</string>
     <string name="update_title">È uscito Teamsheep %1$s</string>
     <string name="update_text">Su GitHub c\'è una versione più recente di questa (%1$s).</string>
@@ -235,6 +236,8 @@
     <string name="update_check_failed">GitHub non ha risposto. Riprova più tardi.</string>
     <string name="general_screen_on">Mantieni lo schermo acceso</string>
     <string name="general_screen_on_desc">Lo schermo non si spegne mentre sei connesso e l\'app è aperta. Mentre condividi o guardi uno stream, resta comunque acceso.</string>
+    <string name="general_last_channel">Torna all\'ultimo canale</string>
+    <string name="general_last_channel_desc">Quando ti connetti a un server torni nel canale in cui eri l\'ultima volta. Un canale che hai scelto per il server ha la precedenza.</string>
     <string name="general_spacers">Consenti di entrare nei canali spaziatori</string>
     <string name="general_spacers_desc">Toccare uno spaziatore (una linea divisoria o un titolo nella lista dei canali) ti fa entrare come in qualsiasi canale. Alcuni server ne usano uno come canale AFK. Se disattivato, non puoi entrarci con un tocco per sbaglio.</string>
     <string name="history_title">Cronologia chat</string>
@@ -719,6 +722,9 @@
     <string name="channel_info_here">Sei in questo canale</string>
     <string name="channel_info_talk_power">Potere di parola richiesto</string>
     <string name="channel_info_default">Il canale predefinito del server</string>
+    <string name="start_channel">Entra qui alla connessione</string>
+    <string name="start_channel_off">Non entrare qui alla connessione</string>
+    <string name="start_channel_here">Entri qui alla connessione</string>
     <string name="channel_info_no_description">Nessuna descrizione</string>
     <string name="channel_info_loading">Caricamento…</string>
     <string name="channel_info_arrange">Riordina</string>

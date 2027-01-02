@@ -119,6 +119,11 @@ class Phone:
         self.d.click(x, y)
         time.sleep(0.6)
 
+    def hold(self, label, seconds=10, last=False):
+        x, y = self.middle(self.find(label, seconds, last=last))
+        self.d.long_click(x, y, 0.9)
+        time.sleep(0.6)
+
     def scroll_to(self, label, part=False, swipes=8):
         w, h = self.d.window_size()
         for _ in range(swipes):

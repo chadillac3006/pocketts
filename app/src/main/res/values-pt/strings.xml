@@ -62,6 +62,7 @@
     <string name="favourite_channel">Canal para entrar</string>
     <string name="favourite_channel_hint">O canal padrão do servidor</string>
     <string name="favourite_channel_desc">O nome do canal, escrito como o servidor mostra. Para um canal dentro de outro, informe o caminho: Jogos/Lobby.</string>
+    <string name="favourite_channel_pick">Ou escolha no servidor: segure um canal na lista e toque em “Entrar aqui ao conectar”.</string>
     <string name="channel_not_joined">Não foi possível entrar em %1$s: esse canal não existe ou a senha está errada. Você está no canal padrão do servidor.</string>
     <string name="update_title">Saiu o Teamsheep %1$s</string>
     <string name="update_text">Uma versão mais nova que esta (%1$s) está no GitHub.</string>
@@ -232,6 +233,8 @@
     <string name="update_check_failed">O GitHub não respondeu. Tente de novo mais tarde.</string>
     <string name="general_screen_on">Manter a tela ligada</string>
     <string name="general_screen_on_desc">A tela não apaga enquanto você está conectado e o app está aberto. Enquanto você compartilha ou assiste a uma transmissão, ela fica ligada de qualquer forma.</string>
+    <string name="general_last_channel">Voltar ao último canal</string>
+    <string name="general_last_channel_desc">Ao conectar a um servidor, você volta ao canal em que esteve lá por último. Um canal que você escolheu para o servidor tem prioridade.</string>
     <string name="general_spacers">Permitir entrar em espaçadores</string>
     <string name="general_spacers_desc">Tocar em um espaçador (uma linha divisória ou um título na lista de canais) entra nele como em qualquer canal. Alguns servidores usam um como canal AFK. Desligado, não dá para entrar em espaçadores com um toque acidental.</string>
     <string name="history_title">Histórico do chat</string>
@@ -710,6 +713,9 @@
     <string name="channel_info_here">Você está neste canal</string>
     <string name="channel_info_talk_power">Poder de fala necessário</string>
     <string name="channel_info_default">O canal padrão do servidor</string>
+    <string name="start_channel">Entrar aqui ao conectar</string>
+    <string name="start_channel_off">Não entrar aqui ao conectar</string>
+    <string name="start_channel_here">Você entra aqui ao conectar</string>
     <string name="channel_info_no_description">Sem descrição</string>
     <string name="channel_info_loading">Carregando…</string>
     <string name="channel_info_arrange">Organizar</string>

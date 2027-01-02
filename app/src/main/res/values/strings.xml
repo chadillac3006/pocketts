@@ -67,6 +67,7 @@
     <string name="favourite_channel">Channel to join</string>
     <string name="favourite_channel_hint">The server\'s default channel</string>
     <string name="favourite_channel_desc">The channel\'s name, written as the server shows it. For a channel inside another one, give its path: Games/Lobby.</string>
+    <string name="favourite_channel_pick">Or choose it on the server: hold a channel in the list, then “Join here when connecting”.</string>
     <string name="channel_not_joined">Couldn\'t join %1$s: there\'s no such channel, or its password is wrong. You\'re in the server\'s default channel.</string>
     <string name="update_title">Teamsheep %1$s is out</string>
     <string name="update_text">A newer version than this one (%1$s) is on GitHub.</string>
@@ -248,6 +249,8 @@
     <string name="update_check_failed">GitHub didn\'t answer. Try again later.</string>
     <string name="general_screen_on">Keep the screen on</string>
     <string name="general_screen_on_desc">The screen doesn\'t go dark while you\'re connected and the app is open. While you share or watch a stream, it stays on anyway.</string>
+    <string name="general_last_channel">Go back to your last channel</string>
+    <string name="general_last_channel_desc">When you connect to a server, you\'re back in the channel you were in last there. A channel you chose for the server comes first.</string>
     <string name="general_spacers">Allow joining spacer channels</string>
     <string name="general_spacers_desc">Tapping a spacer (a divider line or title in the channel list) joins it like any channel. Some servers use one as their AFK channel. Off, spacers can\'t be joined by a stray tap.</string>
     <string name="history_title">Chat history</string>
@@ -736,6 +739,9 @@
     <string name="channel_info_here">You\'re in this channel</string>
     <string name="channel_info_talk_power">Needed talk power</string>
     <string name="channel_info_default">The server\'s default channel</string>
+    <string name="start_channel">Join here when connecting</string>
+    <string name="start_channel_off">Don\'t join here when connecting</string>
+    <string name="start_channel_here">You join here when connecting</string>
     <string name="channel_info_no_description">No description</string>
     <string name="channel_info_loading">Loading…</string>
     <string name="channel_info_arrange">Arrange</string>

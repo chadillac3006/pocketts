@@ -65,6 +65,7 @@
     <string name="favourite_channel">القناة التي تنضم إليها</string>
     <string name="favourite_channel_hint">القناة الافتراضية للخادم</string>
     <string name="favourite_channel_desc">اسم القناة كما يعرضه الخادم. لقناة داخل قناة أخرى، اكتب مسارها: ألعاب/الردهة.</string>
+    <string name="favourite_channel_pick">أو اخترها داخل الخادم: اضغط مطولًا على قناة في القائمة، ثم «الانضمام إلى هنا عند الاتصال».</string>
     <string name="channel_not_joined">تعذّر الانضمام إلى %1$s: لا توجد قناة بهذا الاسم، أو كلمة مرورها خاطئة. أنت في القناة الافتراضية للخادم.</string>
     <string name="update_title">صدر Teamsheep %1$s</string>
     <string name="update_text">يتوفر على GitHub إصدار أحدث من هذا الإصدار (%1$s).</string>
@@ -250,6 +251,8 @@
     <string name="update_check_failed">لم يستجب GitHub. حاول مرة أخرى لاحقًا.</string>
     <string name="general_screen_on">إبقاء الشاشة مضاءة</string>
     <string name="general_screen_on_desc">لا تنطفئ الشاشة ما دمت متصلًا والتطبيق مفتوحًا. أثناء مشاركة بث أو مشاهدته، تبقى مضاءة على أي حال.</string>
+    <string name="general_last_channel">العودة إلى آخر قناة كنت فيها</string>
+    <string name="general_last_channel_desc">عند الاتصال بخادم تعود إلى آخر قناة كنت فيها هناك. القناة التي اخترتها للخادم لها الأولوية.</string>
     <string name="general_spacers">السماح بالانضمام إلى القنوات الفاصلة</string>
     <string name="general_spacers_desc">الضغط على فاصل (خط فاصل أو عنوان في قائمة القنوات) ينضم إليه كأي قناة. بعض الخوادم تستخدمه كقناة AFK. عند الإيقاف، لا يمكن الانضمام إلى الفواصل بضغطة خاطئة.</string>
     <string name="history_title">سجل الدردشة</string>
@@ -782,6 +785,9 @@
     <string name="channel_info_here">أنت في هذه القناة</string>
     <string name="channel_info_talk_power">قوة التحدث المطلوبة</string>
     <string name="channel_info_default">القناة الافتراضية للخادم</string>
+    <string name="start_channel">الانضمام إلى هنا عند الاتصال</string>
+    <string name="start_channel_off">عدم الانضمام إلى هنا عند الاتصال</string>
+    <string name="start_channel_here">تنضم إلى هنا عند الاتصال</string>
     <string name="channel_info_no_description">لا يوجد وصف</string>
     <string name="channel_info_loading">جارٍ التحميل…</string>
     <string name="channel_info_arrange">ترتيب</string>

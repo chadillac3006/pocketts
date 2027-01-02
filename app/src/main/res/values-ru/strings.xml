@@ -62,6 +62,7 @@
     <string name="favourite_channel">Канал для входа</string>
     <string name="favourite_channel_hint">Канал сервера по умолчанию</string>
     <string name="favourite_channel_desc">Название канала так, как его показывает сервер. Для вложенного канала укажите путь: Игры/Лобби.</string>
+    <string name="favourite_channel_pick">Или выберите его на сервере: удерживайте канал в списке, затем «Входить сюда при подключении».</string>
     <string name="channel_not_joined">Не удалось войти в %1$s: такого канала нет или его пароль неверен. Вы в канале сервера по умолчанию.</string>
     <string name="update_title">Вышел Teamsheep %1$s</string>
     <string name="update_text">На GitHub есть версия новее этой (%1$s).</string>
@@ -233,6 +234,8 @@
     <string name="update_check_failed">GitHub не ответил. Попробуйте позже.</string>
     <string name="general_screen_on">Не выключать экран</string>
     <string name="general_screen_on_desc">Экран не гаснет, пока вы подключены и приложение открыто. Пока вы ведёте или смотрите трансляцию, он и так остаётся включённым.</string>
+    <string name="general_last_channel">Возвращаться в последний канал</string>
+    <string name="general_last_channel_desc">При подключении к серверу вы возвращаетесь в канал, где были там в последний раз. Канал, выбранный для сервера, важнее.</string>
     <string name="general_spacers">Разрешить вход в разделители</string>
     <string name="general_spacers_desc">Нажатие на разделитель (линию или заголовок в списке каналов) входит в него, как в любой канал. Некоторые серверы используют его как AFK-канал. Если выключено, в разделитель нельзя попасть случайным нажатием.</string>
     <string name="history_title">История чата</string>
@@ -722,6 +725,9 @@
     <string name="channel_info_here">Вы в этом канале</string>
     <string name="channel_info_talk_power">Необходимое право для разговора</string>
     <string name="channel_info_default">Канал сервера по умолчанию</string>
+    <string name="start_channel">Входить сюда при подключении</string>
+    <string name="start_channel_off">Не входить сюда при подключении</string>
+    <string name="start_channel_here">При подключении вы входите сюда</string>
     <string name="channel_info_no_description">Нет описания</string>
     <string name="channel_info_loading">Загрузка…</string>
     <string name="channel_info_arrange">Упорядочить</string>

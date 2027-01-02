@@ -51,6 +51,7 @@ see it larger.
 - A stream that shows no picture starts over by itself; a share goes on when the phone's video encoder gives up
 - The connection goes on when the phone changes from Wi-Fi to mobile data. After a real break you come back to your channel, with
   your name and your whisper list, and what you typed is still there
+- Choose the channel you connect to: hold it in the list and tap "Join here when connecting". Or always go back to your last one
 - Your ping and packet loss in the channel list, and other people's connection in their window
 - Zoom into a stream on the full screen
 - Microphone and sound buttons for Android's Quick Settings

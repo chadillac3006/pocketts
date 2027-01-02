@@ -226,6 +226,79 @@ def _():
     raise AssertionError(where)
 
 
+def leave_and_come_back():
+    """Jamie leaves and connects again: what Robin saw of it."""
+    robin.mark()
+    p.tap("Disconnect")
+    robin.hears("^left Jamie", 10)
+    p.find("Connect", 10)
+    p.scroll_to("Connect")
+    robin.mark()
+    p.tap("Connect", last=True)
+    p.find("Disconnect", 40)
+    came = robin.hears("^came Jamie", 10)
+    time.sleep(3)
+    return came, [l for l in robin.lines()[robin.at:] if l.startswith("moved Jamie")]
+
+
+@step("a channel chosen in the list is where connecting goes", p)
+def _():
+    home = re.search(r"Robin@([^;]*?)(?: mic-off| sound-off|;|$)", robin.where())[1]
+    p.hold("Den")
+    p.tap("Join here when connecting")
+    p.find("You join here when connecting", 5)
+    p.shot("start-channel")
+    p.tap("Close")
+    p.find("You join here when connecting", 5)  # the pin in the list
+    p.shot("start-channel-in-the-list")
+    robin.mark()
+    p.tap(home)
+    robin.hears(f"^moved Jamie {re.escape(home)}", 10)
+    came, moved = leave_and_come_back()
+    assert came.endswith(" Den") and not moved, f"{came}; {moved}"
+    return came
+
+
+@step("no longer chosen: the server's default channel; or the last one, if that's wanted", p)
+def _():
+    p.hold("Den")
+    p.tap("Don't join here when connecting")
+    p.tap("Close")
+    came, moved = leave_and_come_back()
+    assert not came.endswith(" Den") and not moved, f"{came}; {moved}"
+    p.tap("Settings")
+    p.tap("General")
+    p.scroll_to("Go back to your last channel")
+    p.tap("Go back to your last channel")
+    p.shot("settings-last-channel")
+    p.back()
+    robin.mark()
+    p.tap("Den")
+    robin.hears("^moved Jamie Den", 10)
+    came, moved = leave_and_come_back()
+    assert came.endswith(" Den") and not moved, f"{came}; {moved}"
+    return came
+
+
+@step("a chosen channel that's gone is said, and nothing else happens", p)
+def _():
+    p.hold("Den")
+    p.tap("Join here when connecting")
+    p.tap("Close")
+    robin.mark()
+    p.tap("Disconnect")
+    robin.hears("^left Jamie", 10)
+    robin.do("delete Den")
+    time.sleep(2)
+    p.scroll_to("Connect")
+    robin.mark()
+    p.tap("Connect", last=True)
+    p.find("Couldn't join Den", 40, part=True)
+    p.shot("start-channel-gone")
+    p.tap("Close", last=True)
+    return robin.hears("^came Jamie", 10)
+
+
 @step("leaving tells the server", p)
 def _():
     robin.mark()

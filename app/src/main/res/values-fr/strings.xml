@@ -62,6 +62,7 @@
     <string name="favourite_channel">Canal à rejoindre</string>
     <string name="favourite_channel_hint">Le canal par défaut du serveur</string>
     <string name="favourite_channel_desc">Le nom du canal, écrit comme le serveur l\'affiche. Pour un canal dans un autre, indiquez le chemin : Jeux/Accueil.</string>
+    <string name="favourite_channel_pick">Ou choisissez-le sur le serveur : appuyez longuement sur un canal de la liste, puis « Rejoindre ce canal à la connexion ».</string>
     <string name="channel_not_joined">Impossible de rejoindre %1$s : ce canal n\'existe pas, ou son mot de passe est faux. Vous êtes dans le canal par défaut du serveur.</string>
     <string name="update_title">Teamsheep %1$s est disponible</string>
     <string name="update_text">Une version plus récente que celle-ci (%1$s) est sur GitHub.</string>
@@ -232,6 +233,8 @@
     <string name="update_check_failed">GitHub n’a pas répondu. Réessayez plus tard.</string>
     <string name="general_screen_on">Garder l’écran allumé</string>
     <string name="general_screen_on_desc">L’écran ne s’éteint pas tant que vous êtes connecté et que l’app est ouverte. Quand vous partagez ou regardez une diffusion, il reste allumé de toute façon.</string>
+    <string name="general_last_channel">Revenir dans votre dernier canal</string>
+    <string name="general_last_channel_desc">En vous connectant à un serveur, vous revenez dans le canal où vous étiez la dernière fois. Un canal choisi pour le serveur passe avant.</string>
     <string name="general_spacers">Autoriser à rejoindre les séparateurs</string>
     <string name="general_spacers_desc">Toucher un séparateur (une ligne ou un titre dans la liste des canaux) le rejoint comme n’importe quel canal. Certains serveurs en utilisent un comme canal AFK. Désactivé, un séparateur ne peut pas être rejoint par un toucher involontaire.</string>
     <string name="history_title">Historique du chat</string>
@@ -710,6 +713,9 @@
     <string name="channel_info_here">Vous êtes dans ce canal</string>
     <string name="channel_info_talk_power">Permission vocale nécessaire</string>
     <string name="channel_info_default">Le canal par défaut du serveur</string>
+    <string name="start_channel">Rejoindre ce canal à la connexion</string>
+    <string name="start_channel_off">Ne plus rejoindre ce canal à la connexion</string>
+    <string name="start_channel_here">Vous rejoignez ce canal à la connexion</string>
     <string name="channel_info_no_description">Pas de description</string>
     <string name="channel_info_loading">Chargement…</string>
     <string name="channel_info_arrange">Organiser</string>

@@ -62,6 +62,7 @@
     <string name="favourite_channel">要加入的频道</string>
     <string name="favourite_channel_hint">服务器的默认频道</string>
     <string name="favourite_channel_desc">频道名称，需与服务器显示的完全一致。子频道请填写路径：游戏/大厅。</string>
+    <string name="favourite_channel_pick">也可以在服务器里选择：长按列表中的频道，然后点“连接时加入此频道”。</string>
     <string name="channel_not_joined">无法加入 %1$s：没有这个频道，或其密码错误。你现在在服务器的默认频道。</string>
     <string name="update_title">Teamsheep %1$s 已发布</string>
     <string name="update_text">GitHub 上有比当前版本（%1$s）更新的版本。</string>
@@ -230,6 +231,8 @@
     <string name="update_check_failed">GitHub 没有响应。请稍后再试。</string>
     <string name="general_screen_on">保持屏幕常亮</string>
     <string name="general_screen_on_desc">在你已连接且应用打开时，屏幕不会变暗。在你分享或观看直播时，屏幕总是保持常亮。</string>
+    <string name="general_last_channel">回到上次所在的频道</string>
+    <string name="general_last_channel_desc">连接服务器时，会回到你上次在那里所在的频道。为该服务器选定的频道优先。</string>
     <string name="general_spacers">允许加入间隔频道</string>
     <string name="general_spacers_desc">轻触间隔（频道列表中的分隔线或标题）会像加入普通频道一样加入它。有些服务器把它用作 AFK 频道。关闭时，误触不会加入间隔。</string>
     <string name="history_title">聊天记录</string>
@@ -686,6 +689,9 @@
     <string name="channel_info_here">你在这个频道中</string>
     <string name="channel_info_talk_power">所需发言权限</string>
     <string name="channel_info_default">服务器的默认频道</string>
+    <string name="start_channel">连接时加入此频道</string>
+    <string name="start_channel_off">连接时不再加入此频道</string>
+    <string name="start_channel_here">连接时会加入此频道</string>
     <string name="channel_info_no_description">没有描述</string>
     <string name="channel_info_loading">正在加载…</string>
     <string name="channel_info_arrange">整理</string>

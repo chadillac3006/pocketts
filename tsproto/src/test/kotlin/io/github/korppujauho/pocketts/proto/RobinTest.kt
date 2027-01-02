@@ -53,7 +53,7 @@ class RobinTest {
             }
             val before = model.clients.keys.toSet()
             model.apply(cmd)
-            for (id in model.clients.keys - before) hear("came ${name(id)}")
+            for (id in model.clients.keys - before) hear("came ${name(id)} ${model.channels[model.clients[id]?.channel]?.name}")
             if (cmd.name == "notifyclientmoved") hear("moved ${name(cmd["clid"]?.toIntOrNull() ?: 0)} ${model.channels[cmd["ctid"]?.toIntOrNull()]?.name}")
         }
     }
@@ -85,6 +85,7 @@ class RobinTest {
                         "poke" -> client.sendCommand(Commands.build("clientpoke", "clid" to person(a), "msg" to b))
                         "key" -> client.sendCommand(Commands.build("privilegekeyuse", "token" to rest, "return_code" to "key"))
                         "create" -> client.sendCommand(Commands.build("channelcreate", "channel_name" to a, "channel_password" to Crypto.hashPassword(b).ifEmpty { null }, "channel_flag_permanent" to 1, "return_code" to "create"))
+                        "delete" -> client.sendCommand(Commands.build("channeldelete", "cid" to channel(rest), "force" to 1, "return_code" to "delete"))
                         "go" -> client.sendCommand(Commands.build("clientmove", "cid" to channel(a), "clid" to client.clientId, "cpw" to Crypto.hashPassword(b).ifEmpty { null }, "return_code" to "go"))
                         "move" -> client.sendCommand(Commands.build("clientmove", "cid" to channel(b), "clid" to person(a), "return_code" to "move"))
                         "where" -> hear("where " + model.clients.values.filter { it.type == 0 }.joinToString(";") { "${it.nickname}@${model.channels[it.channel]?.name}${if (it.inputMuted) " mic-off" else ""}${if (it.outputMuted) " sound-off" else ""}${if (it.away) " away" else ""}" })

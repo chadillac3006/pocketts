@@ -23,6 +23,7 @@ data class VoiceSettings(
     val talkKey: Int = 0, // that button ([TalkKey]), kept while it's off; 0 for none
     val headsetPtt: Boolean = false, // the headset's button starts and stops talking
     val muteOnCalls: Boolean = true, // the microphone and sound go off while a phone call rings or goes on
+    val lastChannel: Boolean = false, // connecting goes to the channel we were in last, unless one was chosen
     val joinSpacers: Boolean = false, // tapping a spacer channel joins it (some servers' AFK channel is one)
     val keepScreenOn: Boolean = false, // the screen stays on while connected (always while sharing or watching a stream)
     val checkUpdates: Boolean = true, // the GitHub version asks GitHub once a day whether a newer one is out
@@ -120,6 +121,7 @@ data class VoiceSettings(
                 else if (p.getBoolean("volumeKeysPtt", false)) android.view.KeyEvent.KEYCODE_VOLUME_DOWN else d.talkKey,
                 headsetPtt = p.getBoolean("headsetPtt", d.headsetPtt),
                 muteOnCalls = p.getBoolean("muteOnCalls", d.muteOnCalls),
+                lastChannel = p.getBoolean("lastChannel", d.lastChannel),
                 joinSpacers = p.getBoolean("joinSpacers", d.joinSpacers),
                 keepScreenOn = p.getBoolean("keepScreenOn", d.keepScreenOn),
                 checkUpdates = p.getBoolean("checkUpdates", d.checkUpdates),
@@ -174,6 +176,7 @@ data class VoiceSettings(
             .remove("volumeKeysPtt") // the talk button took its place
             .putBoolean("headsetPtt", headsetPtt)
             .putBoolean("muteOnCalls", muteOnCalls)
+            .putBoolean("lastChannel", lastChannel)
             .putBoolean("joinSpacers", joinSpacers)
             .putBoolean("keepScreenOn", keepScreenOn)
             .putBoolean("checkUpdates", checkUpdates)

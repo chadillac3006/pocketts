@@ -60,6 +60,7 @@ object Session : TsClient.Listener {
         val tree: List<ServerModel.Node> = emptyList(),
         val ownId: Int = 0,
         val ownChannel: Int = 0,
+        val start: StartChannel? = null, // the channel we join when connecting to this server, as it's called now
         val cannotTalk: Set<Int> = emptySet(), // people without the talk power for their channel
         val inputMuted: Boolean = false,
         val outputMuted: Boolean = false,
@@ -311,10 +312,14 @@ object Session : TsClient.Listener {
     private data class Target(
         val address: String, val nickname: String, val password: String, val filePort: Int? = null,
         // From a TeamSpeak link or a favourite: the channel to join first, and a privilege key the person agreed to use
-        // (once). A favourite's channel also has its id from an earlier visit (0 when none yet), and hears where the
-        // channel turned out to be (its id and path), to remember it.
+        // (once). A channel chosen earlier also has its id from that visit (0 when none yet).
         val channel: String = "", val channelPassword: String = "", val privilegeKey: String = "",
-        val channelId: Int = 0, val onChannel: ((Int, String) -> Unit)? = null,
+        val channelId: Int = 0,
+        // The channel is where we were last, not one asked for: when it's gone, that's no news
+        val channelIsLast: Boolean = false,
+        // The channel chosen to join when connecting to this server, and who keeps it: hears of another one, and of what
+        // it's called now
+        val start: StartChannel? = null, val onStart: ((StartChannel?) -> Unit)? = null,
         val identity: String = "", // its key ("": the default one)
     )
     private var target: Target? = null
@@ -334,10 +339,13 @@ object Session : TsClient.Listener {
     fun connect(
         context: Context, address: String, nickname: String, serverPassword: String, filePort: Int? = null,
         channel: String = "", channelPassword: String = "", privilegeKey: String = "",
-        channelId: Int = 0, onChannel: ((Int, String) -> Unit)? = null, identity: String = "",
+        channelId: Int = 0, channelIsLast: Boolean = false, identity: String = "",
+        start: StartChannel? = null, onStart: ((StartChannel?) -> Unit)? = null,
     ) {
         app = context.applicationContext
-        connectTo(Target(address, nickname, serverPassword, filePort, channel, channelPassword, privilegeKey, channelId, onChannel, identity))
+        connectTo(
+            Target(address, nickname, serverPassword, filePort, channel, channelPassword, privilegeKey, channelId, channelIsLast, start, onStart, identity),
+        )
     }
 
     private fun connectTo(t: Target) {
@@ -409,7 +417,8 @@ object Session : TsClient.Listener {
         // Connecting again: straight back to the channel we were in
         val back = if (keepChat) lastChannel else 0
         val backPassword = when {
-            back == 0 -> ""
+            // A channel chosen in the list has no password with it, but may have one remembered
+            back == 0 -> t.channelPassword.ifEmpty { if (t.channelId > 0) ChannelPasswords(app).get(address, t.channelId).orEmpty() else "" }
             back == t.channelId && t.channelPassword.isNotEmpty() -> t.channelPassword
             else -> typedPasswords[back] ?: ChannelPasswords(app).get(address, back).orEmpty()
         }
@@ -441,7 +450,7 @@ object Session : TsClient.Listener {
                             host = target.host, port = target.port, identity = identity,
                             nickname = nameFor(nickname), serverPassword = serverPassword,
                             defaultChannel = if (back > 0) "/$back" else t.channel,
-                            defaultChannelPassword = if (back > 0) backPassword else t.channelPassword,
+                            defaultChannelPassword = backPassword,
                         )
                     )
                 }
@@ -450,6 +459,7 @@ object Session : TsClient.Listener {
     }
 
     fun disconnect() {
+        keepLastChannel()
         target = null // we leave: no reconnecting
         drafts.clear()
         retryTask?.cancel(false)
@@ -459,6 +469,32 @@ object Session : TsClient.Listener {
             return
         }
         c.disconnect()
+    }
+
+    /** The channel we join from now on when connecting to this server ([channelId]; 0: the server's default one). */
+    fun setStartChannel(channelId: Int) {
+        val t = target ?: return
+        val channels = shownChannels()
+        val start = if (channelId in channels) StartChannel(StartChannel.pathOf(channels, channelId), channelId) else null
+        AppLog.log(if (start != null) "Chosen to join when connecting: ${LogPrivacy.channel(start.path)}" else "No channel chosen to join when connecting")
+        target = t.copy(start = start)
+        t.onStart?.invoke(start)
+        _state.update { it.copy(start = start) }
+    }
+
+    /** The channels as the screen has them: for the screen's own thread, while the connection's changes the model. */
+    private fun shownChannels(): Map<Int, ServerModel.Channel> {
+        val all = HashMap<Int, ServerModel.Channel>()
+        fun add(nodes: List<ServerModel.Node>) { for (n in nodes) { all[n.channel.id] = n.channel; add(n.children) } }
+        add(_state.value.tree)
+        return all
+    }
+
+    /** Where we are, for the next time we connect here (if that's wanted). */
+    private fun keepLastChannel() {
+        val s = _state.value
+        if (!s.voice.lastChannel || s.phase != Phase.CONNECTED || s.ownChannel == 0 || channelAskedFor != null) return
+        StartChannels(app).setLast(s.address, StartChannel(StartChannel.pathOf(shownChannels(), s.ownChannel), s.ownChannel))
     }
 
     // The last join asked for, until the server answers it (by its return code)
@@ -732,6 +768,8 @@ object Session : TsClient.Listener {
         v.save(app)
         _state.update { it.copy(voice = v) }
         if (v.debugLog != old.debugLog) AppLog.setDebugLog(app, v.debugLog, v)
+        if (v.lastChannel && !old.lastChannel) keepLastChannel()
+        if (!v.lastChannel && old.lastChannel) StartChannels(app).forgetLast()
         player?.voiceGain = v.voiceGain
         if (v.activation != VoiceSettings.Activation.PTT) setPtt(false)
         if (_state.value.phase == Phase.IDLE) return
@@ -1533,25 +1571,30 @@ object Session : TsClient.Listener {
      */
     private fun channelReached(asked: Target, cid: Int) {
         channelAskedFor = null
-        val path = { id: Int -> generateSequence(model.channels[id]) { model.channels[it.parent] }.toList().reversed().joinToString("/") { it.name } }
+        val path = { id: Int -> StartChannel.pathOf(model.channels, id) }
         val reached = asked.channel == path(cid) || asked.channel == "/$cid" || asked.channelId == cid
         val found = if (reached) cid else asked.channelId.takeIf { it in model.channels }
             ?: model.channels.keys.firstOrNull { path(it).equals(asked.channel, ignoreCase = true) }
         if (found == null) {
             AppLog.log("The channel asked for wasn't joined")
-            _state.update { it.copy(error = app.getString(R.string.channel_not_joined, asked.channel)) }
+            if (!asked.channelIsLast) _state.update { it.copy(error = app.getString(R.string.channel_not_joined, asked.channel)) }
             return
         }
         if (!reached) {
-            AppLog.log("The channel asked for was found under another name, joining it")
-            joinChannel(found, asked.channelPassword)
+            AppLog.log("The channel asked for is there, joining it")
+            val password = asked.channelPassword.ifEmpty { savedChannelPassword(found).orEmpty() }
+            // Where we were last isn't asked for: no window for its password either
+            if (asked.channelIsLast && password.isEmpty() && model.channels[found]?.hasPassword == true) return
+            joinChannel(found, password, remember = password.isNotEmpty() && asked.channelPassword.isEmpty())
         }
         // Remembered as it is now, and reconnecting goes straight there
-        if (asked.onChannel != null && (found != asked.channelId || path(found) != asked.channel)) {
-            AppLog.log("The favourite's channel was remembered as it is now")
-            asked.onChannel.invoke(found, path(found))
+        val now = StartChannel(path(found), found)
+        val renamed = asked.start != null && asked.start.path == asked.channel && asked.start != now
+        if (renamed) {
+            AppLog.log("The channel to join when connecting was remembered as it is now")
+            asked.onStart?.invoke(now)
         }
-        target = target?.copy(channel = "/$found", channelId = found)
+        target = target?.let { it.copy(channel = "/$found", channelId = found, start = if (renamed) now else it.start) }
     }
 
     /** Nothing has come from the server for a few seconds, or it's heard again: the connection is still on. */
@@ -1785,11 +1828,13 @@ object Session : TsClient.Listener {
     private fun publish(phase: Phase) {
         val tree = model.tree()
         val me = model.ownClient
+        val start = target?.start?.among(model.channels)
+        val moved = (me?.channel ?: 0) != _state.value.ownChannel
         ownCodec = model.ownChannel?.codec?.takeIf { it == 4 || it == 5 } ?: 4
         _state.update {
             it.copy(
                 phase = phase, serverName = model.serverName, tree = tree,
-                ownId = model.ownClientId, ownChannel = me?.channel ?: 0,
+                ownId = model.ownClientId, ownChannel = me?.channel ?: 0, start = start,
                 cannotTalk = model.clients.values.filter { c -> !model.canTalk(c) }.map { c -> c.id }.toSet(),
                 server = HashMap(model.serverVars),
                 badges = model.clients.values.associate { c -> c.id to model.badges(c) },
@@ -1803,5 +1848,6 @@ object Session : TsClient.Listener {
                 clientCount = model.clients.values.count { c -> c.type == 0 },
             )
         }
+        if (moved) keepLastChannel() // the app may be closed without leaving
     }
 }

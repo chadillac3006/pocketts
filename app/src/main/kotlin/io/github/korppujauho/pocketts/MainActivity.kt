@@ -412,28 +412,38 @@ private fun App() {
 private fun connect(
     context: Context, address: String, nickname: String, password: String, filePort: Int? = null,
     channel: String = "", channelPassword: String = "", privilegeKey: String = "",
-    channelId: Int = 0, identity: String = "", keepNickname: Boolean = true, onChannel: ((Int, String) -> Unit)? = null,
+    identity: String = "", keepNickname: Boolean = true, favorite: Favorite? = null,
 ) {
     Settings(context).let {
         if (keepNickname) it.setNickname(it.identityKey(identity), nickname)
         it.address = address
     }
     MainActivity.current?.ensureMic()
-    Session.connect(context, address, nickname, password, filePort, channel, channelPassword, privilegeKey, channelId, onChannel, identity)
+    // A link's channel comes first, then the one chosen for this server, then (if wanted) the one we were in last
+    val app = context.applicationContext
+    val starts = StartChannels(app)
+    val start = if (favorite != null) favorite.start else starts.chosen(address)
+    val last = if (start == null && VoiceSettings.load(app).lastChannel) starts.last(address) else null
+    val to = if (channel.isEmpty()) start ?: last else null
+    var kept = start
+    Session.connect(
+        context, address, nickname, password, filePort, to?.path ?: channel,
+        if (channel.isEmpty()) favorite?.channelPassword.orEmpty() else channelPassword, privilegeKey, to?.id ?: 0,
+        channelIsLast = to != null && to == last, identity = identity, start = start,
+    ) { new ->
+        // Another one chosen, or what it's called now: for every way to this server that went to the same place
+        saveFavorites(app, Favorites.starting(favorites.value, address, kept, new))
+        if (starts.chosen(address)?.path == kept?.path) starts.choose(address, new)
+        kept = new
+    }
 }
 
 private fun connectFavorite(context: Context, f: Favorite) =
     connect(
         context, f.address, f.nickname.ifBlank { Settings(context).identityEntry(f.identity).nickname }, f.password, f.filePort,
-        channel = f.channel, channelPassword = f.channelPassword, channelId = f.channelId, identity = f.identity,
-        keepNickname = false, // a favourite's own nickname is only for its server
-    ) { id, path ->
-        // Where its channel is now (learned on the first visit, or renamed since): remembered in the favourite
-        val ctx = context.applicationContext
-        saveFavorites(ctx, favorites.value.map {
-            if (Favorites.same(it.address, f.address) && it.channel == f.channel) it.copy(channel = path, channelId = id) else it
-        })
-    }
+        identity = f.identity, keepNickname = false, // a favourite's own nickname is only for its server
+        favorite = f,
+    )
 
 private fun saveFavorites(context: Context, list: List<Favorite>) {
     Favorites.save(context, list)
@@ -468,6 +478,7 @@ private fun Connect(state: Session.UiState, favs: List<Favorite>) {
                     favs + Favorite(
                         server, password = if (remember) pw else "", folder = favs.firstOrNull()?.folder.orEmpty(),
                         identity = identity.takeIf { it != settings.defaultIdentity }.orEmpty(),
+                        channel = StartChannels(ctx).chosen(server)?.path.orEmpty(), channelId = StartChannels(ctx).chosen(server)?.id ?: 0,
                     ),
                 )
                 connect(ctx, server, nickname, pw, channel = link?.channel.orEmpty(), channelPassword = link?.channelPassword.orEmpty(), identity = identity)
@@ -546,6 +557,7 @@ private object SessionActions : ServerActions {
     override fun setWhisper(held: Boolean) = Session.setWhisper(held)
     override fun toggleWhisperPerson(person: ServerModel.Client) = Session.toggleWhisperPerson(person.id)
     override fun toggleWhisperChannel(channel: ServerModel.Channel) = Session.toggleWhisperChannel(channel.id)
+    override fun setStartChannel(channel: ServerModel.Channel?) = Session.setStartChannel(channel?.id ?: 0)
     override fun clearWhisper() = Session.clearWhisper()
     override fun askLine(person: ServerModel.Client) = Session.askLine(person.id)
     override fun sendPictures(uris: List<android.net.Uri>, text: String) {

@@ -68,6 +68,7 @@ internal val SETTINGS_INDEX = listOf(
     SettingEntry(0, R.string.general_call_mute, R.string.general_call_mute_desc),
     SettingEntry(0, R.string.general_screen_on, R.string.general_screen_on_desc),
     SettingEntry(0, R.string.view_channels),
+    SettingEntry(0, R.string.general_last_channel, R.string.general_last_channel_desc),
     SettingEntry(0, R.string.general_spacers, R.string.general_spacers_desc),
     SettingEntry(0, R.string.settings_section_updates),
     SettingEntry(0, R.string.general_updates, R.string.general_updates_desc),

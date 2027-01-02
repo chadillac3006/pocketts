@@ -62,6 +62,7 @@
     <string name="favourite_channel">Kanał, do którego dołączyć</string>
     <string name="favourite_channel_hint">Domyślny kanał serwera</string>
     <string name="favourite_channel_desc">Nazwa kanału zapisana tak, jak pokazuje ją serwer. Dla kanału wewnątrz innego podaj ścieżkę: Gry/Lobby.</string>
+    <string name="favourite_channel_pick">Albo wybierz go na serwerze: przytrzymaj kanał na liście, a potem „Dołączaj tu po połączeniu”.</string>
     <string name="channel_not_joined">Nie udało się dołączyć do %1$s: nie ma takiego kanału albo hasło jest błędne. Jesteś w domyślnym kanale serwera.</string>
     <string name="update_title">Teamsheep %1$s jest już dostępny</string>
     <string name="update_text">W serwisie GitHub jest nowsza wersja niż ta (%1$s).</string>
@@ -245,6 +246,8 @@
     <string name="update_check_failed">GitHub nie odpowiedział. Spróbuj ponownie później.</string>
     <string name="general_screen_on">Nie wyłączaj ekranu</string>
     <string name="general_screen_on_desc">Ekran nie gaśnie, gdy masz połączenie i aplikacja jest otwarta. Podczas udostępniania lub oglądania transmisji i tak pozostaje włączony.</string>
+    <string name="general_last_channel">Wracaj do ostatniego kanału</string>
+    <string name="general_last_channel_desc">Po połączeniu z serwerem wracasz do ostatnio używanego tam kanału. Kanał wybrany dla serwera ma pierwszeństwo.</string>
     <string name="general_spacers">Pozwól dołączać do separatorów</string>
     <string name="general_spacers_desc">Dotknięcie separatora (linii lub tytułu na liście kanałów) dołącza do niego jak do każdego kanału. Niektóre serwery używają go jako kanału AFK. Gdy wyłączone, do separatorów nie da się dołączyć przypadkowym dotknięciem.</string>
     <string name="history_title">Historia czatu</string>
@@ -754,6 +757,9 @@
     <string name="channel_info_here">Jesteś w tym kanale</string>
     <string name="channel_info_talk_power">Wymagana moc mówienia</string>
     <string name="channel_info_default">Domyślny kanał serwera</string>
+    <string name="start_channel">Dołączaj tu po połączeniu</string>
+    <string name="start_channel_off">Nie dołączaj tu po połączeniu</string>
+    <string name="start_channel_here">Po połączeniu dołączasz tutaj</string>
     <string name="channel_info_no_description">Brak opisu</string>
     <string name="channel_info_loading">Wczytywanie…</string>
     <string name="channel_info_arrange">Uporządkuj</string>

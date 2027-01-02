@@ -91,7 +91,8 @@ connect.
   light
 
 **Chat and servers**
-- Channel chat and private chat, pokes, pictures, and the channels' files
+- Channel chat and private chat, pokes, pictures, and the channels' files. A tap on a private message's notification opens its
+  chat
 - Chat history kept encrypted on the phone
 - Favourites in folders, TeamSpeak links and invites, server nicknames and the community servers
 - Several identities, with import, export and security level

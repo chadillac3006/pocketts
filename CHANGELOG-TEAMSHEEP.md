@@ -6,6 +6,9 @@ What Teamsheep changes on top of PocketTS. PocketTS's own changes are in [CHANGE
 
 - **A private message's notification opens its chat:** a tap on it used to open the app where you left it. Now you're in the
   chat with that person, as in Teamsheep for iPhone.
+- **Messages while a stream plays in the small window:** a private message or a poke now comes as a notification there too.
+  Before, the app took itself for being on screen, and you missed it. The same went for the first moments after leaving the
+  app.
 - **Old notifications go by themselves:** once the app is on screen, the notifications of messages and pokes are taken away.
 - **Tried out on Android 17:** the whole test now runs on an emulated Pixel with Android 17, with its stricter rules for
   sound in the background switched on. Nothing in the app had to change for it.

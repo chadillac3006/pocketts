@@ -260,7 +260,17 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         Session.foreground = true
+    }
+
+    override fun onResume() {
+        super.onResume()
+        Session.inFront = true
         ConnectionService.clearMessages(this)
+    }
+
+    override fun onPause() {
+        Session.inFront = false
+        super.onPause()
     }
 
     override fun onStop() {

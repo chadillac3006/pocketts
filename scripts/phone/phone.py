@@ -183,8 +183,17 @@ class Phone:
         self.sh("settings put system screen_off_timeout 1800000; svc power stayon true")
         self.sh("settings put secure immersive_mode_confirmations confirmed")  # Android's one-time hint on a full screen
         run("adb", "-s", self.serial, "logcat", "-G", "16M")
+        self.wifi()
         # Android 17 silences apps that play from the background without a right to. Here it's made strict and loud
         if self.android() >= 17: self.sh("cmd audio set-enable-hardening throw")
+
+    def wifi(self):
+        """Waits for the Wi-Fi: two emulators only reach each other over that, not over their mobile data."""
+        for i in range(30):
+            if "connected to" in self.sh("cmd wifi status"): return
+            if i % 10 == 9: self.sh("svc wifi disable; sleep 2; svc wifi enable")
+            time.sleep(3)
+        print(f"{self.name}: no Wi-Fi", flush=True)
 
     def android(self):
         return int(self.sh("getprop ro.build.version.release").strip().split(".")[0])
@@ -287,6 +296,9 @@ def finish(*phones):
             held = p.held_back()
             results.append((not held, f"{p.name}: Android 17's strict rules for sound held nothing back", "\n".join(held[:5])))
         open(f"{OUT}/{p.name}-log.txt", "w").write(p.log())
+        # When Android started and stopped the app's screen, and its notifications
+        events = run("adb", "-s", p.serial, "logcat", "-b", "events", "-d")
+        open(f"{OUT}/{p.name}-events.txt", "w").write("\n".join(l for l in events.splitlines() if APP in l or CODE in l))
         open(f"{OUT}/{p.name}-crash.txt", "w").write(out)
     good = sum(r[0] for r in results)
     lines = [f"{good} of {len(results)} passed"] + [f"{'ok  ' if ok else 'FAIL'} {name}{'  — ' + note if note else ''}" for ok, name, note in results]

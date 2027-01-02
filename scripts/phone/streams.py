@@ -96,6 +96,17 @@ def _():
     time.sleep(4)
     riley.shot("small-window")
     assert re.search(r"[mM]ode=pinned", riley.sh("dumpsys activity activities", timeout=90)), "no small window"
+    # A private message meanwhile: the chat can't be seen, so it's a notification
+    jamie.open()
+    jamie.tap("Riley", last=True)
+    jamie.tap("Chat", last=True)
+    jamie.type(0, "Did you see that?")
+    jamie.tap("Send")
+    riley.sh("cmd statusbar expand-notifications")
+    riley.find("Did you see that?", 15, part=True)
+    riley.shot("notification-beside-the-small-window")
+    riley.sh("cmd statusbar collapse")
+    jamie.tap("Channels")
     riley.open()
     riley.find("Jamie's stream", 15)
     time.sleep(2)

@@ -294,8 +294,14 @@ object Session : TsClient.Listener {
 
     @Volatile private var pendingSwitch: (() -> Unit)? = null
 
-    /** Whether the app is on screen; away, private messages and pokes also come as notifications. */
+    /** Whether the app is on screen, if only as the small stream window. */
     @Volatile var foreground = false
+
+    /**
+     * The app itself is in front; if not, private messages and pokes also come as notifications. Not [foreground]: that's
+     * also true while only the small stream window shows, and Android may say seconds late that the app was left.
+     */
+    @Volatile var inFront = false
         set(value) {
             field = value
             TalkOverlay.refresh()
@@ -1799,13 +1805,13 @@ object Session : TsClient.Listener {
 
     private fun poked(p: Chat.Poke) {
         _state.update { s -> s.copy(pokes = (s.pokes + p).takeLast(5)) }
-        if (!foreground && ::app.isInitialized) {
+        if (!inFront && ::app.isInitialized) {
             ConnectionService.notifyMessage(app, app.getString(R.string.poked_you, p.fromName), MessageText.plain(p.text))
         }
     }
 
     private fun messageArrived(key: Chat.Key, e: Chat.Entry) {
-        if (foreground || !::app.isInitialized) return
+        if (inFront || !::app.isInitialized) return
         // Away from the app: private messages come as notifications (channel chat doesn't, like the desktop app)
         if (key is Chat.Key.Private) {
             val text = io.github.korppujauho.pocketts.proto.Pictures.teamSpeakFile(e.text)?.text ?: MessageText.plain(e.text)

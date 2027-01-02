@@ -100,7 +100,10 @@ class TeamsheepPicturesTest {
 
     @Test
     fun lastChannel() = window("last-channel", act = { compose.onNodeWithText("Allow joining spacer channels").performScrollTo() }) {
-        SettingsContent(VoiceSettings(lastChannel = true), Example.noSettings, {}, startTab = 0, modifier = Modifier.fillMaxSize())
+        val actions = object : io.github.korppujauho.pocketts.ui.SettingsActions by Example.noSettings {
+            override fun identities() = listOf(io.github.korppujauho.pocketts.ui.IdentityInfo("main", "Main", "Jamie", isDefault = true, level = 24))
+        }
+        SettingsContent(VoiceSettings(lastChannel = true), actions, {}, startTab = 0, modifier = Modifier.fillMaxSize())
     }
 
     @Test

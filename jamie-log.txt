@@ -1,0 +1,126 @@
+--------- beginning of main
+01-02 13:12:16.931 I/Teamsheep( 5629): Started 0.1.0-test4 on Google sdk_gphone64_x86_64, Android 17
+01-02 13:12:17.584 I/Teamsheep( 5629): Made a new identity (security level 13)
+01-02 13:12:18.062 I/Teamsheep( 5629): Update check: latest is 0.1.0-test3
+01-02 13:12:18.610 I/Teamsheep( 5629): Started in 2183 ms
+01-02 13:12:22.397 I/Teamsheep( 5629): Connecting to [server 1]:9987 (as typed)
+01-02 13:12:22.855 I/Teamsheep( 5629): Voices play from [person 1] (type 2, call)
+01-02 13:12:22.861 I/Teamsheep( 5629): Audio mode: call, call audio to type 2
+01-02 13:12:24.304 I/Teamsheep( 5629): Microphone on (echo true, noise true, gain false)
+01-02 13:12:24.613 I/Teamsheep( 5629): Microphone: [person 1] (type 15)
+01-02 13:12:25.875 I/Teamsheep( 5629): Connected, client id 1
+01-02 13:12:25.875 I/Teamsheep( 5629): Connected as client 1
+01-02 13:12:54.494 I/Teamsheep( 5629): Microphone in 30 s: loudest -72 dBFS, digital silence 3 %, voice sent 0 s
+01-02 13:13:24.494 I/Teamsheep( 5629): Microphone in 30 s: loudest -72 dBFS, digital silence 0 %, voice sent 0 s
+01-02 13:13:54.495 I/Teamsheep( 5629): Microphone in 30 s: loudest -72 dBFS, digital silence 0 %, voice sent 0 s
+01-02 13:14:24.506 I/Teamsheep( 5629): Microphone in 30 s: loudest -72 dBFS, digital silence 4 %, voice sent 0 s
+01-02 13:14:24.778 I/Teamsheep( 5629): [Streams] Share starting: SCREEN 720x1600, at most 1080p, 30 fps, 4500 kbit/s, with sound
+01-02 13:14:24.787 I/Teamsheep( 5629): [Streams] Share live as [key]
+01-02 13:14:24.876 I/Teamsheep( 5629): Preview 720x1600
+01-02 13:14:27.497 I/Teamsheep( 5629): [Streams] Phone sound: 8 kHz, 1 channel(s)
+01-02 13:14:28.190 I/Teamsheep( 5629): [Streams] viewer 2: ice CHECKING
+01-02 13:14:28.263 I/Teamsheep( 5629): [Streams] viewer 2: CONNECTING
+01-02 13:14:28.688 I/Teamsheep( 5629): [Streams] viewer 2: CONNECTED
+01-02 13:14:28.688 I/Teamsheep( 5629): [Streams] viewer 2: ice CONNECTED
+01-02 13:14:28.688 I/Teamsheep( 5629): [Streams] viewer 2: connected after 0.5 s (routes ours local 4, public 2, relay 0; theirs local 2, public 1, relay 0)
+01-02 13:14:28.697 I/Teamsheep( 5629): [Streams] viewer 2: through public to public
+01-02 13:14:29.898 I/Teamsheep( 5629): [Streams] Share stats after 3 s: connection allows 569 kbit/s, sound 24 packets, video nullxnull libvpx, 0 fps, 0 kbit/s (aim 0), 0 key frames, encoding 0 ms a frame, waiting to be sent 0 ms a packet, limit none, asked to resend 0, asked for a key frame 0, sound captured 0.5 s, camera 7 frames
+01-02 13:14:34.795 I/Teamsheep( 5629): [Streams] Share stats after 8 s: connection allows 569 kbit/s, sound 272 packets, video 720x1600 libvpx, 2 fps, 53 kbit/s (aim 30), 1 key frames, encoding 225 ms a frame, waiting to be sent 8 ms a packet, limit none, asked to resend 0, asked for a key frame 0, audio round trip 0.075607 s, lost 0, video round trip 0.042449999999999995 s, lost 0, sound captured 5.5 s, camera 43 frames
+01-02 13:14:37.509 I/Teamsheep( 5629): [Streams] Phone sound: 938 pieces in 10.0 s, 126 short, 129920 bytes heard (loudest 0 %), 23040 dropped, 1120 waiting; memory 84 MB native, 5 MB Java
+01-02 13:14:39.831 I/Teamsheep( 5629): [Streams] Share stats after 13 s: connection allows 562 kbit/s, sound 525 packets, video 720x1600 libvpx, 6 fps, 26 kbit/s (aim 30), 0 key frames, encoding 133 ms a frame, waiting to be sent 0 ms a packet, limit none, asked to resend 0, asked for a key frame 0, audio round trip 0.165329 s, lost 0, video round trip 0.006424 s, lost 0, sound captured 10.5 s, camera 75 frames
+01-02 13:14:44.886 I/Teamsheep( 5629): [Streams] Share stats after 18 s: connection allows 562 kbit/s, sound 774 packets, video 720x1600 libvpx, 7 fps, 31 kbit/s (aim 30), 0 key frames, encoding 108 ms a frame, waiting to be sent 0 ms a packet, limit none, asked to resend 0, asked for a key frame 0, audio round trip 0.081604 s, lost 0, video round trip 0.005539 s, lost 0, sound captured 15.5 s, camera 109 frames
+01-02 13:14:47.521 I/Teamsheep( 5629): [Streams] Phone sound: 1000 pieces in 10.0 s, 103 short, 143520 bytes heard (loudest 0 %), 22080 dropped, 320 waiting; memory 85 MB native, 6 MB Java
+01-02 13:14:49.847 I/Teamsheep( 5629): [Streams] Share stats after 23 s: connection allows 562 kbit/s, sound 1020 packets, video 720x1600 libvpx, 6 fps, 30 kbit/s (aim 30), 0 key frames, encoding 129 ms a frame, waiting to be sent 0 ms a packet, limit none, asked to resend 0, asked for a key frame 0, audio round trip 0.081604 s, lost 0, video round trip 0.047913 s, lost 0, sound captured 20.4 s, camera 137 frames
+01-02 13:14:54.560 I/Teamsheep( 5629): Microphone in 30 s: loudest -72 dBFS, digital silence 35 %, voice sent 0 s
+01-02 13:14:54.837 I/Teamsheep( 5629): [Streams] Share stats after 28 s: connection allows 924 kbit/s, sound 1270 packets, video 720x1600 libvpx, 6 fps, 149 kbit/s (aim 363), 0 key frames, encoding 123 ms a frame, waiting to be sent 5 ms a packet, limit none, asked to resend 0, asked for a key frame 0, audio round trip 0.040465999999999995 s, lost 0, video round trip 0.013961999999999999 s, lost 0, sound captured 25.4 s, camera 168 frames
+01-02 13:14:57.530 I/Teamsheep( 5629): [Streams] Phone sound: 990 pieces in 10.0 s, 126 short, 138240 bytes heard (loudest 0 %), 20160 dropped, 640 waiting; memory 86 MB native, 7 MB Java
+01-02 13:14:59.872 I/Teamsheep( 5629): [Streams] Share stats after 33 s: connection allows 924 kbit/s, sound 1513 packets, video 720x1600 libvpx, 7 fps, 68 kbit/s (aim 374), 0 key frames, encoding 100 ms a frame, waiting to be sent 0 ms a packet, limit none, asked to resend 0, asked for a key frame 0, audio round trip 0.11340299999999999 s, lost 0, video round trip 0.388718 s, lost 0, sound captured 30.3 s, camera 204 frames
+01-02 13:15:05.019 I/Teamsheep( 5629): [Streams] Share stats after 38 s: connection allows 924 kbit/s, sound 1766 packets, video 720x1600 libvpx, 7 fps, 55 kbit/s (aim 374), 0 key frames, encoding 101 ms a frame, waiting to be sent 0 ms a packet, limit cpu, asked to resend 0, asked for a key frame 0, audio round trip 0.0036929999999999997 s, lost 0, video round trip 0.043213 s, lost 0, sound captured 35.3 s, camera 237 frames
+01-02 13:15:07.525 I/Teamsheep( 5629): [Streams] Phone sound: 988 pieces in 10.0 s, 58 short, 148800 bytes heard (loudest 0 %), 13440 dropped, 800 waiting; memory 85 MB native, 7 MB Java
+01-02 13:15:08.506 I/Teamsheep( 5629): Chat: a private message sent
+01-02 13:15:09.888 I/Teamsheep( 5629): [Streams] Share stats after 43 s: connection allows 1795 kbit/s, sound 2016 packets, video 720x1600 libvpx, 5 fps, 221 kbit/s (aim 1206), 0 key frames, encoding 110 ms a frame, waiting to be sent 4 ms a packet, limit cpu, asked to resend 0, asked for a key frame 0, audio round trip 0.004776 s, lost 0, video round trip 0.004959 s, lost 0, sound captured 40.3 s, camera 263 frames
+01-02 13:15:14.932 I/Teamsheep( 5629): [Streams] Share stats after 48 s: connection allows 562 kbit/s, sound 2268 packets, video 720x1600 libvpx, 5 fps, 26 kbit/s (aim 30), 0 key frames, encoding 127 ms a frame, waiting to be sent 0 ms a packet, limit cpu, asked to resend 0, asked for a key frame 0, audio round trip 0.004776 s, lost 0, video round trip 0.08699 s, lost 0, sound captured 45.4 s, camera 288 frames
+01-02 13:15:17.529 I/Teamsheep( 5629): [Streams] Phone sound: 1002 pieces in 10.0 s, 161 short, 134560 bytes heard (loudest 0 %), 7680 dropped, 320 waiting; memory 85 MB native, 6 MB Java
+01-02 13:15:19.902 I/Teamsheep( 5629): [Streams] Share stats after 53 s: connection allows 562 kbit/s, sound 2516 packets, video 720x1600 libvpx, 4 fps, 25 kbit/s (aim 30), 0 key frames, encoding 136 ms a frame, waiting to be sent 0 ms a packet, limit cpu, asked to resend 0, asked for a key frame 0, audio round trip 0.047852 s, lost 0, video round trip 0.018066 s, lost 0, sound captured 50.3 s, camera 313 frames
+01-02 13:15:24.560 I/Teamsheep( 5629): Microphone in 30 s: loudest -72 dBFS, digital silence 26 %, voice sent 0 s
+01-02 13:15:24.924 I/Teamsheep( 5629): [Streams] Share stats after 58 s: connection allows 562 kbit/s, sound 2767 packets, video 720x1600 libvpx, 4 fps, 27 kbit/s (aim 30), 0 key frames, encoding 131 ms a frame, waiting to be sent 0 ms a packet, limit cpu, asked to resend 0, asked for a key frame 0, audio round trip 0.359573 s, lost 0, video round trip 0.085281 s, lost 0, sound captured 55.3 s, camera 338 frames
+01-02 13:15:27.535 I/Teamsheep( 5629): [Streams] Phone sound: 1001 pieces in 10.0 s, 101 short, 144000 bytes heard (loudest 0 %), 20160 dropped, 0 waiting; memory 87 MB native, 7 MB Java
+01-02 13:15:28.925 I/Teamsheep( 5629): [Streams] The screen is 1600x720 now: sharing 1600x720
+01-02 13:15:29.381 I/Teamsheep( 5629): Preview 1600x720
+01-02 13:15:29.889 I/Teamsheep( 5629): Preview 1600x720
+01-02 13:15:29.973 I/Teamsheep( 5629): [Streams] Share stats after 63 s: connection allows 562 kbit/s, sound 3018 packets, video 1600x720 libvpx, 4 fps, 27 kbit/s (aim 30), 1 key frames, encoding 171 ms a frame, waiting to be sent 0 ms a packet, limit cpu, asked to resend 0, asked for a key frame 0, audio round trip 0.07755999999999999 s, lost 0, video round trip 0.06793199999999999 s, lost 0, sound captured 60.4 s, camera 357 frames
+01-02 13:15:34.918 I/Teamsheep( 5629): [Streams] Share stats after 68 s: connection allows 562 kbit/s, sound 3261 packets, video 1600x720 libvpx, 1 fps, 52 kbit/s (aim 30), 0 key frames, encoding 245 ms a frame, waiting to be sent 7 ms a packet, limit cpu, asked to resend 0, asked for a key frame 0, audio round trip 0.10726899999999999 s, lost 0, video round trip 0.01741 s, lost 0, sound captured 65.3 s, camera 375 frames
+01-02 13:15:35.540 I/Teamsheep( 5629): [Streams] The screen is 720x1600 now: sharing 720x1600
+01-02 13:15:35.922 I/Teamsheep( 5629): Preview 720x1600
+01-02 13:15:37.562 I/Teamsheep( 5629): [Streams] Phone sound: 989 pieces in 10.0 s, 82 short, 145120 bytes heard (loudest 0 %), 28800 dropped, 1120 waiting; memory 104 MB native, 5 MB Java
+01-02 13:15:39.946 I/Teamsheep( 5629): [Streams] Share stats after 73 s: connection allows 562 kbit/s, sound 3514 packets, video 720x1600 libvpx, 1 fps, 29 kbit/s (aim 30), 1 key frames, encoding 436 ms a frame, waiting to be sent 4 ms a packet, limit cpu, asked to resend 0, asked for a key frame 0, audio round trip 0.050064 s, lost 0, video round trip 0.046478 s, lost 0, sound captured 70.3 s, camera 391 frames
+01-02 13:15:40.302 I/Teamsheep( 5629): [Streams] viewer 2: ice DISCONNECTED
+01-02 13:15:40.383 I/Teamsheep( 5629): [Streams] viewer 2: ice CLOSED
+01-02 13:15:40.383 I/Teamsheep( 5629): [Streams] viewer 2: CLOSED
+01-02 13:15:49.562 I/Teamsheep( 5629): [Streams] Phone sound: 307 pieces in 12.0 s, 18 short, 46240 bytes heard (loudest 0 %), 145920 dropped, 960 waiting; memory 52 MB native, 6 MB Java
+01-02 13:15:49.875 I/Teamsheep( 5629): [Streams] viewer 2: ice CHECKING
+01-02 13:15:49.877 I/Teamsheep( 5629): [Streams] viewer 2: CONNECTING
+01-02 13:15:49.938 I/Teamsheep( 5629): [Streams] Share stats after 0 s: sound 0 packets, video nullxnull null, -32 fps, -410 kbit/s (aim 0), -3 key frames, encoding 0 ms a frame, waiting to be sent 0 ms a packet, limit none, asked to resend 0, asked for a key frame 0, sound captured 0.0 s, camera 0 frames
+01-02 13:15:50.154 I/Teamsheep( 5629): [Streams] viewer 2: CONNECTED
+01-02 13:15:50.161 I/Teamsheep( 5629): [Streams] viewer 2: ice CONNECTED
+01-02 13:15:50.161 I/Teamsheep( 5629): [Streams] viewer 2: connected after 0.3 s (routes ours local 4, public 2, relay 0; theirs local 2, public 1, relay 0)
+01-02 13:15:54.576 I/Teamsheep( 5629): Microphone in 30 s: loudest -72 dBFS, digital silence 21 %, voice sent 0 s
+01-02 13:15:54.992 I/Teamsheep( 5629): [Streams] Share stats after 5 s: connection allows 1131 kbit/s, sound 229 packets, video 720x1600 libvpx, 2 fps, 133 kbit/s (aim 475), 1 key frames, encoding 262 ms a frame, waiting to be sent 20 ms a packet, limit none, asked to resend 0, asked for a key frame 0, audio round trip 0.193344 s, lost 0, video round trip 0.143707 s, lost 0, sound captured 4.6 s, camera 13 frames
+01-02 13:15:57.287 I/Teamsheep( 5629): [Streams] viewer 2: ice CLOSED
+01-02 13:15:57.287 I/Teamsheep( 5629): [Streams] viewer 2: CLOSED
+01-02 13:16:04.609 I/Teamsheep( 5629): [Streams] Camera 0 back 52° zoom 1.0-10.0
+01-02 13:16:04.629 I/Teamsheep( 5629): [Streams] Camera 1 front 66° zoom 1.0-12.9 (made of lens 4 front 66° zoom 1.0-8.0, lens 5 front 43° zoom 1.0-8.0)
+01-02 13:16:04.650 I/Teamsheep( 5629): [Streams] Opening camera 1 (front, flash) at 640x480, 15-15 fps
+01-02 13:16:04.652 I/Teamsheep( 5629): [Streams] Share starting: CAMERA 640x480, at most 480p, 15 fps, 600 kbit/s
+01-02 13:16:04.677 I/Teamsheep( 5629): [Streams] Share live as [key]
+01-02 13:16:05.413 I/Teamsheep( 5629): Preview 480x640
+01-02 13:16:07.753 I/Teamsheep( 5629): [Streams] viewer 2: ice CHECKING
+01-02 13:16:07.767 I/Teamsheep( 5629): [Streams] viewer 2: CONNECTING
+01-02 13:16:08.692 I/Teamsheep( 5629): [Streams] viewer 2: CONNECTED
+01-02 13:16:08.692 I/Teamsheep( 5629): [Streams] viewer 2: ice CONNECTED
+01-02 13:16:08.692 I/Teamsheep( 5629): [Streams] viewer 2: connected after 0.9 s (routes ours local 4, public 2, relay 0; theirs local 2, public 1, relay 0)
+01-02 13:16:09.699 I/Teamsheep( 5629): [Streams] Share stats after 2 s: sound 0 packets, video 480x640 libvpx, 0 fps, 0 kbit/s (aim 244), 2 key frames, encoding 21 ms a frame, waiting to be sent 12 ms a packet, limit none, asked to resend 0, asked for a key frame 0, video round trip null s, lost 0, camera 10 frames
+01-02 13:16:14.691 I/Teamsheep( 5629): [Streams] Share stats after 7 s: connection allows 898 kbit/s, sound 0 packets, video 480x640 libvpx, 12 fps, 108 kbit/s (aim 600), 0 key frames, encoding 21 ms a frame, waiting to be sent 0 ms a packet, limit none, asked to resend 0, asked for a key frame 0, video round trip 0.072739 s, lost 0, camera 72 frames
+01-02 13:16:19.754 I/Teamsheep( 5629): [Streams] Share stats after 12 s: connection allows 2485 kbit/s, sound 0 packets, video 480x640 libvpx, 11 fps, 94 kbit/s (aim 600), 0 key frames, encoding 34 ms a frame, waiting to be sent 0 ms a packet, limit none, asked to resend 0, asked for a key frame 0, video round trip 0.164627 s, lost 0, camera 131 frames
+01-02 13:16:24.640 I/Teamsheep( 5629): Microphone in 30 s: loudest -72 dBFS, digital silence 29 %, voice sent 0 s
+01-02 13:16:24.722 I/Teamsheep( 5629): [Streams] Share stats after 17 s: connection allows 2485 kbit/s, sound 0 packets, video 480x640 libvpx, 11 fps, 93 kbit/s (aim 600), 0 key frames, encoding 27 ms a frame, waiting to be sent 0 ms a packet, limit none, asked to resend 0, asked for a key frame 0, video round trip 0.094971 s, lost 0, camera 192 frames
+01-02 13:16:26.521 I/Teamsheep( 5629): [Streams] Opening camera 0 (back, flash) at 640x480, 15-15 fps
+01-02 13:16:29.730 I/Teamsheep( 5629): [Streams] Share stats after 22 s: connection allows 2485 kbit/s, sound 0 packets, video 480x640 libvpx, 5 fps, 72 kbit/s (aim 600), 0 key frames, encoding 46 ms a frame, waiting to be sent 0 ms a packet, limit none, asked to resend 0, asked for a key frame 0, video round trip 0.120804 s, lost 0, camera 219 frames
+01-02 13:16:34.726 I/Teamsheep( 5629): [Streams] Share stats after 27 s: connection allows 2485 kbit/s, sound 0 packets, video 480x640 libvpx, 11 fps, 89 kbit/s (aim 600), 0 key frames, encoding 21 ms a frame, waiting to be sent 0 ms a packet, limit none, asked to resend 0, asked for a key frame 0, video round trip 0.167496 s, lost 0, camera 277 frames
+01-02 13:16:39.729 I/Teamsheep( 5629): [Streams] Share stats after 32 s: connection allows 717 kbit/s, sound 0 packets, video 480x640 libvpx, 10 fps, 98 kbit/s (aim 600), 0 key frames, encoding 26 ms a frame, waiting to be sent 0 ms a packet, limit none, asked to resend 0, asked for a key frame 0, video round trip 0.041915999999999995 s, lost 0, camera 334 frames
+01-02 13:16:44.125 I/Teamsheep( 5629): [Streams] watch: ice CHECKING
+01-02 13:16:44.125 I/Teamsheep( 5629): [Streams] watch: CONNECTING
+01-02 13:16:44.810 I/Teamsheep( 5629): [Streams] Share stats after 37 s: connection allows 1231 kbit/s, sound 0 packets, video 480x640 libvpx, 11 fps, 102 kbit/s (aim 600), 0 key frames, encoding 21 ms a frame, waiting to be sent 0 ms a packet, limit none, asked to resend 0, asked for a key frame 0, video round trip 0.09135399999999999 s, lost 0, camera 398 frames
+01-02 13:16:45.168 I/Teamsheep( 5629): [Streams] watch: CONNECTED
+01-02 13:16:45.172 I/Teamsheep( 5629): [Streams] watch: ice CONNECTED
+01-02 13:16:45.172 I/Teamsheep( 5629): [Streams] watch: connected after 1.0 s (routes ours local 2, public 1, relay 0; theirs local 4, public 2, relay 0)
+01-02 13:16:45.178 I/Teamsheep( 5629): [Streams] watch: through public to public
+01-02 13:16:47.110 I/Teamsheep( 5629): [Streams] The first picture is here
+01-02 13:16:47.112 I/Teamsheep( 5629): Video 720x1280 turned 0
+01-02 13:16:49.795 I/Teamsheep( 5629): [Streams] Share stats after 42 s: connection allows 1262 kbit/s, sound 0 packets, video 480x640 libvpx, 9 fps, 78 kbit/s (aim 600), 0 key frames, encoding 25 ms a frame, waiting to be sent 0 ms a packet, limit none, asked to resend 0, asked for a key frame 0, video round trip 0.42746 s, lost 0, camera 445 frames
+01-02 13:16:54.383 I/Teamsheep( 5629): [Streams] watch: ice DISCONNECTED
+01-02 13:16:54.404 I/Teamsheep( 5629): [Streams] watch: DISCONNECTED
+01-02 13:16:54.642 I/Teamsheep( 5629): Microphone in 30 s: loudest -72 dBFS, digital silence 25 %, voice sent 0 s
+01-02 13:16:54.759 I/Teamsheep( 5629): [Streams] Share stats after 47 s: sound 0 packets, video 480x640 libvpx, 9 fps, 86 kbit/s (aim 246), 0 key frames, encoding 18 ms a frame, waiting to be sent 0 ms a packet, limit none, asked to resend 0, asked for a key frame 0, video round trip 0.42746 s, lost 0, camera 509 frames
+01-02 13:16:55.506 I/Teamsheep( 5629): [Streams] viewer 2: ice DISCONNECTED
+01-02 13:16:55.506 I/Teamsheep( 5629): [Streams] viewer 2: DISCONNECTED
+01-02 13:16:59.778 I/Teamsheep( 5629): [Streams] Share stats after 52 s: sound 0 packets, video 480x640 libvpx, 6 fps, 61 kbit/s (aim 80), 0 key frames, encoding 18 ms a frame, waiting to be sent 0 ms a packet, limit none, asked to resend 0, asked for a key frame 0, video round trip 0.42746 s, lost 0, camera 567 frames
+01-02 13:17:03.550 I/Teamsheep( 5629): [Streams] viewer 2: ice CHECKING
+01-02 13:17:03.780 I/Teamsheep( 5629): [Streams] watch: ice CHECKING
+01-02 13:17:04.116 I/Teamsheep( 5629): [Streams] watch: ice CONNECTED
+01-02 13:17:04.116 I/Teamsheep( 5629): [Streams] watch: connected after 0.3 s (routes ours local 2, public 1, relay 0; theirs local 6, public 3, relay 0)
+01-02 13:17:04.117 I/Teamsheep( 5629): [Streams] watch: CONNECTED
+01-02 13:17:04.414 I/Teamsheep( 5629): [Streams] viewer 2: ice CONNECTED
+01-02 13:17:04.414 I/Teamsheep( 5629): [Streams] viewer 2: connected after 0.9 s (routes ours local 4, public 2, relay 0; theirs local 4, public 2, relay 0)
+01-02 13:17:04.414 I/Teamsheep( 5629): [Streams] viewer 2: CONNECTED
+01-02 13:17:04.880 I/Teamsheep( 5629): [Streams] Share stats after 57 s: sound 0 packets, video 480x640 libvpx, 6 fps, 35 kbit/s (aim 30), 0 key frames, encoding 19 ms a frame, waiting to be sent 0 ms a packet, limit none, asked to resend 0, asked for a key frame 0, video round trip 0.42746 s, lost 0, camera 630 frames
+01-02 13:17:09.834 I/Teamsheep( 5629): [Streams] Share stats after 62 s: sound 0 packets, video 480x640 libvpx, 8 fps, 172 kbit/s (aim 568), 1 key frames, encoding 29 ms a frame, waiting to be sent 3 ms a packet, limit none, asked to resend 21, asked for a key frame 1, video round trip 0.114578 s, lost 78, camera 677 frames
+01-02 13:17:14.912 I/Teamsheep( 5629): [Streams] Share stats after 67 s: connection allows 918 kbit/s, sound 0 packets, video 480x640 libvpx, 11 fps, 199 kbit/s (aim 462), 0 key frames, encoding 22 ms a frame, waiting to be sent 0 ms a packet, limit none, asked to resend 21, asked for a key frame 1, video round trip 0.106903 s, lost 78, camera 737 frames
+01-02 13:17:19.825 I/Teamsheep( 5629): [Streams] Share stats after 72 s: connection allows 864 kbit/s, sound 0 packets, video 480x640 libvpx, 10 fps, 144 kbit/s (aim 600), 0 key frames, encoding 25 ms a frame, waiting to be sent 1 ms a packet, limit none, asked to resend 21, asked for a key frame 1, video round trip 0.240005 s, lost 78, camera 793 frames
+01-02 13:17:24.639 I/Teamsheep( 5629): Microphone in 30 s: loudest -72 dBFS, digital silence 28 %, voice sent 0 s
+01-02 13:17:24.860 I/Teamsheep( 5629): [Streams] Share stats after 77 s: connection allows 1086 kbit/s, sound 0 packets, video 480x640 libvpx, 11 fps, 94 kbit/s (aim 600), 0 key frames, encoding 21 ms a frame, waiting to be sent 0 ms a packet, limit none, asked to resend 21, asked for a key frame 1, video round trip 0.04248 s, lost 78, camera 849 frames
+01-02 13:17:26.385 I/Teamsheep( 5629): Disconnected (left)
+01-02 13:17:26.388 I/Teamsheep( 5629): [Streams] watch: ice CLOSED
+01-02 13:17:26.410 I/Teamsheep( 5629): [Streams] watch: CLOSED
+01-02 13:17:26.793 I/Teamsheep( 5629): [Streams] viewer 2: ice CLOSED
+01-02 13:17:26.794 I/Teamsheep( 5629): [Streams] viewer 2: CLOSED

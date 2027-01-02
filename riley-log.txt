@@ -1,0 +1,114 @@
+--------- beginning of main
+01-02 13:14:03.475 I/Teamsheep( 5499): Started 0.1.0-test4 on Google sdk_gphone64_x86_64, Android 17
+01-02 13:14:04.031 I/Teamsheep( 5499): Update check: latest is 0.1.0-test3
+01-02 13:14:04.289 I/Teamsheep( 5499): Made a new identity (security level 16)
+01-02 13:14:04.990 I/Teamsheep( 5499): Started in 1763 ms
+01-02 13:14:08.471 I/Teamsheep( 5499): Connecting to [server 1]:9987 (as typed)
+01-02 13:14:08.721 I/Teamsheep( 5499): Audio mode: call, call audio to type 2
+01-02 13:14:08.859 I/Teamsheep( 5499): Voices play from [person 1] (type 2, call)
+01-02 13:14:10.062 I/Teamsheep( 5499): Connected, client id 2
+01-02 13:14:10.084 I/Teamsheep( 5499): Connected as client 2
+01-02 13:14:10.247 I/Teamsheep( 5499): Microphone on (echo true, noise true, gain false)
+01-02 13:14:10.601 I/Teamsheep( 5499): Microphone: [person 1] (type 15)
+01-02 13:14:26.644 I/Teamsheep( 5499): [Streams] watch: ice CHECKING
+01-02 13:14:26.674 I/Teamsheep( 5499): [Streams] watch: CONNECTING
+01-02 13:14:27.194 I/Teamsheep( 5499): [Streams] watch: CONNECTED
+01-02 13:14:27.197 I/Teamsheep( 5499): [Streams] watch: ice CONNECTED
+01-02 13:14:27.198 I/Teamsheep( 5499): [Streams] watch: connected after 0.6 s (routes ours local 2, public 1, relay 0; theirs local 4, public 2, relay 0)
+01-02 13:14:27.203 I/Teamsheep( 5499): [Streams] watch: through public to public
+01-02 13:14:28.668 I/Teamsheep( 5499): Video 720x1600 turned 0
+01-02 13:14:28.679 I/Teamsheep( 5499): [Streams] The first picture is here
+01-02 13:14:37.768 I/Teamsheep( 5499): Preview 720x1600
+01-02 13:14:40.539 I/Teamsheep( 5499): Microphone in 30 s: loudest -72 dBFS, digital silence 16 %, voice sent 0 s
+01-02 13:14:51.215 I/Teamsheep( 5499): Video 720x1600 turned 0
+01-02 13:14:57.143 I/Teamsheep( 5499): Video 720x1600 turned 0
+01-02 13:15:07.010 I/Teamsheep( 5499): Chat: a private message arrived
+01-02 13:15:10.756 I/Teamsheep( 5499): Microphone in 30 s: loudest -72 dBFS, digital silence 26 %, voice sent 0 s
+01-02 13:15:17.592 I/Teamsheep( 5499): Video 720x1600 turned 0
+01-02 13:15:30.159 I/Teamsheep( 5499): Video 1600x720 turned 0
+01-02 13:15:36.636 I/Teamsheep( 5499): Video 720x1600 turned 0
+01-02 13:15:38.758 I/Teamsheep( 5499): [Streams] watch: ice CLOSED
+01-02 13:15:38.758 I/Teamsheep( 5499): [Streams] watch: CLOSED
+01-02 13:15:40.757 I/Teamsheep( 5499): Microphone in 30 s: loudest -72 dBFS, digital silence 32 %, voice sent 0 s
+01-02 13:15:48.359 I/Teamsheep( 5499): [Streams] watch: ice CHECKING
+01-02 13:15:48.361 I/Teamsheep( 5499): [Streams] watch: CONNECTING
+01-02 13:15:48.663 I/Teamsheep( 5499): [Streams] watch: CONNECTED
+01-02 13:15:48.664 I/Teamsheep( 5499): [Streams] watch: ice CONNECTED
+01-02 13:15:48.674 I/Teamsheep( 5499): [Streams] watch: connected after 0.3 s (routes ours local 2, public 1, relay 0; theirs local 4, public 2, relay 0)
+01-02 13:15:49.795 I/Teamsheep( 5499): Video 720x1600 turned 0
+01-02 13:15:49.796 I/Teamsheep( 5499): [Streams] The first picture is here
+01-02 13:15:55.845 I/Teamsheep( 5499): [Streams] watch: ice DISCONNECTED
+01-02 13:15:58.253 I/Teamsheep( 5499): [Streams] watch: ice CLOSED
+01-02 13:15:58.253 I/Teamsheep( 5499): [Streams] watch: CLOSED
+01-02 13:16:06.304 I/Teamsheep( 5499): [Streams] watch: CONNECTING
+01-02 13:16:06.304 I/Teamsheep( 5499): [Streams] watch: ice CHECKING
+01-02 13:16:07.138 I/Teamsheep( 5499): [Streams] watch: CONNECTED
+01-02 13:16:07.138 I/Teamsheep( 5499): [Streams] watch: ice CONNECTED
+01-02 13:16:07.143 I/Teamsheep( 5499): [Streams] watch: connected after 0.8 s (routes ours local 2, public 1, relay 0; theirs local 4, public 2, relay 0)
+01-02 13:16:07.395 I/Teamsheep( 5499): Video 480x640 turned 0
+01-02 13:16:07.397 I/Teamsheep( 5499): [Streams] The first picture is here
+01-02 13:16:10.765 I/Teamsheep( 5499): Microphone in 30 s: loudest -72 dBFS, digital silence 15 %, voice sent 0 s
+01-02 13:16:36.493 I/Teamsheep( 5499): [Streams] Camera 0 back 52° zoom 1.0-10.0
+01-02 13:16:36.669 I/Teamsheep( 5499): [Streams] Camera 1 front 66° zoom 1.0-12.9 (made of lens 4 front 66° zoom 1.0-8.0, lens 5 front 43° zoom 1.0-8.0)
+01-02 13:16:37.067 I/Teamsheep( 5499): [Streams] Opening camera 1 (front, flash) at 1280x720, 7-30 fps
+01-02 13:16:37.343 I/Teamsheep( 5499): [Streams] Share starting: CAMERA 1280x720, at most 720p, 30 fps, 2500 kbit/s
+01-02 13:16:37.421 I/Teamsheep( 5499): [Streams] Share live as [key]
+01-02 13:16:38.329 I/Teamsheep( 5499): Preview 720x1280
+01-02 13:16:40.966 I/Teamsheep( 5499): Microphone in 30 s: loudest -72 dBFS, digital silence 42 %, voice sent 0 s
+01-02 13:16:42.429 I/Teamsheep( 5499): [Streams] Share stats after 1 s: camera 0 frames
+01-02 13:16:43.309 I/Teamsheep( 5499): [Streams] viewer 1: ice CHECKING
+01-02 13:16:43.309 I/Teamsheep( 5499): [Streams] viewer 1: CONNECTING
+01-02 13:16:43.742 I/Teamsheep( 5499): [Streams] viewer 1: CONNECTED
+01-02 13:16:43.744 I/Teamsheep( 5499): [Streams] viewer 1: ice CONNECTED
+01-02 13:16:43.744 I/Teamsheep( 5499): [Streams] viewer 1: connected after 0.4 s (routes ours local 4, public 2, relay 0; theirs local 3, public 1, relay 0)
+01-02 13:16:44.007 I/Teamsheep( 5499): [Streams] viewer 1: through public to public
+01-02 13:16:47.451 I/Teamsheep( 5499): [Streams] Share stats after 6 s: connection allows 1846 kbit/s, sound 0 packets, video 720x1280 libvpx, 0 fps, 0 kbit/s (aim 1470), 1 key frames, encoding 359 ms a frame, waiting to be sent 2 ms a packet, limit none, asked to resend 0, asked for a key frame 0, video round trip 0.029892 s, lost 0, camera 7 frames
+01-02 13:16:48.087 I/Teamsheep( 5499): No network: waiting for one
+01-02 13:16:48.094 I/Teamsheep( 5499): Nothing heard from the server
+01-02 13:16:48.292 I/Teamsheep( 5499): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:16:49.294 I/Teamsheep( 5499): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:16:50.306 I/Teamsheep( 5499): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:16:51.381 I/Teamsheep( 5499): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:16:52.387 I/Teamsheep( 5499): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:16:52.475 I/Teamsheep( 5499): [Streams] Share stats after 11 s: sound 0 packets, video 720x1280 libvpx, 3 fps, 99 kbit/s (aim 376), 0 key frames, encoding 196 ms a frame, waiting to be sent 0 ms a packet, limit none, asked to resend 0, asked for a key frame 0, video round trip 0.029892 s, lost 0, camera 30 frames
+01-02 13:16:53.391 I/Teamsheep( 5499): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:16:53.459 I/Teamsheep( 5499): [Streams] watch: ice DISCONNECTED
+01-02 13:16:53.459 I/Teamsheep( 5499): [Streams] watch: DISCONNECTED
+01-02 13:16:54.042 I/Teamsheep( 5499): [Streams] viewer 1: ice DISCONNECTED
+01-02 13:16:54.043 I/Teamsheep( 5499): [Streams] viewer 1: DISCONNECTED
+01-02 13:16:54.396 I/Teamsheep( 5499): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:16:55.402 I/Teamsheep( 5499): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:16:56.405 I/Teamsheep( 5499): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:16:57.405 I/Teamsheep( 5499): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:16:57.526 I/Teamsheep( 5499): [Streams] Share stats after 16 s: sound 0 packets, video 720x1280 libvpx, 2 fps, 38 kbit/s (aim 147), 0 key frames, encoding 231 ms a frame, waiting to be sent 0 ms a packet, limit none, asked to resend 0, asked for a key frame 0, video round trip 0.029892 s, lost 0, camera 54 frames
+01-02 13:16:58.406 I/Teamsheep( 5499): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:16:59.480 I/Teamsheep( 5499): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:17:00.096 I/Teamsheep( 5499): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:17:00.100 I/Teamsheep( 5499): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:17:00.118 I/Teamsheep( 5499): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:17:00.118 I/Teamsheep( 5499): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:17:00.166 I/Teamsheep( 5499): The server is heard again
+01-02 13:17:00.450 I/Teamsheep( 5499): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:17:00.491 I/Teamsheep( 5499): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:17:01.494 I/Teamsheep( 5499): Send failed: java.io.IOException: sendto failed: ENETUNREACH (Network is unreachable)
+01-02 13:17:01.792 I/Teamsheep( 5499): Another network: going on over it
+01-02 13:17:01.957 I/Teamsheep( 5499): On the new network after 164 ms
+01-02 13:17:02.528 I/Teamsheep( 5499): [Streams] Share stats after 21 s: sound 0 packets, video 720x1280 libvpx, 2 fps, 59 kbit/s (aim 48), 1 key frames, encoding 218 ms a frame, waiting to be sent 17 ms a packet, limit none, asked to resend 0, asked for a key frame 1, video round trip 8.648819 s, lost 0, camera 77 frames
+01-02 13:17:02.637 I/Teamsheep( 5499): [Streams] viewer 1: ice CONNECTED
+01-02 13:17:02.637 I/Teamsheep( 5499): [Streams] viewer 1: connected after 19.3 s (routes ours local 6, public 3, relay 0; theirs local 3, public 1, relay 0)
+01-02 13:17:02.637 I/Teamsheep( 5499): [Streams] viewer 1: CONNECTED
+01-02 13:17:02.923 I/Teamsheep( 5499): [Streams] watch: ice CONNECTED
+01-02 13:17:02.930 I/Teamsheep( 5499): [Streams] watch: connected after 56.6 s (routes ours local 4, public 2, relay 0; theirs local 4, public 2, relay 0)
+01-02 13:17:02.946 I/Teamsheep( 5499): [Streams] watch: CONNECTED
+01-02 13:17:07.530 I/Teamsheep( 5499): [Streams] Share stats after 26 s: connection allows 996 kbit/s, sound 0 packets, video 720x1280 libvpx, 3 fps, 335 kbit/s (aim 452), 0 key frames, encoding 176 ms a frame, waiting to be sent 205 ms a packet, limit none, asked to resend 14, asked for a key frame 1, video round trip 0.10681199999999999 s, lost 138, camera 98 frames
+01-02 13:17:11.112 I/Teamsheep( 5499): Microphone in 30 s: loudest -72 dBFS, digital silence 30 %, voice sent 0 s
+01-02 13:17:12.605 I/Teamsheep( 5499): [Streams] Share stats after 31 s: connection allows 1899 kbit/s, sound 0 packets, video 720x1280 libvpx, 3 fps, 343 kbit/s (aim 900), 0 key frames, encoding 181 ms a frame, waiting to be sent 0 ms a packet, limit none, asked to resend 14, asked for a key frame 1, video round trip 0.252289 s, lost 138, camera 115 frames
+01-02 13:17:17.624 I/Teamsheep( 5499): [Streams] Share stats after 36 s: connection allows 2407 kbit/s, sound 0 packets, video 720x1280 libvpx, 3 fps, 85 kbit/s (aim 2281), 0 key frames, encoding 126 ms a frame, waiting to be sent 0 ms a packet, limit none, asked to resend 14, asked for a key frame 1, video round trip 0.071808 s, lost 138, camera 130 frames
+01-02 13:17:22.593 I/Teamsheep( 5499): [Streams] Share stats after 41 s: connection allows 2407 kbit/s, sound 0 packets, video 720x1280 libvpx, 3 fps, 66 kbit/s (aim 2281), 0 key frames, encoding 179 ms a frame, waiting to be sent 0 ms a packet, limit none, asked to resend 14, asked for a key frame 1, video round trip 0.070313 s, lost 138, camera 152 frames
+01-02 13:17:24.956 I/Teamsheep( 5499): [Streams] viewer 1: ice DISCONNECTED
+01-02 13:17:24.967 I/Teamsheep( 5499): [Streams] viewer 1: ice CLOSED
+01-02 13:17:24.967 I/Teamsheep( 5499): [Streams] viewer 1: CLOSED
+01-02 13:17:25.314 I/Teamsheep( 5499): [Streams] watch: ice DISCONNECTED
+01-02 13:17:27.386 I/Teamsheep( 5499): [Streams] watch: ice CLOSED
+01-02 13:17:27.386 I/Teamsheep( 5499): [Streams] watch: CLOSED
+01-02 13:17:29.163 I/Teamsheep( 5499): Disconnected (left)

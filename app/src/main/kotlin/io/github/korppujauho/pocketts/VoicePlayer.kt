@@ -99,12 +99,13 @@ class VoicePlayer(
     @Volatile var routed: android.media.AudioDeviceInfo? = null
         private set
 
-    private fun mixLoop() {
+    /** The track to play on, its buffer as the device played from now needs it; null when Android has none just now. */
+    private fun newTrack(): AudioTrack? = try {
         val bufferBytes = maxOf(
             AudioTrack.getMinBufferSize(RATE, AudioFormat.CHANNEL_OUT_STEREO, AudioFormat.ENCODING_PCM_16BIT),
             FRAME * 2 * 2 * 4,
         )
-        val track = AudioTrack.Builder()
+        AudioTrack.Builder()
             .setAudioAttributes(
                 AudioAttributes.Builder()
                     .setUsage(if (communication) AudioAttributes.USAGE_VOICE_COMMUNICATION else AudioAttributes.USAGE_MEDIA)
@@ -121,7 +122,16 @@ class VoicePlayer(
             .setTransferMode(AudioTrack.MODE_STREAM)
             .setBufferSizeInBytes(bufferBytes)
             .build()
+    } catch (e: Exception) {
+        if (!refused) AppLog.log("Voices can't be played just now: $e")
+        refused = true
+        null
+    }
 
+    private var refused = false // said in the log already
+
+    private fun mixLoop() {
+        var current = newTrack()
         val mix = IntArray(FRAME * 2)
         val out = ShortArray(FRAME * 2)
         var idleSince = System.currentTimeMillis()
@@ -129,9 +139,23 @@ class VoicePlayer(
         var playsFrom: android.media.AudioDeviceInfo? = null
         var frames = 0 // since playing started, for looking where the voices go now and then
         var lastRouted = -1 // the device last logged (its id)
+        var renew = false // the track is to be made again
 
         try {
             while (running) {
+                if (renew || current == null) {
+                    renew = false
+                    current?.release()
+                    playing = false
+                    playsFrom = null
+                    routed = null
+                    current = newTrack()
+                }
+                val track = current
+                if (track == null) {
+                    Thread.sleep(500)
+                    continue
+                }
                 device.let {
                     if (it !== playsFrom) {
                         track.setPreferredDevice(it)
@@ -152,6 +176,9 @@ class VoicePlayer(
                     val now = track.routedDevice
                     routed = now
                     if (now != null && now.id != lastRouted) {
+                        // Headphones come or gone: a new track, its buffer made for where the voices go now. A headset
+                        // needs more than the loudspeaker, and with too little the voices crackle
+                        renew = lastRouted != -1
                         lastRouted = now.id
                         AppLog.log(
                             "Voices play from ${io.github.korppujauho.pocketts.proto.LogPrivacy.person(now.productName)} " +
@@ -166,13 +193,19 @@ class VoicePlayer(
 
                 if (muted) mix.fill(0)
                 for (i in mix.indices) out[i] = mix[i].coerceIn(Short.MIN_VALUE.toInt(), Short.MAX_VALUE.toInt()).toShort()
-                track.write(out, 0, out.size, AudioTrack.WRITE_BLOCKING) // blocks: this paces the loop
+                val wrote = track.write(out, 0, out.size, AudioTrack.WRITE_BLOCKING) // blocks: this paces the loop
+                if (wrote < 0) {
+                    // Android lost what it played to (a headset just gone): it doesn't block then, nor play anything
+                    AppLog.log("Voices can't be played on this track any more ($wrote): a new one")
+                    renew = true
+                    Thread.sleep(200)
+                }
             }
         } catch (e: Exception) {
             AppLog.log("Voice playback stopped: $e")
         } finally {
             routed = null
-            track.release()
+            current?.release()
             synchronized(lock) {
                 talkers.values.forEach { it.decoder?.close() }
                 talkers.clear()

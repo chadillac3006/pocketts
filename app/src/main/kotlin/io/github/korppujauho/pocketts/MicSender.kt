@@ -111,16 +111,25 @@ class MicSender(
         var frames = 0 // since recording started, for looking which microphone records now and then
         val summary = MicSummary() // what it hears, every 30 s, for the log
         var lastMic = -1 // the microphone last logged (its id)
+        var moved = 0 // frames since Android went to another microphone (0: it didn't)
         try {
             rec.startRecording()
             sessionId = rec.audioSessionId
             while (running && !restart && !(muted && !testing)) {
-                // Which microphone Android records from: soon after starting, then every 5 s (headsets come and go)
-                if (frames++ % 250 == 5) {
+                // Which microphone Android records from: soon after starting, then twice a second (headsets come and go)
+                if (frames++ % 25 == 5) {
                     rec.routedDevice?.takeIf { it.id != lastMic }?.let {
+                        if (lastMic != -1) moved = 1
                         lastMic = it.id
                         AppLog.log("Microphone: ${io.github.korppujauho.pocketts.proto.LogPrivacy.person(it.productName)} (type ${it.type})")
                     }
+                }
+                // Another microphone: recording starts again for it. What was set up for the one before (its buffers,
+                // Android's echo and noise removal, what the AI noise removal learned of the noise) doesn't fit this
+                // one. Once it stayed there half a second, as a connecting headset can go back and forth
+                if (moved > 0 && ++moved > 25) {
+                    AppLog.log("Another microphone: recording again")
+                    break
                 }
                 var got = 0
                 while (got < FRAME) {

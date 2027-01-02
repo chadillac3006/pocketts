@@ -24,9 +24,17 @@ class AudioRoute(
     @Volatile private var on = false // the sound starts and stops on the session's thread, Android tells of devices on the main one
     private var earpiece = false
     private var useHeadset = true
-    // Times a device was asked for again since the last choice, as Android moved the voice off it or it was gone: some
-    // phones don't let go, and asking forever would have the two take turns
+    // Times a device was asked for again since the last choice, as Android moved the voice off it, it was gone, or nothing
+    // came of it ([WAITS])
     private var reasserted = 0
+
+    private companion object {
+        /**
+         * How long to wait before asking for a device again. A Bluetooth headset that just connected can need some
+         * seconds before it takes a call. Not forever: some phones don't let go, and the two would take turns.
+         */
+        val WAITS = longArrayOf(300, 700, 1500, 3000, 6000)
+    }
 
     // At the ear, the screen turns off as in a phone call, so a cheek presses nothing
     private val atEar: PowerManager.WakeLock? = context.getSystemService(PowerManager::class.java)
@@ -34,17 +42,26 @@ class AudioRoute(
         ?.newWakeLock(PowerManager.PROXIMITY_SCREEN_OFF_WAKE_LOCK, "pocketts:earpiece")
 
     private val devices = object : AudioDeviceCallback() {
-        override fun onAudioDevicesAdded(added: Array<out AudioDeviceInfo>?) { if (on) choose() }
-        override fun onAudioDevicesRemoved(removed: Array<out AudioDeviceInfo>?) { if (on) choose() }
+        override fun onAudioDevicesAdded(added: Array<out AudioDeviceInfo>?) = devicesChanged()
+        override fun onAudioDevicesRemoved(removed: Array<out AudioDeviceInfo>?) = devicesChanged()
+    }
+
+    private fun devicesChanged() {
+        if (!on) return
+        choose()
+        // A headset coming or going passes the earpiece on its way: no word yet on whether the loudspeaker is refused
+        if (main.hasCallbacks(verdict)) judgeLater()
     }
 
     // Android's word on where call audio goes now (Android 12 and later)
     private val changed: Any? = if (Build.VERSION.SDK_INT >= 31) {
         AudioManager.OnCommunicationDeviceChangedListener { device ->
             val wanted = wanted()
-            if (on && wanted != null && device?.id != wanted.id && reasserted < 3) {
-                reasserted++
-                pick()
+            if (on && wanted != null && device?.id != wanted.id) {
+                if (reasserted == 0) {
+                    reasserted++
+                    pick()
+                } else askAgain()
             }
             screenAtEar()
         }
@@ -69,8 +86,7 @@ class AudioRoute(
         this.useHeadset = useHeadset
         if (!on) return
         choose()
-        main.removeCallbacks(verdict)
-        main.postDelayed(verdict, 3000)
+        judgeLater()
     }
 
     /**
@@ -82,12 +98,31 @@ class AudioRoute(
         choose()
         main.removeCallbacks(again)
         main.postDelayed(again, 1000)
-        main.removeCallbacks(verdict)
-        main.postDelayed(verdict, 3000)
+        judgeLater()
     }
 
     private val again = Runnable { if (on) choose() }
     private val retry = Runnable { if (on) pick() }
+
+    private fun askAgain() {
+        main.removeCallbacks(retry)
+        WAITS.getOrNull(reasserted++)?.let { main.postDelayed(retry, it) }
+    }
+
+    // Android took the choice, but that's no promise: a headset's own connection for calls can still fail, without a word
+    private val arrived = Runnable {
+        if (!on || Build.VERSION.SDK_INT < 31) return@Runnable
+        val wanted = wanted() ?: return@Runnable
+        val now = am.communicationDevice
+        if (now?.id == wanted.id) return@Runnable
+        AppLog.log("Voice should be at a device of type ${wanted.type}, but is at type ${now?.type}")
+        askAgain()
+    }
+
+    private fun judgeLater() {
+        main.removeCallbacks(verdict)
+        main.postDelayed(verdict, 3000)
+    }
 
     // Asked, asked again, and given time: where does the voice go when it should be the loudspeaker?
     private val verdict = Runnable {
@@ -110,6 +145,7 @@ class AudioRoute(
         on = false
         main.removeCallbacks(again)
         main.removeCallbacks(retry)
+        main.removeCallbacks(arrived)
         main.removeCallbacks(verdict)
         am.unregisterAudioDeviceCallback(devices)
         if (Build.VERSION.SDK_INT >= 31) {
@@ -145,6 +181,7 @@ class AudioRoute(
     }
 
     private fun pick() {
+        main.removeCallbacks(arrived)
         if (Build.VERSION.SDK_INT >= 31) {
             val best = wanted() ?: return
             val was = am.communicationDevice?.id
@@ -154,10 +191,10 @@ class AudioRoute(
                 // Listed, but gone: a headset that is just disconnecting. Asked for again in a moment, when Android's
                 // list has caught up (its own word of the change may have come already)
                 AppLog.log("Voice couldn't be sent to a device of type ${best.type}: it's gone")
-                main.removeCallbacks(retry)
-                if (reasserted++ < 3) main.postDelayed(retry, 500)
+                askAgain()
                 return
             }
+            main.postDelayed(arrived, 3000)
             if (!taken) AppLog.log("Voice couldn't be sent to a device of type ${best.type}: Android refused")
             else if (was != best.id) {
                 AppLog.log("Voice goes to ${io.github.korppujauho.pocketts.proto.LogPrivacy.person(best.productName)} (type ${best.type})")

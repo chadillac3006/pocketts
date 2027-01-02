@@ -220,13 +220,38 @@ class Phone:
         uid = re.search(r"uid:(\d+)", self.sh(f"pm list packages -U {APP}"))[1]
         return any(f"u/pid:{uid}/" in l and "state:started" in l for l in self.sh("dumpsys audio", timeout=90).splitlines())
 
-    def overlay(self):
+    def headset(self, come):
+        """A wired headset with a microphone, plugged in or pulled out: what Android hears of its socket."""
+        run("adb", "-s", self.serial, "root")
+        found = re.search(r"add device \d+: (\S+)(?:(?!add device)[\s\S])*?SW_HEADPHONE_INSERT", self.sh("getevent -lp"))
+        on = 1 if come else 0
+        if found:
+            self.sh(f"D={found[1]}; sendevent $D 5 2 {on}; sendevent $D 5 4 {on}; sendevent $D 0 0 0")
+        else:
+            for what in ("SW_HEADPHONE_INSERT", "SW_MICROPHONE_INSERT"):
+                run("adb", "-s", self.serial, "emu", "event", "send", f"EV_SW:{what}:{on}")
+
+    def probe(self):
+        """What this emulator has for a headset, for when that doesn't work."""
+        run("adb", "-s", self.serial, "root")
+        time.sleep(2)
+        said = [self.sh("getevent -lp"), run("adb", "-s", self.serial, "emu", "event", "codes", "EV_SW"), self.sh("dumpsys audio | head -150", timeout=90)]
+        open(f"{OUT}/{self.name}-probe.txt", "w").write("\n=====\n".join(said))
+
+    def overlay(self, seconds=10):
         """The middle of the app's button over other apps."""
+        end = time.time() + seconds
+        while time.time() < end:
+            at = self.overlay_now()
+            if at: return at
+            time.sleep(0.5)
+        raise AssertionError("no button over other apps; " + self.sh(f"appops get {APP} SYSTEM_ALERT_WINDOW; dumpsys window windows | grep -E 'Window #|mViewVisibility|isVisible' | head -40", timeout=90))
+
+    def overlay_now(self):
         for window in re.split(r"\n  Window #", self.sh("dumpsys window windows", timeout=90)):
             if APP in window and "APPLICATION_OVERLAY" in window:
                 x1, y1, x2, y2 = map(int, re.search(r" frame=\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]", window).groups())
                 return (x1 + x2) // 2, (y1 + y2) // 2
-        raise AssertionError("no button over other apps")
 
     def recover(self):
         """Back to the app's own screen after a step that broke off in a window."""

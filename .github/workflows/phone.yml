@@ -1,7 +1,7 @@
 # The finished app tried out as a person would: the release build on an emulator set up like a Pixel 11 Pro XL (1344 x 2992,
 # Android 17), against a TeamSpeak 6 server started for this run and thrown away with it. scripts/phone has the parts:
 # walk (every screen, chat, losing the network), streams (two phones watching each other) and evening (everything over and
-# over, with the memory looked at). "walk-16" is the walk on Android 16, which many phones still have. Pictures and the
+# over, with the memory looked at) and sound (ear buds and the network coming and going). "walk-16" is the walk on Android 16, which many phones still have. Pictures and the
 # report go to the branch phone-results-<part>; the report says which Android it was.
 #
 # Android's emulator image and the server come with their makers' licenses, which the owner of this repository agreed to.
@@ -9,11 +9,11 @@ name: Phone
 
 on:
   push:
-    branches: ["phone", "phone-walk", "phone-streams", "phone-evening", "phone-walk-16"]
+    branches: ["phone", "phone-walk", "phone-streams", "phone-evening", "phone-sound", "phone-walk-16"]
   workflow_dispatch:
     inputs:
       part:
-        description: walk, streams, evening, walk-16 or all
+        description: walk, streams, evening, sound, walk-16 or all
         default: all
 
 permissions:
@@ -38,8 +38,8 @@ jobs:
         run: |
           echo "version=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts | head -1)" >> "$GITHUB_OUTPUT"
           case "${PART#phone-}" in
-            walk|streams|evening|walk-16) echo "parts=[\"${PART#phone-}\"]" ;;
-            *) echo 'parts=["walk","streams","evening","walk-16"]' ;;
+            walk|streams|evening|sound|walk-16) echo "parts=[\"${PART#phone-}\"]" ;;
+            *) echo 'parts=["walk","streams","evening","sound","walk-16"]' ;;
           esac >> "$GITHUB_OUTPUT"
       # The same app as in an earlier run (only the test changed) isn't built again
       - id: apk

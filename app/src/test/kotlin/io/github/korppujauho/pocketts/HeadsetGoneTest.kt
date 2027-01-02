@@ -65,7 +65,7 @@ class HeadsetGoneTest {
         val route = AudioRoute(RuntimeEnvironment.getApplication())
         route.start(earpiece = false, useHeadset = true)
         after(60_000)
-        assertEquals(5, android.asked) // at once, as Android tells which devices there are, and three more tries
+        assertEquals(7, android.asked) // at once, as Android tells which devices there are, and five more tries
         route.stop()
     }
 }

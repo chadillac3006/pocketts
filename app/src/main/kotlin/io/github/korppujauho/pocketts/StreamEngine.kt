@@ -307,12 +307,12 @@ class StreamEngine(
                     if (watch !== w) return@execute
                     w.seen = true
                     log("The first picture is here")
-                    runCatching { track.removeSink(this) }
+                    TrackViews.leave(track, this)
                     update { it.copy(watchStatus = watchStatus(w, w.pc?.connectionState() == PeerConnection.PeerConnectionState.CONNECTED)) }
                 }
             }
         }
-        track.addSink(sink)
+        TrackViews.show(track, sink)
     }
 
     /** Connected and yet no picture: after a while the stream is started over. */
@@ -349,6 +349,7 @@ class StreamEngine(
         log("Starting the stream over" + if (w.notH264) ", with another codec first" else "")
         send(Streams.leave(id, old.streamerId, rc("leave")))
         begin(w)
+        TrackViews.end(state.watchVideo)
         old.pc?.dispose()
         update { it.copy(watchStatus = text(R.string.stream_connecting), watchVideo = null, watchAudio = null) }
         later(1000) { if (watch === w) send(Streams.join(id, w.streamerId, rc("join"))) }
@@ -394,6 +395,7 @@ class StreamEngine(
         watch = null
         watchTask?.cancel(false)
         if (sendLeave) w.streamId?.let { send(Streams.leave(it, w.streamerId, rc("leave"))) }
+        TrackViews.end(state.watchVideo)
         w.pc?.dispose()
         update { it.copy(watching = 0, watchStatus = "", watchVideo = null, watchAudio = null) }
     }
@@ -932,6 +934,7 @@ class StreamEngine(
         try { capturer?.stopCapture() } catch (_: Exception) {}
         capturer?.dispose(); capturer = null
         dual = null
+        TrackViews.end(track)
         track?.dispose(); track = null
         source?.dispose(); source = null
         sound?.dispose(); sound = null
@@ -1168,6 +1171,6 @@ class StreamEngine(
     }
 
     /** Lets a picture sink show the stream we watch (or stop). */
-    fun attach(sink: VideoSink, track: VideoTrack) = exec.execute { track.addSink(sink) }
-    fun detach(sink: VideoSink, track: VideoTrack) = exec.execute { try { track.removeSink(sink) } catch (_: Exception) {} }
+    fun attach(sink: VideoSink, track: VideoTrack) = exec.execute { TrackViews.show(track, sink) }
+    fun detach(sink: VideoSink, track: VideoTrack) = exec.execute { TrackViews.leave(track, sink) }
 }

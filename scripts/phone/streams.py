@@ -100,9 +100,10 @@ def _():
     jamie.open()
     jamie.tap("Riley", last=True)
     jamie.tap("Chat", last=True)
-    jamie.find("Message to Riley", 10, part=True)  # and not to the channel
     jamie.type(0, "Did you see that?")
+    since = jamie.now()
     jamie.tap("Send")
+    jamie.logged("Chat: a private message sent", since, 10)  # and not one to the channel
     riley.sh("cmd statusbar expand-notifications")
     riley.find("Did you see that?", 15, part=True)
     riley.shot("notification-beside-the-small-window")

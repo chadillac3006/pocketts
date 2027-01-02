@@ -299,6 +299,41 @@ def _():
     return robin.hears("^came Jamie", 10)
 
 
+@step("chosen with a password, and by a favourite", p)
+def _():
+    robin.do("create Vault|sheep")
+    p.tap("Vault", 10)
+    p.find("Remember the password", 10)
+    p.type(0, "sheep")
+    p.tap("Remember the password")
+    p.shot("channel-password")
+    p.tap("Join")
+    robin.mark()
+    time.sleep(2)
+    assert "Jamie@Vault" in robin.where(), robin.where()
+    p.hold("Vault")
+    p.tap("Join here when connecting")
+    p.tap("Close")
+    # A favourite made now has the channel with it
+    p.tap("Servers")
+    p.tap("Add to favourites")
+    p.find("Vault", 5)
+    p.shot("favourite-with-its-channel")
+    p.scroll_to("Save")
+    p.tap("Save")
+    robin.mark()
+    p.tap("Disconnect")
+    robin.hears("^left Jamie", 10)
+    p.find("Favourites", 10)
+    p.shot("favourites")
+    robin.mark()
+    p.tap("TeamSpeak 6 Server")
+    p.find("Disconnect", 40)
+    came = robin.hears("^came Jamie", 10)
+    assert came.endswith(" Vault"), came
+    return came
+
+
 @step("leaving tells the server", p)
 def _():
     robin.mark()
